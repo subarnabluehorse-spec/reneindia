@@ -1,0 +1,67 @@
+{%- unless settings.newsletter_popup_enabled -%}
+<div
+  id="NewsletterPopup-{{ section.id }}"
+  class="drawer {% if section.settings.popup_style == 'bottom-corner' %}drawer--bottom{% endif %}"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ section.settings.heading | escape }}"
+  hidden
+  data-newsletter-popup
+  data-delay="{{ section.settings.delay | times: 1000 }}"
+>
+  <div class="drawer__panel nl-sec-popup__panel{% if section.settings.popup_style == 'split' %} nl-sec-popup__panel--split{% endif %} color-{{ section.settings.color_scheme }} color-section">
+    <div class="drawer__header">
+      <span class="h3 nl-sec-popup__title">{{ section.settings.heading | escape }}</span>
+      <button type="button" class="icon-btn" data-close-popup aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon', icon: 'close', size: 20 %}
+      </button>
+    </div>
+
+    <div class="nl-sec-popup__content{% if section.settings.popup_style == 'split' %} grid grid--2-col-desktop{% endif %}">
+      {%- if section.settings.popup_style == 'split' and section.settings.image != blank -%}
+        <div>
+          {% render 'responsive-image', image: section.settings.image, loading: 'lazy', sizes: '300px', alt: section.settings.heading %}
+        </div>
+      {%- endif -%}
+
+      <div class="nl-sec-popup__form-col">
+        {%- if section.settings.text != blank -%}<p class="text-muted nl-sec-popup__text">{{ section.settings.text | escape }}</p>{%- endif -%}
+        {%- form 'customer', id: 'PopupNewsletterForm' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="nl-sec-popup__fields">
+            <label class="visually-hidden" for="PopupEmail-{{ section.id }}">{{ 'blog.comment_form_email' | t }}</label>
+            <input id="PopupEmail-{{ section.id }}" type="email" name="contact[email]" class="field__input" placeholder="{{ 'blog.comment_form_email' | t }}" required>
+            <button type="submit" class="button button--full">{{ section.settings.button_label | default: 'Subscribe' | escape }}</button>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Newsletter popup",
+  "settings": [
+    {
+      "type": "select",
+      "id": "popup_style",
+      "label": "Popup style",
+      "options": [
+        { "value": "centered", "label": "Centered modal" },
+        { "value": "split", "label": "Split image & form" },
+        { "value": "bottom-corner", "label": "Bottom sheet" }
+      ],
+      "default": "centered"
+    },
+    { "type": "image_picker", "id": "image", "label": "Image (Split style)" },
+    { "type": "text", "id": "heading", "default": "Welcome to Rene", "label": "Heading" },
+    { "type": "text", "id": "text", "default": "Subscribe for private previews and seasonal lookbooks.", "label": "Description" },
+    { "type": "text", "id": "button_label", "default": "Join the List", "label": "Button label" },
+    { "type": "range", "id": "delay", "min": 2, "max": 20, "step": 1, "default": 6, "unit": "s", "label": "Delay before showing" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Newsletter popup" }]
+}
+{% endschema %}

@@ -1,0 +1,174 @@
+<section
+  id="BrandValues-{{ section.id }}"
+  class="brand-values section-spacing color-{{ section.settings.color_scheme }} color-section"
+  style="--bv-pt: {{ section.settings.padding_top }}px; --bv-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="h2 brand-values__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="brand-values__grid" style="--bv-cols: {{ section.blocks.size | at_most: 6 }};">
+        {%- for block in section.blocks -%}
+          <div class="brand-values__item" {{ block.shopify_attributes }}>
+            <div class="brand-values__icon" aria-hidden="true">
+              {%- if block.settings.custom_icon != blank -%}
+                {{ block.settings.custom_icon | image_url: width: 96 | image_tag: loading: 'lazy', alt: '' }}
+              {%- else -%}
+                {%- case block.settings.icon -%}
+                  {%- when 'textile' -%}
+                    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="24" cy="25" r="14"/>
+                      <circle cx="24" cy="25" r="10"/>
+                      <path d="M21 8h6v3h-6z"/>
+                      <path d="M20 22c2-2 6-2 8 0s2 6 0 8-6 2-8 0-2-6 0-8z"/>
+                      <path d="M24 19v12M18 25h12"/>
+                    </svg>
+                  {%- when 'leather' -%}
+                    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18 7c2 3 10 3 12 0l4 6c-3 2-3 6 0 9l-2 10c-3-1-5 2-4 6-2 2-6 2-8 0 1-4-1-7-4-6l-2-10c3-3 3-7 0-9l4-6z"/>
+                    </svg>
+                  {%- when 'factory' -%}
+                    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M8 40V22l10 6V22l10 6V16h12v24H8z"/>
+                      <path d="M14 40v-6h6v6M26 40v-6h6v6"/>
+                      <circle cx="34" cy="12" r="5"/>
+                      <path d="M32 12l1.5 1.5L36.5 10.5"/>
+                    </svg>
+                  {%- when 'custom' -%}
+                    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="28" cy="12" r="4"/>
+                      <path d="M22 20h12v14h-3v8h-6v-8h-3V20z"/>
+                      <path d="M12 28c0 5 4 8 10 8h10c3 0 6-2 6-5"/>
+                      <path d="M12 28v-8c0-2 2-4 4-4h3"/>
+                    </svg>
+                  {%- when 'artisan' -%}
+                    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="28" cy="12" r="4"/>
+                      <path d="M22 22c2-3 8-3 10 0l4 8H20l2-8z"/>
+                      <path d="M10 34h28M14 34v-8h8v8M18 26v-4"/>
+                    </svg>
+                  {%- else -%}
+                    <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="24" cy="24" r="15"/>
+                      <ellipse cx="24" cy="24" rx="7" ry="15"/>
+                      <path d="M9 24h30M12 16h24M12 32h24"/>
+                    </svg>
+                {%- endcase -%}
+              {%- endif -%}
+            </div>
+            {%- if block.settings.text != blank -%}
+              <p class="brand-values__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .brand-values {
+    padding-top: var(--bv-pt, 56px);
+    padding-bottom: var(--bv-pb, 56px);
+  }
+  .brand-values__heading {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    color: var(--color-accent);
+  }
+  .brand-values__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem 1.25rem;
+    align-items: start;
+  }
+  @media (min-width: 750px) {
+    .brand-values__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1024px) {
+    .brand-values__grid {
+      grid-template-columns: repeat(var(--bv-cols, 6), minmax(0, 1fr));
+    }
+  }
+  .brand-values__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.9rem;
+    padding: 0 0.35rem;
+  }
+  .brand-values__icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-foreground);
+  }
+  .brand-values__icon img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
+  .brand-values__text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-foreground);
+    max-width: 16ch;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Our Brand Values",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our Brand Values" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 56 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Brand value",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "textile", "label": "Textile legacy" },
+            { "value": "leather", "label": "Genuine leather" },
+            { "value": "factory", "label": "Export-grade factory" },
+            { "value": "custom", "label": "Made-to-order customization" },
+            { "value": "artisan", "label": "Empowering artisans" },
+            { "value": "world", "label": "Made in India / Global" }
+          ],
+          "default": "textile"
+        },
+        { "type": "image_picker", "id": "custom_icon", "label": "Custom icon image (optional)" },
+        { "type": "textarea", "id": "text", "label": "Caption", "default": "Genuine leather products." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Brand Values",
+      "blocks": [
+        { "type": "value", "settings": { "icon": "textile", "text": "Celebrating India's rich textile legacy." } },
+        { "type": "value", "settings": { "icon": "leather", "text": "Genuine leather products." } },
+        { "type": "value", "settings": { "icon": "factory", "text": "An export-grade in-house factory for garments and leather goods." } },
+        { "type": "value", "settings": { "icon": "custom", "text": "Customization of made-to-order products." } },
+        { "type": "value", "settings": { "icon": "artisan", "text": "Empowering skilled artisans." } },
+        { "type": "value", "settings": { "icon": "world", "text": "Made in India, for the world." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

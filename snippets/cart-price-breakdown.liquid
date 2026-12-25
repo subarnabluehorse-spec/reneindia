@@ -1,0 +1,93 @@
+{%- liquid
+  assign mrp_total = 0
+  assign line_discount_total = 0
+  for item in cart.items
+    assign cmp_line = item.final_line_price
+    if item.variant.compare_at_price > item.variant.price
+      assign cmp_calc = item.variant.compare_at_price | times: item.quantity
+      if cmp_calc > cmp_line
+        assign cmp_line = cmp_calc
+      endif
+    endif
+    if item.original_line_price > cmp_line
+      assign cmp_line = item.original_line_price
+    endif
+    assign mrp_total = mrp_total | plus: cmp_line
+    if item.original_line_price > item.final_line_price
+      assign diff = item.original_line_price | minus: item.final_line_price
+      assign line_discount_total = line_discount_total | plus: diff
+    endif
+  endfor
+
+  assign total_savings = mrp_total | minus: cart.total_price
+  assign sale_savings = total_savings | minus: cart.total_discount
+  if sale_savings < 0
+    assign sale_savings = 0
+  endif
+-%}
+
+<div class="cart-breakdown {{ class }}">
+  {%- if mrp_total > cart.total_price -%}
+    <div class="cart-breakdown__row">
+      <span class="text-muted">Items Total</span>
+      <span>{{ mrp_total | money }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if sale_savings > 0 -%}
+    <div class="cart-breakdown__row cart-breakdown__row--discount">
+      <span>Product Discount</span>
+      <span>-{{ sale_savings | money }}</span>
+    </div>
+  {%- endif -%}
+
+  {%- if cart.discount_applications.size > 0 -%}
+    {%- for discount in cart.discount_applications -%}
+      <div class="cart-breakdown__row cart-breakdown__row--discount">
+        <span>Discount ({{ discount.title | escape }})</span>
+        <span>-{{ discount.total_allocated_amount | money }}</span>
+      </div>
+    {%- endfor -%}
+  {%- elsif line_discount_total > 0 or cart.total_discount > 0 -%}
+    {%- assign fallback_disc = cart.total_discount | default: line_discount_total -%}
+    <div class="cart-breakdown__row cart-breakdown__row--discount">
+      <span>Discount</span>
+      <span>-{{ fallback_disc | money }}</span>
+    </div>
+  {%- endif -%}
+
+  <div class="cart-breakdown__row">
+    <span class="text-muted">Shipping</span>
+    <span>Calculated at checkout</span>
+  </div>
+
+  <div class="cart-breakdown__row">
+    <span class="text-muted">Taxes</span>
+    <span>
+      {%- if cart.taxes_included -%}
+        Included in price
+      {%- else -%}
+        Calculated at checkout
+      {%- endif -%}
+    </span>
+  </div>
+
+  {%- if cart.duties_included -%}
+    <div class="cart-breakdown__row">
+      <span class="text-muted">Duties</span>
+      <span>Included in price</span>
+    </div>
+  {%- endif -%}
+
+  {%- if total_savings > 0 -%}
+    <div class="cart-breakdown__savings">
+      <span>Total Savings</span>
+      <span>{{ total_savings | money }}</span>
+    </div>
+  {%- endif -%}
+
+  <div class="cart-breakdown__subtotal">
+    <span>{{ 'cart.subtotal' | t }}</span>
+    <span>{{ cart.total_price | money_with_currency }}</span>
+  </div>
+</div>

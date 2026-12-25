@@ -1,0 +1,856 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_dKYgU9": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/6f89a635a560_rene_womens_desktop_banner.png",
+            "overlay_opacity": 40,
+            "eyebrow": "Garments & Fine Leather",
+            "heading": "TAILORED FOR MEN & WOMEN",
+            "subheading": "Full-grain hides, shearling, and natural-fiber tailoring.",
+            "content_vertical": "bottom",
+            "content_horizontal": "left",
+            "mobile_content_vertical": "inherit",
+            "mobile_content_horizontal": "inherit",
+            "button_label": "Shop Collection",
+            "button_link": "",
+            "button_style": "inherit"
+          }
+        },
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Luxury_Ethnic_Wear_ef5431e5-4ab6-49f0-9b7c-b375ae20d826.avif",
+            "overlay_opacity": 40,
+            "eyebrow": "Men's & Women's Leather",
+            "heading": "The Hide & Wool Edit",
+            "subheading": "Vegetable-tanned leather jackets and structured outerwear.",
+            "content_vertical": "bottom",
+            "content_horizontal": "left",
+            "mobile_content_vertical": "inherit",
+            "mobile_content_horizontal": "inherit",
+            "button_label": "Explore Collection",
+            "button_link": "",
+            "button_style": "inherit"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/2e6828d342d4_rene_arrivals_desktop_banner.png",
+            "overlay_opacity": 40,
+            "eyebrow": "Atelier Garments",
+            "heading": "Everyday Silhouettes",
+            "subheading": "Breathable suiting, knitwear, and enduring leather essentials.",
+            "content_vertical": "bottom",
+            "content_horizontal": "left",
+            "mobile_content_vertical": "inherit",
+            "mobile_content_horizontal": "inherit",
+            "button_label": "Shop New Arrivals",
+            "button_link": "",
+            "button_style": "inherit"
+          }
+        }
+      },
+      "block_order": [
+        "slide_dKYgU9",
+        "slide_1",
+        "slide_2"
+      ],
+      "settings": {
+        "banner_size": "custom",
+        "image_position": "top",
+        "height": 75,
+        "mobile_banner_size": "same",
+        "mobile_height": 65,
+        "mobile_image_position": "top",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "marquee": {
+      "type": "scrolling-marquee",
+      "blocks": {
+        "m1": {
+          "type": "item",
+          "settings": {
+            "text": "Full-Grain Leather"
+          }
+        },
+        "m2": {
+          "type": "item",
+          "settings": {
+            "text": "Men's & Women's Tailoring"
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2"
+      ],
+      "settings": {
+        "speed": 25,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "New Arrivals",
+        "collection": "",
+        "layout_style": "grid",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "featured_carousel": {
+      "type": "featured-collection",
+      "disabled": true,
+      "settings": {
+        "title": "Seasonal Carousel",
+        "collection": "",
+        "layout_style": "carousel",
+        "products_to_show": 8,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "show_view_all": true,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "collection_list": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon1.jpg",
+            "custom_title": "Saree"
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon2.jpg",
+            "custom_title": "Blouse"
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon3.jpg",
+            "custom_title": "Womenswear"
+          }
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon4.jpg",
+            "custom_title": "Kurta"
+          }
+        },
+        "c5": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon5.jpg",
+            "custom_title": "Ethnic Jacket"
+          }
+        },
+        "c6": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon6.jpg",
+            "custom_title": "Shirt"
+          }
+        },
+        "c7": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon7.jpg",
+            "custom_title": "Leather"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7"
+      ],
+      "settings": {
+        "title": "Shop By Category",
+        "card_style": "circular",
+        "image_position": "top",
+        "columns": 7,
+        "show_ornament": true,
+        "ornament_rotate": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "bento_grid": {
+      "type": "bento-grid",
+      "blocks": {
+        "t1": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/img_e9896.jpg",
+            "title": "Men's Leather",
+            "subtitle": "Full-grain jackets & coats",
+            "link": ""
+          }
+        },
+        "t2": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/img_e9885.jpg",
+            "title": "Women's Leather",
+            "subtitle": "Tailored hides & trench silhouettes",
+            "link": ""
+          }
+        },
+        "tile_NWDYaL": {
+          "type": "tile",
+          "settings": {
+            "image": "shopify://shop_images/ivory_studio_portrait_in_textured_vest.png",
+            "title": "Garments & Knitwear",
+            "subtitle": "Wool, cashmere & organic twill",
+            "link": ""
+          }
+        },
+        "t3": {
+          "type": "tile",
+          "disabled": true,
+          "settings": {
+            "title": "Leather Goods",
+            "subtitle": "Belts, totes & small accessories",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "tile_NWDYaL",
+        "t3"
+      ],
+      "settings": {
+        "heading": "Seasonal Highlights",
+        "image_ratio": "4 / 5",
+        "image_position": "top",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "image_with_text": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "image-left",
+        "image": "shopify://shop_images/Elegant_South_Asian_Fashion_Trio.png",
+        "eyebrow": "The Tannery & Atelier",
+        "heading": "Craftsmanship & Materiality",
+        "text": "<p>Every garment and leather piece is cut from full-grain hides and traceable natural fibers—finished with reinforced seams and bespoke hardware for men and women.</p>",
+        "button_label": "Our Story",
+        "button_link": "",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "product_tabs": {
+      "type": "product-tabs",
+      "blocks": {
+        "tab_1": {
+          "type": "tab",
+          "settings": {
+            "title": "Women's Garments & Leather",
+            "collection": "fashion"
+          }
+        },
+        "tab_2": {
+          "type": "tab",
+          "settings": {
+            "title": "Men's Garments & Leather",
+            "collection": "shirt"
+          }
+        }
+      },
+      "block_order": [
+        "tab_1",
+        "tab_2"
+      ],
+      "settings": {
+        "heading": "Curated Edits",
+        "limit": 4,
+        "show_ornament": true,
+        "ornament_rotate": true,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "shop_the_look": {
+      "type": "shop-the-look",
+      "blocks": {
+        "product_pin_DRQ33k": {
+          "type": "product_pin",
+          "settings": {
+            "product": "",
+            "x": 50,
+            "y": 50
+          }
+        },
+        "product_pin_Rwr6tx": {
+          "type": "product_pin",
+          "settings": {
+            "product": "",
+            "x": 50,
+            "y": 90
+          }
+        },
+        "product_pin_fEBHkn": {
+          "type": "product_pin",
+          "settings": {
+            "product": "",
+            "x": 30,
+            "y": 38
+          }
+        }
+      },
+      "block_order": [
+        "product_pin_DRQ33k",
+        "product_pin_Rwr6tx",
+        "product_pin_fEBHkn"
+      ],
+      "disabled": true,
+      "settings": {
+        "eyebrow": "Editorial Lookbook",
+        "heading": "Shop the Look",
+        "subtitle": "Select a numbered pin to inspect each garment in the ensemble.",
+        "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/0537f2bc87aa_wide_elegant_split_composite_fashion_portrait_sce.png?v=1798096380",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "editorial_showcase": {
+      "type": "editorial-showcase",
+      "blocks": {
+        "piece_1": {
+          "type": "piece",
+          "settings": {
+            "product": "",
+            "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/6f89a635a560_rene_womens_desktop_banner.png?v=1798095774",
+            "title": "Architectural Trench",
+            "caption": "Heavyweight brushed cotton twill",
+            "link": ""
+          }
+        },
+        "piece_2": {
+          "type": "piece",
+          "settings": {
+            "product": "",
+            "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/2e6828d342d4_rene_arrivals_desktop_banner.png?v=1798095857",
+            "title": "Structured Wool Coat",
+            "caption": "Relaxed atelier silhouette",
+            "link": ""
+          }
+        },
+        "piece_3": {
+          "type": "piece",
+          "settings": {
+            "product": "",
+            "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/212dcde537b2_a_warm_elegant_high_resolution_softly_lit_fashi.png?v=1798096164",
+            "title": "Monolith Knit Ensemble",
+            "caption": "Traceable merino blend",
+            "link": ""
+          }
+        },
+        "piece_4": {
+          "type": "piece",
+          "settings": {
+            "product": "",
+            "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/0537f2bc87aa_wide_elegant_split_composite_fashion_portrait_sce.png?v=1798096380",
+            "title": "Tailored Trouser Edit",
+            "caption": "Precision pleated drape",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "piece_1",
+        "piece_2",
+        "piece_3",
+        "piece_4"
+      ],
+      "settings": {
+        "eyebrow": "Capsule Story",
+        "heading": "Sculpted Tailoring for Quiet Mornings",
+        "text": "<p>An asymmetric study in heavyweight wool, brushed cotton twill, and relaxed architectural drape.</p>",
+        "button_label": "Explore Capsule",
+        "button_link": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "style_quiz": {
+      "type": "style-quiz",
+      "blocks": {
+        "res_1": {
+          "type": "result",
+          "settings": {
+            "title": "The Tailored Atelier Edit",
+            "description": "Structured silhouettes crafted in organic cotton and brushed wool.",
+            "collection": "all"
+          }
+        },
+        "res_2": {
+          "type": "result",
+          "settings": {
+            "title": "The Full-Grain Leather Edit",
+            "description": "Supple lambskin jackets, shearling coats, and structured leather outerwear for men and women.",
+            "collection": ""
+          }
+        },
+        "res_3": {
+          "type": "result",
+          "settings": {
+            "title": "The Travel & Accessories Edit",
+            "description": "Elevated everyday essentials for travel and relaxed dressing.",
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "res_1",
+        "res_2",
+        "res_3"
+      ],
+      "settings": {
+        "eyebrow": "Personal Stylist",
+        "heading": "Find Your Signature Edit",
+        "q1_title": "What is the primary occasion?",
+        "q1_opt1": "Everyday Tailoring & Work",
+        "q1_opt2": "Full-Grain Leather & Outerwear",
+        "q1_opt3": "Evening, Travel & Accessories",
+        "q2_title": "Which silhouette do you prefer?",
+        "q2_opt1": "Structured & Architectural",
+        "q2_opt2": "Sculpted & Streamlined",
+        "q2_opt3": "Relaxed & Effortless",
+        "q3_title": "Choose your colour palette",
+        "q3_opt1": "Warm Neutrals & Camel",
+        "q3_opt2": "Monochrome & Olive",
+        "q3_opt3": "Deep Navy & Accent",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "leather_craft_showcase": {
+      "type": "leather-craft-showcase",
+      "blocks": {
+        "mat_1": {
+          "type": "material",
+          "settings": {
+            "image": "shopify://shop_images/img_e9896.jpg",
+            "tag": "Leather Outerwear",
+            "title": "Full-Grain Lambskin",
+            "description": "Drum-dyed hides with satin cupro lining for men's biker jackets and women's tailored trenches.",
+            "spec": "1.1mm Vegetable-Tanned",
+            "link_label": "Shop Leather",
+            "link": ""
+          }
+        },
+        "mat_2": {
+          "type": "material",
+          "settings": {
+            "image": "shopify://shop_images/ivory_studio_portrait_in_textured_vest.png",
+            "tag": "Tailored Garments",
+            "title": "Merino & Cotton Twill",
+            "description": "Structured suiting, overshirts, and trousers cut for breathable, year-round movement.",
+            "spec": "320gsm Traceable Fiber",
+            "link_label": "Shop Garments",
+            "link": ""
+          }
+        },
+        "mat_3": {
+          "type": "material",
+          "settings": {
+            "image": "shopify://shop_images/img_e9885.jpg",
+            "tag": "Leather Goods",
+            "title": "Saddle-Stitched Calfskin",
+            "description": "Reinforced belts, structured totes, and everyday leather carry with solid brass hardware.",
+            "spec": "Hand-Finished Edges",
+            "link_label": "Shop Accessories",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "mat_1",
+        "mat_2",
+        "mat_3"
+      ],
+      "settings": {
+        "eyebrow": "Materiality & Craft",
+        "heading": "Hides & Tailored Textiles",
+        "subtext": "From supple full-grain lambskin to heavyweight wool twill, every piece for men and women is engineered to age with character.",
+        "button_label": "Explore All Pieces",
+        "button_link": "",
+        "columns_desktop": "3",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "quote": "Impeccable drape and weight. A permanent staple in my wardrobe.",
+            "author": "Clara M., Paris"
+          }
+        },
+        "q2": {
+          "type": "quote",
+          "settings": {
+            "quote": "Quiet luxury that wears effortlessly.",
+            "author": "Elena R., Milan"
+          }
+        },
+        "q3": {
+          "type": "quote",
+          "settings": {
+            "quote": "The wool coat silhouette is unmatched.",
+            "author": "Marcus T., London"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3"
+      ],
+      "settings": {
+        "heading": "Press & Client Notes",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "trust_badges": {
+      "type": "trust-badges",
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Complimentary Shipping",
+            "text": "On all orders over $150"
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "refresh",
+            "title": "30-Day Returns",
+            "text": "On all orders over $150"
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Secure Checkout",
+            "text": "On all orders over $150"
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "icon": "package",
+            "title": "Plastic-Free Packaging",
+            "text": "On all orders over $150"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    },
+    "logo_list": {
+      "type": "logo-list",
+      "blocks": {
+        "l1": {
+          "type": "logo",
+          "settings": {
+            "name": "VOGUE"
+          }
+        },
+        "logo_NxjCMe": {
+          "type": "logo",
+          "settings": {
+            "name": "VOGUE"
+          }
+        },
+        "logo_efWtyi": {
+          "type": "logo",
+          "settings": {
+            "name": "VOGUE"
+          }
+        },
+        "logo_hd9r7C": {
+          "type": "logo",
+          "settings": {
+            "name": "VOGUE"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "logo_NxjCMe",
+        "logo_efWtyi",
+        "logo_hd9r7C"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "As Featured In",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "f1": {
+          "type": "faq",
+          "settings": {
+            "question": "What is your return policy?",
+            "answer": "<p>We accept unworn returns with original tags within 30 days of delivery.</p>"
+          }
+        },
+        "f2": {
+          "type": "faq",
+          "settings": {
+            "question": "Do you ship internationally?",
+            "answer": "<p>We accept unworn returns with original tags within 30 days of delivery.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2"
+      ],
+      "disabled": true,
+      "settings": {
+        "heading": "Frequently Asked Questions",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "featured_blog": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "The Journal",
+        "blog": "fashion-trends",
+        "post_limit": 3,
+        "columns_desktop": "3",
+        "image_ratio": "1 / 1",
+        "show_view_all": true,
+        "show_tag_badge": true,
+        "show_brand_watermark": true,
+        "show_date": true,
+        "show_reading_time": true,
+        "show_excerpt": true,
+        "show_read_more": true,
+        "read_more_label": "Read More",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "store_locator": {
+      "type": "store-locator",
+      "blocks": {
+        "store_1": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/kasba-5_1_2.jpg",
+            "city": "KOLKATA",
+            "title": "Rene Tower (Kasba)",
+            "address": "Ground Floor, 1842, Rajdanga Main Road, Kolkata - 700107 Phone: (033) 24415533, 8584065003",
+            "directions_label": "Directions",
+            "map_url": "",
+            "store_page_label": "Store Page",
+            "store_url": ""
+          }
+        },
+        "store_2": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/DSC_0342_copy_3.jpg",
+            "city": "KOLKATA",
+            "title": "City Center 2",
+            "address": "Rajarhat, Shop No-D0005, Kolkata - 700157 Ph: (033) 4060 3186, 9831418878",
+            "directions_label": "Directions",
+            "map_url": "",
+            "store_page_label": "Store Page",
+            "store_url": ""
+          }
+        },
+        "store_3": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/dcn-a_4.jpg",
+            "city": "KOLKATA",
+            "title": "Diamond Plaza",
+            "address": "Shop No. 2A, Diamond Plaza, 68 Jessore Road, Kolkata - 700055 Ph: (033) 2952 6055, 7044050398",
+            "directions_label": "Directions",
+            "map_url": "",
+            "store_page_label": "Store Page",
+            "store_url": ""
+          }
+        },
+        "store_4": {
+          "type": "store",
+          "settings": {
+            "image": "shopify://shop_images/DSC_0404_copy_3_3.jpg",
+            "city": "KOLKATA",
+            "title": "Star Mall (Madhyamgram)",
+            "address": "Star Mall 74/Mall/1, Jessore Road (North), Madhyamgram, Kolkata - 700129 M: 9051347200",
+            "directions_label": "Directions",
+            "map_url": "",
+            "store_page_label": "Store Page",
+            "store_url": ""
+          }
+        }
+      },
+      "block_order": [
+        "store_1",
+        "store_2",
+        "store_3",
+        "store_4"
+      ],
+      "settings": {
+        "eyebrow": "Visit Our Flagships",
+        "heading": "Our Stores",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "brand_values": {
+      "type": "brand-values",
+      "blocks": {
+        "val_1": {
+          "type": "value",
+          "settings": {
+            "icon": "textile",
+            "text": "Celebrating India's textile legacy."
+          }
+        },
+        "val_2": {
+          "type": "value",
+          "settings": {
+            "icon": "leather",
+            "text": "Genuine leather products."
+          }
+        },
+        "val_3": {
+          "type": "value",
+          "settings": {
+            "icon": "factory",
+            "text": "An export-grade in-house factory for garments and leather goods."
+          }
+        },
+        "val_4": {
+          "type": "value",
+          "settings": {
+            "icon": "custom",
+            "text": "Customization of made-to-order products."
+          }
+        },
+        "val_5": {
+          "type": "value",
+          "settings": {
+            "icon": "artisan",
+            "text": "Empowering skilled artisans."
+          }
+        },
+        "val_6": {
+          "type": "value",
+          "settings": {
+            "icon": "world",
+            "text": "Made in India, for the world."
+          }
+        }
+      },
+      "block_order": [
+        "val_1",
+        "val_2",
+        "val_3",
+        "val_4",
+        "val_5",
+        "val_6"
+      ],
+      "settings": {
+        "heading": "Our Brand Values",
+        "padding_top": 56,
+        "padding_bottom": 56,
+        "color_scheme": "scheme-2"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Join the Atelier",
+        "subtext": "Private previews, lookbooks, and seasonal releases.",
+        "button_label": "Subscribe",
+        "color_scheme": "scheme-2"
+      }
+    }
+  },
+  "order": [
+    "slideshow",
+    "marquee",
+    "featured_collection",
+    "featured_carousel",
+    "collection_list",
+    "bento_grid",
+    "image_with_text",
+    "product_tabs",
+    "shop_the_look",
+    "editorial_showcase",
+    "style_quiz",
+    "leather_craft_showcase",
+    "testimonials",
+    "trust_badges",
+    "logo_list",
+    "faq",
+    "featured_blog",
+    "store_locator",
+    "brand_values",
+    "newsletter"
+  ]
+}

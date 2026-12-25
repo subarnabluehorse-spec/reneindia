@@ -1,0 +1,208 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section" data-style-quiz="{{ section.id }}">
+  <div class="page-width">
+    <div class="rene-quiz">
+      <header class="rene-quiz__header">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}
+            <span class="rene-eyebrow rene-quiz__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="h2 rene-quiz__heading">{{ section.settings.heading | escape }}</h2>
+          {%- endif -%}
+        </div>
+        <div class="rene-quiz__progress-wrap" data-quiz-progress-wrap>
+          <span class="rene-eyebrow" data-quiz-step-label>Step 1 of 3</span>
+          <div class="rene-quiz__progress" aria-hidden="true">
+            <span class="is-active" data-quiz-bar="0"></span>
+            <span data-quiz-bar="1"></span>
+            <span data-quiz-bar="2"></span>
+          </div>
+        </div>
+      </header>
+
+      {%- comment -%} Step 1: Occasion {%- endcomment -%}
+      <div class="rene-quiz__step" data-quiz-step="0">
+        <h3 class="h3 rene-quiz__q-title">{{ section.settings.q1_title | default: 'What is the primary occasion?' | escape }}</h3>
+        <p class="text-muted rene-quiz__q-sub">Choose the setting that best fits your wardrobe need.</p>
+        <div class="rene-quiz__options">
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="0" data-quiz-tag="0">
+            <span class="rene-eyebrow">Option A</span>
+            <strong>{{ section.settings.q1_opt1 | default: 'Everyday Tailoring & Work' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Crisp layers, trousers &amp; blazers</span>
+          </button>
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="0" data-quiz-tag="1">
+            <span class="rene-eyebrow">Option B</span>
+            <strong>{{ section.settings.q1_opt2 | default: 'Activewear & Movement' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Breathable stretch &amp; studio essentials</span>
+          </button>
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="0" data-quiz-tag="2">
+            <span class="rene-eyebrow">Option C</span>
+            <strong>{{ section.settings.q1_opt3 | default: 'Evening, Travel & Accessories' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Statement finishing pieces</span>
+          </button>
+        </div>
+      </div>
+
+      {%- comment -%} Step 2: Silhouette {%- endcomment -%}
+      <div class="rene-quiz__step" data-quiz-step="1" hidden>
+        <h3 class="h3 rene-quiz__q-title">{{ section.settings.q2_title | default: 'Which silhouette do you prefer?' | escape }}</h3>
+        <p class="text-muted rene-quiz__q-sub">Select your preferred cut and drape.</p>
+        <div class="rene-quiz__options">
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="1" data-quiz-tag="0">
+            <span class="rene-eyebrow">Option A</span>
+            <strong>{{ section.settings.q2_opt1 | default: 'Structured & Architectural' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Clean lines and tailored shoulders</span>
+          </button>
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="1" data-quiz-tag="1">
+            <span class="rene-eyebrow">Option B</span>
+            <strong>{{ section.settings.q2_opt2 | default: 'Sculpted & Streamlined' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Contoured fit built for motion</span>
+          </button>
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="1" data-quiz-tag="2">
+            <span class="rene-eyebrow">Option C</span>
+            <strong>{{ section.settings.q2_opt3 | default: 'Relaxed & Effortless' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Fluid drape for all-day comfort</span>
+          </button>
+        </div>
+        <button type="button" class="link-underline rene-quiz__back" data-quiz-back="0">&larr; Back</button>
+      </div>
+
+      {%- comment -%} Step 3: Palette {%- endcomment -%}
+      <div class="rene-quiz__step" data-quiz-step="2" hidden>
+        <h3 class="h3 rene-quiz__q-title">{{ section.settings.q3_title | default: 'Choose your colour palette' | escape }}</h3>
+        <p class="text-muted rene-quiz__q-sub">Pick the tones you gravitate toward most.</p>
+        <div class="rene-quiz__options">
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="2" data-quiz-tag="0">
+            <span class="rene-quiz__swatches" aria-hidden="true">
+              <i class="rene-quiz__swatch--sand"></i><i class="rene-quiz__swatch--camel"></i><i class="rene-quiz__swatch--ink"></i>
+            </span>
+            <strong>{{ section.settings.q3_opt1 | default: 'Warm Neutrals & Camel' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Oatmeal, stone, sand &amp; espresso</span>
+          </button>
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="2" data-quiz-tag="1">
+            <span class="rene-quiz__swatches" aria-hidden="true">
+              <i class="rene-quiz__swatch--ink"></i><i class="rene-quiz__swatch--olive"></i><i class="rene-quiz__swatch--chalk"></i>
+            </span>
+            <strong>{{ section.settings.q3_opt2 | default: 'Monochrome & Olive' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Charcoal, slate, olive &amp; chalk</span>
+          </button>
+          <button type="button" class="rene-quiz__opt" data-quiz-answer="2" data-quiz-tag="2">
+            <span class="rene-quiz__swatches" aria-hidden="true">
+              <i class="rene-quiz__swatch--navy"></i><i class="rene-quiz__swatch--terracotta"></i><i class="rene-quiz__swatch--ivory"></i>
+            </span>
+            <strong>{{ section.settings.q3_opt3 | default: 'Deep Navy & Accent' | escape }}</strong>
+            <span class="text-muted rene-quiz__opt-sub">Midnight navy, terracotta &amp; ivory</span>
+          </button>
+        </div>
+        <button type="button" class="link-underline rene-quiz__back" data-quiz-back="1">&larr; Back</button>
+      </div>
+
+      {%- comment -%} Results Panels (matched by dominant selection) {%- endcomment -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign res_col = block.settings.collection | default: collections.all
+        -%}
+        <div class="rene-quiz__result" data-quiz-result="{{ forloop.index0 }}" hidden {{ block.shopify_attributes }}>
+          <div class="rene-quiz__result-head">
+            <div>
+              <span class="rene-eyebrow rene-quiz__result-eyebrow">Your Curated Match</span>
+              <h3 class="h2 rene-quiz__result-title">{{ block.settings.title | default: res_col.title | escape }}</h3>
+              {%- if block.settings.description != blank -%}
+                <p class="text-muted rene-quiz__result-desc">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+            </div>
+            <div class="rene-quiz__result-actions">
+              <button type="button" class="button button--secondary button--sm" data-quiz-retake>Retake Quiz</button>
+              <a href="{{ res_col.url }}" class="button button--sm">Shop Collection &rarr;</a>
+            </div>
+          </div>
+
+          <div class="grid grid--2-col grid--4-col-desktop rene-quiz__result-grid">
+            {%- for prod in res_col.products limit: 4 -%}
+              {%- assign pv = prod.selected_or_first_available_variant -%}
+              <article class="rene-quiz__card">
+                <a href="{{ prod.url }}" class="rene-quiz__card-media">
+                  {%- if prod.featured_media -%}
+                    {% render 'responsive-image', image: prod.featured_media, loading: 'lazy', sizes: '(min-width: 990px) 22vw, 45vw', alt: prod.title %}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </a>
+                <div class="rene-quiz__card-body">
+                  <a href="{{ prod.url }}" class="rene-quiz__card-title">{{ prod.title | escape }}</a>
+                  <div class="price rene-quiz__card-price">
+                    {%- if pv.compare_at_price > pv.price -%}
+                      <span class="rene-quiz__card-sale">{{ pv.price | money }}</span>
+                      <s class="text-muted rene-quiz__card-compare">{{ pv.compare_at_price | money }}</s>
+                    {%- else -%}
+                      <span>{{ pv.price | money }}</span>
+                    {%- endif -%}
+                  </div>
+                  <div class="rene-quiz__card-cta">
+                    {%- if prod.has_only_default_variant -%}
+                      <product-form>
+                        {%- form 'product', prod -%}
+                          <input type="hidden" name="id" value="{{ pv.id }}">
+                          <button type="submit" class="button button--sm button--full" {% unless pv.available %}disabled{% endunless %}>
+                            {%- if pv.available -%}Add to Bag{%- else -%}Sold Out{%- endif -%}
+                          </button>
+                        {%- endform -%}
+                      </product-form>
+                    {%- else -%}
+                      <button type="button" class="button button--sm button--full" data-quick-view="{{ prod.url }}">Select Size</button>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </article>
+            {%- endfor -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Interactive style quiz",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Personal Stylist", "label": "Eyebrow label" },
+    { "type": "text", "id": "heading", "default": "Find Your Signature Edit", "label": "Heading" },
+    { "type": "text", "id": "q1_title", "default": "What is the primary occasion?", "label": "Question 1 heading" },
+    { "type": "text", "id": "q1_opt1", "default": "Everyday Tailoring & Work", "label": "Q1 Option A" },
+    { "type": "text", "id": "q1_opt2", "default": "Activewear & Movement", "label": "Q1 Option B" },
+    { "type": "text", "id": "q1_opt3", "default": "Evening, Travel & Accessories", "label": "Q1 Option C" },
+    { "type": "text", "id": "q2_title", "default": "Which silhouette do you prefer?", "label": "Question 2 heading" },
+    { "type": "text", "id": "q2_opt1", "default": "Structured & Architectural", "label": "Q2 Option A" },
+    { "type": "text", "id": "q2_opt2", "default": "Sculpted & Streamlined", "label": "Q2 Option B" },
+    { "type": "text", "id": "q2_opt3", "default": "Relaxed & Effortless", "label": "Q2 Option C" },
+    { "type": "text", "id": "q3_title", "default": "Choose your colour palette", "label": "Question 3 heading" },
+    { "type": "text", "id": "q3_opt1", "default": "Warm Neutrals & Camel", "label": "Q3 Option A" },
+    { "type": "text", "id": "q3_opt2", "default": "Monochrome & Olive", "label": "Q3 Option B" },
+    { "type": "text", "id": "q3_opt3", "default": "Deep Navy & Accent", "label": "Q3 Option C" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "result",
+      "name": "Style match collection",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "title", "default": "The Tailored Edit", "label": "Result title" },
+        { "type": "text", "id": "description", "default": "Refined silhouettes tailored for effortless everyday poise.", "label": "Result description" },
+        { "type": "collection", "id": "collection", "label": "Recommended collection" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Interactive style quiz",
+      "blocks": [
+        { "type": "result", "settings": { "title": "The Tailored Atelier Edit" } },
+        { "type": "result", "settings": { "title": "The Motion & Active Edit" } },
+        { "type": "result", "settings": { "title": "The Travel & Accessories Edit" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

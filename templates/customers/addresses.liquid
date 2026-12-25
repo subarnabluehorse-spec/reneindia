@@ -1,0 +1,41 @@
+<section class="section-spacing color-scheme-1 color-section">
+  <div class="page-width">
+    <a href="{{ routes.account_url }}" class="link-underline addresses-back">&larr; Return to Account details</a>
+    <h1 class="h2 addresses-title">Addresses</h1>
+
+    <details class="addresses-add">
+      <summary class="button">Add a new address</summary>
+      <div class="addresses-add__form">
+        {%- form 'customer_address', customer.new_address -%}
+          <div class="addresses-add__fields">
+            <input type="text" name="address[first_name]" class="field__input" placeholder="First name" value="{{ form.first_name }}">
+            <input type="text" name="address[last_name]" class="field__input" placeholder="Last name" value="{{ form.last_name }}">
+            <input type="text" name="address[address1]" class="field__input" placeholder="Address" value="{{ form.address1 }}">
+            <input type="text" name="address[city]" class="field__input" placeholder="City" value="{{ form.city }}">
+            <input type="text" name="address[country]" class="field__input" placeholder="Country/region" value="{{ form.country }}">
+            <input type="text" name="address[zip]" class="field__input" placeholder="Postal/ZIP code" value="{{ form.zip }}">
+            <label class="addresses-default-check">
+              {{ form.set_as_default_checkbox }} Set as default address
+            </label>
+            <button type="submit" class="button">Add address</button>
+          </div>
+        {%- endform -%}
+      </div>
+    </details>
+
+    <div class="grid grid--1-col grid--3-col-desktop addresses-grid">
+      {%- for address in customer.addresses -%}
+        <div class="addresses-card">
+          {%- if address == customer.default_address -%}
+            <p class="addresses-card__badge">Default</p>
+          {%- endif -%}
+          <div>{{ address | format_address }}</div>
+          <form method="post" action="{{ address.url }}" class="addresses-card__delete">
+            <input type="hidden" name="_method" value="delete">
+            <button type="submit" class="button button--secondary button--sm">Delete</button>
+          </form>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>

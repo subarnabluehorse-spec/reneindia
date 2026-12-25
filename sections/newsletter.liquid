@@ -1,0 +1,30 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section">
+  <div class="page-width newsletter-sec__wrap">
+    {%- if section.settings.heading != blank -%}<h2 class="h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    {%- if section.settings.subtext != blank -%}<p class="text-muted newsletter-sec__sub">{{ section.settings.subtext | escape }}</p>{%- endif -%}
+    {%- form 'customer', id: 'SectionNewsletterForm' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="newsletter-sec__row">
+        <label class="visually-hidden" for="SectionNewsletterEmail-{{ section.id }}">{{ 'blog.comment_form_email' | t }}</label>
+        <input id="SectionNewsletterEmail-{{ section.id }}" type="email" name="contact[email]" class="field__input newsletter-sec__input" placeholder="{{ 'blog.comment_form_email' | t }}" required>
+        <button type="submit" class="button">{{ section.settings.button_label | default: 'Subscribe' | escape }}</button>
+      </div>
+      {%- if form.posted_successfully? -%}
+        <p class="newsletter-sec__success">Thank you for subscribing.</p>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Join the Atelier", "label": "Heading" },
+    { "type": "text", "id": "subtext", "default": "Private previews, lookbooks, and seasonal releases.", "label": "Subtext" },
+    { "type": "text", "id": "button_label", "default": "Subscribe", "label": "Button label" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

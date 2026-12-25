@@ -1,0 +1,129 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section" data-shop-movement="{{ section.id }}">
+  <div class="page-width">
+    <div class="rene-section-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="rene-eyebrow rene-section-head__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2 rene-section-head__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.subtext != blank -%}
+        <p class="text-muted rene-section-head__sub">{{ section.settings.subtext | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="rene-movement">
+      <div class="rene-movement__stage">
+        {%- if section.settings.video != blank -%}
+          {{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: 'rene-movement__video' }}
+        {%- elsif section.settings.image != blank -%}
+          {% render 'responsive-image', image: section.settings.image, loading: 'lazy', sizes: '(min-width: 990px) 58vw, 100vw', alt: section.settings.heading, class: 'rene-movement__video' %}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'rene-movement__video' }}
+        {%- endif -%}
+
+        {%- assign marker_num = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.product != blank -%}
+            {%- assign marker_num = marker_num | plus: 1 -%}
+            <button
+              type="button"
+              class="rene-lookbook__pin{% if marker_num == 1 %} is-active{% endif %}"
+              data-mv-pin="{{ marker_num }}"
+              aria-label="Inspect {{ block.settings.product.title | escape }}"
+              style="left:{{ block.settings.x }}%; top:{{ block.settings.y }}%;"
+              {{ block.shopify_attributes }}
+            >
+              <span>{{ marker_num }}</span>
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+
+        <div class="rene-movement__badge">
+          <span class="rene-eyebrow rene-movement__badge-text">In Motion</span>
+        </div>
+      </div>
+
+      <div class="rene-movement__rail">
+        <div class="rene-lookbook__panel-head">
+          <span class="rene-eyebrow">Featured in Motion</span>
+          <span class="text-muted rene-lookbook__count">{{ marker_num }} Pieces</span>
+        </div>
+
+        <div class="rene-lookbook__list">
+          {%- assign rail_num = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign mp = block.settings.product -%}
+            {%- if mp != blank -%}
+              {%- assign rail_num = rail_num | plus: 1 -%}
+              {%- assign mpv = mp.selected_or_first_available_variant -%}
+              <div class="rene-lookbook__item{% if rail_num == 1 %} is-active{% endif %}" data-mv-card="{{ rail_num }}" {{ block.shopify_attributes }}>
+                <a href="{{ mp.url }}" class="rene-lookbook__thumb">
+                  {%- if mp.featured_media -%}
+                    {% render 'responsive-image', image: mp.featured_media, loading: 'eager', sizes: '160px', alt: mp.title %}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </a>
+                <div class="rene-lookbook__info">
+                  <div class="rene-lookbook__top">
+                    <span class="rene-lookbook__num">0{{ rail_num }}</span>
+                    {%- if block.settings.feature_note != blank -%}
+                      <span>{{ block.settings.feature_note | escape }}</span>
+                    {%- endif -%}
+                  </div>
+                  <h3 class="rene-lookbook__title"><a href="{{ mp.url }}">{{ mp.title | escape }}</a></h3>
+                  <div class="rene-lookbook__price price">{{ mpv.price | money }}</div>
+                  <div class="rene-lookbook__actions">
+                    {%- if mp.has_only_default_variant -%}
+                      <product-form>
+                        {%- form 'product', mp -%}
+                          <input type="hidden" name="id" value="{{ mpv.id }}">
+                          <button type="submit" class="rene-lookbook__add" {% unless mpv.available %}disabled{% endunless %}>Add to Bag</button>
+                        {%- endform -%}
+                      </product-form>
+                    {%- else -%}
+                      <button type="button" class="rene-lookbook__add" data-quick-view="{{ mp.url }}">Select Size</button>
+                    {%- endif -%}
+                  </div>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            <p class="text-muted rene-lookbook__empty">Add product marker blocks to tag garments in motion.</p>
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the movement",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Performance Film", "label": "Eyebrow label" },
+    { "type": "text", "id": "heading", "default": "Shop the Movement", "label": "Heading" },
+    { "type": "text", "id": "subtext", "default": "Select a marker on the film to inspect activewear pieces in motion.", "label": "Subtext" },
+    { "type": "video", "id": "video", "label": "Movement video (autoplay, muted)" },
+    { "type": "image_picker", "id": "image", "label": "Fallback image (when no video)" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "marker",
+      "name": "Video product marker",
+      "limit": 4,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "feature_note", "default": "4-Way Stretch", "label": "Performance note" },
+        { "type": "range", "id": "x", "min": 10, "max": 90, "step": 2, "default": 44, "unit": "%", "label": "Horizontal position" },
+        { "type": "range", "id": "y", "min": 10, "max": 90, "step": 2, "default": 48, "unit": "%", "label": "Vertical position" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shop the movement" }]
+}
+{% endschema %}

@@ -1,0 +1,207 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "logo": "shopify://shop_images/Logo_for_website.png",
+    "logo_width": 120,
+    "logo_width_mobile": 90,
+    "favicon": "",
+    "type_header_font": "playfair_display_n4",
+    "heading_scale": 100,
+    "heading_letter_spacing": -1,
+    "type_primary_font": "dm_sans_n4",
+    "body_scale": 100,
+    "nav_uppercase": true,
+    "theme_design_style": "rene-editorial",
+    "max_page_width": "90rem",
+    "min_page_margin": 32,
+    "grid_gap": 24,
+    "card_corner_radius": 0,
+    "input_corner_radius": 0,
+    "button_style": "solid-square",
+    "button_size": "md",
+    "icon_style": "thin",
+    "icon_scale": 20,
+    "product_card_style": "luxury-minimal",
+    "badge_style": "solid-rect",
+    "product_image_ratio": "3 / 4",
+    "show_secondary_image": true,
+    "show_quick_add": true,
+    "mobile_dock_shop_url": "",
+    "cart_type": "drawer",
+    "cart_drawer_style": "right",
+    "free_shipping_threshold": 150,
+    "show_cart_note": true,
+    "show_cart_upsell": true,
+    "predictive_search_enabled": true,
+    "animations_enabled": true,
+    "animation_style": "fade-up",
+    "social_instagram_link": "#",
+    "social_facebook_link": "#",
+    "social_x_link": "#",
+    "social_linkedin_link": "#",
+    "social_tiktok_link": "#",
+    "social_pinterest_link": "#",
+    "social_youtube_link": "#",
+    "social_snapchat_link": "#",
+    "newsletter_popup_design": "split-left",
+    "newsletter_popup_image": "",
+    "content_for_index": [],
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#fdfbf7",
+          "background_gradient": "",
+          "secondary_background": "#f6f1ea",
+          "text": "#2b1f1e",
+          "muted_text": "#6b5654",
+          "button": "#ba5f5c",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#ba5f5c",
+          "border": "#e8dfd5",
+          "accent": "#ba5f5c",
+          "sale_price": "#ba5f5c",
+          "badge_background": "#ba5f5c",
+          "badge_text": "#ffffff"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#FFE9D7",
+          "background_gradient": "",
+          "secondary_background": "#efe8de",
+          "text": "#2b1f1e",
+          "muted_text": "#6b5654",
+          "button": "#ba5f5c",
+          "button_label": "#ffffff",
+          "secondary_button_label": "#ba5f5c",
+          "border": "#e4dacd",
+          "accent": "#ba5f5c",
+          "sale_price": "#a8322d",
+          "badge_background": "#ba5f5c",
+          "badge_text": "#ffffff"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#ba5f5c",
+          "background_gradient": "",
+          "secondary_background": "#a34d4a",
+          "text": "#ffffff",
+          "muted_text": "#ffe9d7",
+          "button": "#ffffff",
+          "button_label": "#ba5f5c",
+          "secondary_button_label": "#ffffff",
+          "border": "#cf7e7b",
+          "accent": "#ffe9d7",
+          "sale_price": "#ffe9d7",
+          "badge_background": "#ffe9d7",
+          "badge_text": "#2b1f1e"
+        }
+      }
+    }
+  },
+  "presets": {
+    "Rene": {
+      "logo_width": 120,
+      "logo_width_mobile": 90,
+      "type_header_font": "playfair_display_n4",
+      "heading_scale": 100,
+      "heading_letter_spacing": -1,
+      "type_primary_font": "dm_sans_n4",
+      "body_scale": 100,
+      "nav_uppercase": true,
+      "theme_design_style": "rene-editorial",
+      "max_page_width": "90rem",
+      "min_page_margin": 32,
+      "grid_gap": 24,
+      "card_corner_radius": 0,
+      "input_corner_radius": 0,
+      "button_style": "solid-square",
+      "button_size": "md",
+      "icon_style": "thin",
+      "icon_scale": 20,
+      "product_card_style": "luxury-minimal",
+      "badge_style": "rounded",
+      "product_image_ratio": "3 / 4",
+      "show_secondary_image": true,
+      "show_quick_add": true,
+      "cart_type": "drawer",
+      "cart_drawer_style": "right",
+      "free_shipping_threshold": 150,
+      "show_cart_note": true,
+      "show_cart_upsell": true,
+      "predictive_search_enabled": true,
+      "animations_enabled": true,
+      "animation_style": "fade-up",
+      "social_instagram_link": "#",
+      "social_facebook_link": "#",
+      "social_x_link": "#",
+      "social_linkedin_link": "#",
+      "social_tiktok_link": "#",
+      "social_pinterest_link": "#",
+      "social_youtube_link": "#",
+      "social_snapchat_link": "#",
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#faf8f5",
+            "background_gradient": "",
+            "secondary_background": "#f2eee7",
+            "text": "#1a1918",
+            "muted_text": "#6b6761",
+            "button": "#1a1918",
+            "button_label": "#faf8f5",
+            "secondary_button_label": "#1a1918",
+            "border": "#e5e0d8",
+            "accent": "#8c6d46",
+            "sale_price": "#a8322d",
+            "badge_background": "#1a1918",
+            "badge_text": "#faf8f5"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#f2eee7",
+            "background_gradient": "",
+            "secondary_background": "#e8e2d8",
+            "text": "#1a1918",
+            "muted_text": "#5e5a54",
+            "button": "#1a1918",
+            "button_label": "#faf8f5",
+            "secondary_button_label": "#1a1918",
+            "border": "#ddd6cb",
+            "accent": "#8c6d46",
+            "sale_price": "#a8322d",
+            "badge_background": "#1a1918",
+            "badge_text": "#faf8f5"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#1a1918",
+            "background_gradient": "",
+            "secondary_background": "#272523",
+            "text": "#faf8f5",
+            "muted_text": "#b8b2a8",
+            "button": "#faf8f5",
+            "button_label": "#1a1918",
+            "secondary_button_label": "#faf8f5",
+            "border": "#33312e",
+            "accent": "#c9a97e",
+            "sale_price": "#f28b82",
+            "badge_background": "#faf8f5",
+            "badge_text": "#1a1918"
+          }
+        }
+      }
+    }
+  }
+}

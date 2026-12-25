@@ -1,0 +1,62 @@
+<section class="section-spacing color-scheme-1 color-section">
+  <div class="page-width">
+    <a href="{{ routes.account_url }}" class="link-underline order-back-link">&larr; Return to Account details</a>
+    <h1 class="h2 order-title">Order {{ order.name }}</h1>
+    <p class="text-muted">Placed on {{ order.created_at | time_tag: format: 'date_at_time' }}</p>
+
+    <div class="grid grid--1-col grid--2-col-desktop order-grid">
+      <div>
+        <table class="order-table">
+          <thead>
+            <tr class="order-table__head-row">
+              <th class="order-table__cell">Product</th>
+              <th class="order-table__cell">Qty</th>
+              <th class="order-table__cell order-table__cell--right">Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for line_item in order.line_items -%}
+              <tr class="order-table__row">
+                <td class="order-table__cell">
+                  <div>{{ line_item.title | link_to: line_item.product.url }}</div>
+                  {%- if line_item.selling_plan_allocation -%}
+                    <div class="text-muted order-table__meta">{{ line_item.selling_plan_allocation.selling_plan.name }}</div>
+                  {%- endif -%}
+                </td>
+                <td class="order-table__cell">{{ line_item.quantity }}</td>
+                <td class="order-table__cell order-table__cell--right">{{ line_item.final_line_price | money }}</td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <div class="order-summary">
+          <div>Subtotal: {{ order.line_items_subtotal_price | money }}</div>
+          {%- for discount in order.cart_level_discount_applications -%}
+            <div>{{ discount.title }}: -{{ discount.total_allocated_amount | money }}</div>
+          {%- endfor -%}
+          {%- for shipping_method in order.shipping_methods -%}
+            <div>Shipping ({{ shipping_method.title }}): {{ shipping_method.price | money }}</div>
+          {%- endfor -%}
+          {%- for tax_line in order.tax_lines -%}
+            <div>Tax ({{ tax_line.title }} {{ tax_line.rate | times: 100 }}%): {{ tax_line.price | money }}</div>
+          {%- endfor -%}
+          <div class="order-summary__total">Total: {{ order.total_net_amount | money_with_currency }}</div>
+        </div>
+      </div>
+
+      <div class="order-addresses">
+        <div>
+          <h2 class="h3">Billing Address</h2>
+          <p class="text-muted order-status-note">Payment Status: {{ order.financial_status_label }}</p>
+          <div>{{ order.billing_address | format_address }}</div>
+        </div>
+        <div>
+          <h2 class="h3">Shipping Address</h2>
+          <p class="text-muted order-status-note">Fulfillment Status: {{ order.fulfillment_status_label }}</p>
+          <div>{{ order.shipping_address | format_address }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+<section
+  class="section-spacing color-{{ section.settings.color_scheme }} color-section"
+  data-recently-viewed="{{ section.id }}"
+  data-current-handle="{{ product.handle | default: '' }}"
+  hidden
+>
+  <div class="page-width">
+    <h2 class="h2" style="margin-bottom:2rem;">{{ section.settings.heading | escape }}</h2>
+    <div id="RecentlyViewedGrid-{{ section.id }}" class="grid grid--2-col grid--4-col-desktop"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Recently Viewed", "label": "Heading" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Recently viewed" }]
+}
+{% endschema %}

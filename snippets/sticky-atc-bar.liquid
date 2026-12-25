@@ -1,0 +1,47 @@
+{%- assign sticky_variant = product.selected_or_first_available_variant -%}
+<div id="StickyAtcBar" class="sticky-atc color-{{ section.settings.color_scheme }} color-section" hidden>
+  <div class="page-width pdp-sticky-bar">
+    <div class="pdp-sticky-bar__prod">
+      {%- if product.featured_media -%}
+        <img src="{{ product.featured_media | image_url: width: 96 }}" alt="{{ product.title | escape }}" width="40" height="52" loading="lazy">
+      {%- endif -%}
+      <div class="pdp-sticky-bar__meta">
+        <div class="pdp-sticky-bar__title">{{ product.title | escape }}</div>
+        <div class="pdp-sticky-bar__price" data-sticky-atc-price>{{ sticky_variant.price | money }}</div>
+      </div>
+    </div>
+    <div class="pdp-sticky-bar__actions">
+      {%- unless product.has_only_default_variant -%}
+        <label class="visually-hidden" for="StickyVariantSelect-{{ section.id }}">Select variant</label>
+        <select id="StickyVariantSelect-{{ section.id }}" class="select__select pdp-sticky-bar__variant" data-sticky-variant-select>
+          {%- for v in product.variants -%}
+            <option
+              value="{{ v.id }}"
+              data-price="{{ v.price | money | escape }}"
+              data-available="{{ v.available }}"
+              {% if v.id == sticky_variant.id %}selected="selected"{% endif %}
+              {% unless v.available %}disabled{% endunless %}
+            >
+              {{ v.title | escape }}{% unless v.available %} - Sold out{% endunless %}
+            </option>
+          {%- endfor -%}
+        </select>
+      {%- endunless -%}
+      <button
+        type="submit"
+        form="MainProductForm"
+        class="button button--sm pdp-sticky-bar__btn"
+        data-sticky-atc-btn
+        data-label-add="{{ 'products.product.add_to_cart' | t | escape }}"
+        data-label-sold="{{ 'products.product.sold_out' | t | escape }}"
+        {% unless sticky_variant.available %}disabled{% endunless %}
+      >
+        {%- if sticky_variant.available -%}
+          {{ 'products.product.add_to_cart' | t }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
+      </button>
+    </div>
+  </div>
+</div>

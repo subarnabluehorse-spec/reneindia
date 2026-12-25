@@ -1,0 +1,100 @@
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section">
+  <div class="page-width">
+    <header class="search-page__header">
+      <span class="rene-eyebrow search-page__eyebrow">Catalog &amp; Editorial Search</span>
+      <h1 class="h1 search-page__title">{{ 'search.title' | t }}</h1>
+
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+        <label class="visually-hidden" for="SearchPageInput">{{ 'search.title' | t }}</label>
+        <input
+          id="SearchPageInput"
+          class="field__input"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'search.placeholder' | t }}"
+        >
+        <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+      </form>
+    </header>
+
+    {%- if search.performed -%}
+      <p class="text-muted search-page__count">
+        {{ 'search.results_for_html' | t: terms: search.terms, count: search.results_count }}
+      </p>
+
+      {% render 'facets', results: search, results_url: routes.search_url %}
+
+      <div id="ProductGridContainer" data-id="{{ section.id }}">
+        {%- paginate search.results by 16 -%}
+          {%- if search.results_count == 0 -%}
+            <div class="search-page__empty">
+              <p class="text-muted search-page__empty-text">{{ 'search.no_results_html' | t: terms: search.terms }}</p>
+              <a href="{{ routes.all_products_collection_url }}" class="button">Explore All Products</a>
+            </div>
+          {%- else -%}
+            <div class="grid grid--2-col grid--4-col-desktop">
+              {%- for item in search.results -%}
+                {%- case item.object_type -%}
+                  {%- when 'product' -%}
+                    {% render 'product-card', card_product: item %}
+                  {%- else -%}
+                    <article class="product-card search-result-card">
+                      {%- if item.image -%}
+                        <a href="{{ item.url }}" class="product-card__media search-result-card__media">
+                          {% render 'responsive-image', image: item.image, loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', alt: item.title %}
+                        </a>
+                      {%- endif -%}
+                      <div>
+                        <span class="rene-eyebrow search-result-card__type">{{ item.object_type }}</span>
+                        <h3 class="product-card__title search-result-card__title">
+                          <a href="{{ item.url }}" class="link-underline">{{ item.title | escape }}</a>
+                        </h3>
+                        {%- if item.content != blank -%}
+                          <p class="text-muted search-result-card__excerpt">{{ item.content | strip_html | truncatewords: 16 }}</p>
+                        {%- endif -%}
+                      </div>
+                      <a href="{{ item.url }}" class="link-underline search-result-card__link">View {{ item.object_type }} &rarr;</a>
+                    </article>
+                {%- endcase -%}
+              {%- endfor -%}
+            </div>
+
+            {%- if paginate.pages > 1 -%}
+              <nav class="rene-pagination" aria-label="Pagination">
+                {%- if paginate.previous -%}
+                  <a href="{{ paginate.previous.url }}" class="rene-pagination__btn" aria-label="Previous page">&larr; Previous</a>
+                {%- endif -%}
+                <div class="rene-pagination__pages">
+                  {%- for part in paginate.parts -%}
+                    {%- if part.is_link -%}
+                      <a href="{{ part.url }}" class="rene-pagination__page">{{ part.title }}</a>
+                    {%- elsif part.title == paginate.current_page -%}
+                      <span class="rene-pagination__page is-current" aria-current="page">{{ part.title }}</span>
+                    {%- else -%}
+                      <span class="rene-pagination__ellipsis">{{ part.title }}</span>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+                {%- if paginate.next -%}
+                  <a href="{{ paginate.next.url }}" class="rene-pagination__btn" aria-label="Next page">Next &rarr;</a>
+                {%- endif -%}
+              </nav>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.search",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,206 @@
+{% doc %}
+  Outputs global CSS custom properties for color schemes, typography, layout, and design-style presets.
+{% enddoc %}
+{%- liquid
+  assign active_design_style = settings.theme_design_style | default: 'rene-editorial'
+  if request.page_type == 'page'
+    if template.suffix == 'urban'
+      assign active_design_style = 'urban-brutalist'
+    elsif template.suffix == 'muse'
+      assign active_design_style = 'muse-atelier'
+    elsif template.suffix == 'motion'
+      assign active_design_style = 'motion-studio'
+    endif
+  endif
+-%}
+{% style %}
+  {{ settings.type_primary_font | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'weight', 'bold' | font_face: font_display: 'swap' }}
+  {{ settings.type_primary_font | font_modify: 'style', 'italic' | font_face: font_display: 'swap' }}
+  {{ settings.type_header_font | font_face: font_display: 'swap' }}
+
+  {% for scheme in settings.color_schemes -%}
+    {% if forloop.index == 1 %}:root,{% endif %}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-secondary-background: {{ scheme.settings.secondary_background }};
+      --color-foreground: {{ scheme.settings.text }};
+      --color-muted: {{ scheme.settings.muted_text }};
+      --color-button: {{ scheme.settings.button }};
+      --color-button-text: {{ scheme.settings.button_label }};
+      --color-secondary-button-text: {{ scheme.settings.secondary_button_label }};
+      --color-border: {{ scheme.settings.border }};
+      --color-accent: {{ scheme.settings.accent }};
+      --color-heading: {% if scheme.id == 'scheme-3' %}{{ scheme.settings.text }}{% else %}{{ scheme.settings.accent }}{% endif %};
+      --color-sale: {{ scheme.settings.sale_price }};
+      --color-badge-bg: {{ scheme.settings.badge_background }};
+      --color-badge-text: {{ scheme.settings.badge_text }};
+    }
+  {% endfor %}
+
+  :root {
+    --font-primary--family: {{ settings.type_primary_font.family }}, {{ settings.type_primary_font.fallback_families }};
+    --font-primary--style: {{ settings.type_primary_font.style }};
+    --font-primary--weight: {{ settings.type_primary_font.weight }};
+    --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+    --font-heading--family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    --font-heading--weight: {{ settings.type_header_font.weight }};
+    --font-heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --heading-letter-spacing: {{ settings.heading_letter_spacing | times: 0.01 }}em;
+    --nav-text-transform: {% if settings.nav_uppercase %}uppercase{% else %}none{% endif %};
+    --page-width: {{ settings.max_page_width }};
+    --page-margin: {{ settings.min_page_margin }}px;
+    --grid-gap: {{ settings.grid_gap }}px;
+    --card-radius: {{ settings.card_corner_radius }}px;
+    --style-border-radius-inputs: {{ settings.input_corner_radius }}px;
+    --product-image-ratio: {{ settings.product_image_ratio | default: '3 / 4' }};
+    --product-image-fit: {{ settings.product_image_fit | default: 'cover' }};
+    --anim-duration: {{ settings.animation_duration | default: 600 }}ms;
+  }
+
+  {%- if active_design_style == 'urban-brutalist' -%}
+    :root,
+    .color-scheme-1 {
+      --color-background: #e4e6e8;
+      --color-secondary-background: #d6d9dd;
+      --color-foreground: #0d0f12;
+      --color-muted: #4a4f57;
+      --color-button: #d9381e;
+      --color-button-text: #ffffff;
+      --color-secondary-button-text: #0d0f12;
+      --color-border: #b8bec6;
+      --color-accent: #d9381e;
+      --color-sale: #b82a14;
+      --color-badge-bg: #d9381e;
+      --color-badge-text: #ffffff;
+      --card-radius: 0px;
+      --style-border-radius-inputs: 0px;
+      --grid-gap: 16px;
+      --product-image-ratio: 1 / 1;
+    }
+    .color-scheme-2 {
+      --color-background: #d6d9dd;
+      --color-secondary-background: #c8ccd2;
+      --color-foreground: #0d0f12;
+      --color-muted: #434850;
+      --color-button: #0d0f12;
+      --color-button-text: #ffffff;
+      --color-secondary-button-text: #0d0f12;
+      --color-border: #adb3bc;
+      --color-accent: #d9381e;
+      --color-sale: #b82a14;
+      --color-badge-bg: #d9381e;
+      --color-badge-text: #ffffff;
+    }
+    .color-scheme-3 {
+      --color-background: #0d0f12;
+      --color-secondary-background: #1a1e24;
+      --color-foreground: #f4f5f6;
+      --color-muted: #9aa1aa;
+      --color-button: #d9381e;
+      --color-button-text: #ffffff;
+      --color-secondary-button-text: #f4f5f6;
+      --color-border: #2a3038;
+      --color-accent: #ff5a3c;
+      --color-sale: #ff6b57;
+      --color-badge-bg: #d9381e;
+      --color-badge-text: #ffffff;
+    }
+  {%- elsif active_design_style == 'muse-atelier' -%}
+    :root,
+    .color-scheme-1 {
+      --color-background: #edf0ea;
+      --color-secondary-background: #dfe5da;
+      --color-foreground: #1d2d22;
+      --color-muted: #4d5e52;
+      --color-button: #1d2d22;
+      --color-button-text: #edf0ea;
+      --color-secondary-button-text: #1d2d22;
+      --color-border: #c9d2c2;
+      --color-accent: #b66a4b;
+      --color-sale: #a64532;
+      --color-badge-bg: #b66a4b;
+      --color-badge-text: #ffffff;
+      --card-radius: 12px;
+      --style-border-radius-inputs: 12px;
+      --grid-gap: 28px;
+      --product-image-ratio: 4 / 5;
+    }
+    .color-scheme-2 {
+      --color-background: #dfe5da;
+      --color-secondary-background: #d2dacb;
+      --color-foreground: #1d2d22;
+      --color-muted: #46564b;
+      --color-button: #b66a4b;
+      --color-button-text: #ffffff;
+      --color-secondary-button-text: #1d2d22;
+      --color-border: #bac5b2;
+      --color-accent: #b66a4b;
+      --color-sale: #a64532;
+      --color-badge-bg: #1d2d22;
+      --color-badge-text: #edf0ea;
+    }
+    .color-scheme-3 {
+      --color-background: #1d2d22;
+      --color-secondary-background: #283c2e;
+      --color-foreground: #edf0ea;
+      --color-muted: #b0bdb2;
+      --color-button: #edf0ea;
+      --color-button-text: #1d2d22;
+      --color-secondary-button-text: #edf0ea;
+      --color-border: #364d3c;
+      --color-accent: #d9a17a;
+      --color-sale: #f09686;
+      --color-badge-bg: #d9a17a;
+      --color-badge-text: #1d2d22;
+    }
+  {%- elsif active_design_style == 'motion-studio' -%}
+    :root,
+    .color-scheme-1 {
+      --color-background: #111110;
+      --color-secondary-background: #1a1b1d;
+      --color-foreground: #f4f4f2;
+      --color-muted: #9ea2a8;
+      --color-button: #f4f4f2;
+      --color-button-text: #111110;
+      --color-secondary-button-text: #f4f4f2;
+      --color-border: #2a2c30;
+      --color-accent: #4f7cac;
+      --color-sale: #e8786e;
+      --color-badge-bg: #f4f4f2;
+      --color-badge-text: #111110;
+      --card-radius: 4px;
+      --style-border-radius-inputs: 4px;
+      --grid-gap: 20px;
+      --product-image-ratio: 3 / 4;
+    }
+    .color-scheme-2 {
+      --color-background: #1a1b1d;
+      --color-secondary-background: #232528;
+      --color-foreground: #f4f4f2;
+      --color-muted: #9ea2a8;
+      --color-button: #f4f4f2;
+      --color-button-text: #111110;
+      --color-secondary-button-text: #f4f4f2;
+      --color-border: #33363b;
+      --color-accent: #4f7cac;
+      --color-sale: #e8786e;
+      --color-badge-bg: #f4f4f2;
+      --color-badge-text: #111110;
+    }
+    .color-scheme-3 {
+      --color-background: #f4f4f2;
+      --color-secondary-background: #e8e9ec;
+      --color-foreground: #111110;
+      --color-muted: #5b5e63;
+      --color-button: #111110;
+      --color-button-text: #f4f4f2;
+      --color-secondary-button-text: #111110;
+      --color-border: #d5d7dc;
+      --color-accent: #4f7cac;
+      --color-sale: #b83b32;
+      --color-badge-bg: #111110;
+      --color-badge-text: #f4f4f2;
+    }
+  {%- endif -%}
+{% endstyle %}

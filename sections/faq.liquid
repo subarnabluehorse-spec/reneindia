@@ -1,0 +1,39 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section">
+  <div class="page-width faq__wrap">
+    {%- if section.settings.heading != blank -%}<h2 class="h2 faq__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    <div>
+      {%- for block in section.blocks -%}
+        <details class="faq__item" {{ block.shopify_attributes }}>
+          <summary class="faq__summary">
+            <span>{{ block.settings.question | escape }}</span>
+            {% render 'icon', icon: 'plus', size: 16 %}
+          </summary>
+          <div class="text-muted faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Frequently Asked Questions", "label": "Heading" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "default": "What is your return policy?", "label": "Question" },
+        { "type": "richtext", "id": "answer", "default": "<p>We accept unworn returns with original tags within 30 days of delivery.</p>", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "FAQ", "blocks": [{ "type": "faq" }, { "type": "faq" }, { "type": "faq" }] }
+  ]
+}
+{% endschema %}

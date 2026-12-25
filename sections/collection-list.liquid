@@ -1,0 +1,161 @@
+<section
+  class="collection-list section-spacing color-{{ section.settings.color_scheme }} color-section{% if section.settings.background_image != blank %} collection-list--has-bg{% endif %}"
+  {% if section.settings.background_image != blank %}
+    style="background-image: url('{{ section.settings.background_image | image_url: width: 2000 }}');"
+  {% endif %}
+>
+  {%- if section.settings.show_ornament -%}
+    <div class="collection-list__ornament{% if section.settings.ornament_rotate %} is-rotating{% endif %}" aria-hidden="true">
+      {%- if section.settings.ornament_image != blank -%}
+        <img src="{{ section.settings.ornament_image | image_url: width: 600 }}" alt="" width="280" height="280" loading="lazy">
+      {%- else -%}
+        <img src="{{ 'rene-mandala.png' | asset_url }}" alt="" width="280" height="280" loading="lazy">
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="page-width collection-list__inner">
+    {%- if section.settings.title != blank -%}
+      <h2 class="h2 collection-list__heading{% if section.settings.card_style == 'circular' %} collection-list__heading--centered{% endif %}">{{ section.settings.title | escape }}</h2>
+    {%- endif -%}
+
+    <div class="grid grid--2-col grid--{{ section.settings.columns }}-col-desktop">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign col = block.settings.collection
+          assign col_alt = col.title | default: 'Collection'
+          assign col_img = block.settings.image | default: col.featured_image
+          assign img_pos = section.settings.image_position | default: 'top'
+        -%}
+        <article {{ block.shopify_attributes }} class="product-card" data-animate>
+          <a
+            href="{{ col.url | default: routes.collections_url }}"
+            class="product-card__media{% if section.settings.card_style == 'circular' %} collection-list__media--circular{% elsif section.settings.card_style == 'square' %} collection-list__media--square{% endif %}"
+            style="--card-image-position:{{ img_pos }} center;{% if section.settings.card_style == 'adapt' and col_img != blank %} aspect-ratio:{{ col_img.aspect_ratio }};{% endif %}"
+          >
+            {% render 'responsive-image', image: col_img, loading: 'lazy', sizes: '(min-width: 750px) 33vw, 50vw', alt: col_alt, placeholder: 'collection-1' %}
+            {%- if section.settings.card_style == 'overlay' -%}
+              <div class="collection-list__overlay">
+                <span class="h3 collection-list__overlay-title">{{ block.settings.custom_title | default: col.title | default: 'Collection' | escape }}</span>
+              </div>
+            {%- endif -%}
+          </a>
+          {%- unless section.settings.card_style == 'overlay' -%}
+            <h3 class="product-card__title{% if section.settings.card_style == 'circular' %} collection-list__title--centered{% endif %}">
+              <a href="{{ col.url | default: routes.collections_url }}" class="link-underline">
+                {{ block.settings.custom_title | default: col.title | default: 'Collection' | escape }}
+              </a>
+            </h3>
+          {%- endunless -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .collection-list {
+    position: relative;
+    overflow: hidden;
+  }
+  .collection-list--has-bg {
+    background-size: cover;
+    background-position: center;
+  }
+  .collection-list__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .collection-list__ornament {
+    position: absolute;
+    right: -3.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(140px, 18vw, 270px);
+    height: clamp(140px, 18vw, 270px);
+    opacity: 0.38;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .collection-list__ornament img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .collection-list__ornament.is-rotating img {
+    animation: reneMandalaSpin 42s linear infinite;
+  }
+  @keyframes reneMandalaSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .collection-list__ornament.is-rotating img {
+      animation: none;
+    }
+  }
+  .collection-list__heading--centered {
+    text-align: center;
+    color: var(--color-accent);
+  }
+  @media (min-width: 990px) {
+    .grid--6-col-desktop {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .grid--7-col-desktop {
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection list",
+  "settings": [
+    { "type": "text", "id": "title", "default": "Shop by Category", "label": "Heading" },
+    {
+      "type": "select",
+      "id": "card_style",
+      "label": "Card style",
+      "options": [
+        { "value": "adapt", "label": "Adapt to image" },
+        { "value": "portrait", "label": "Portrait cards" },
+        { "value": "square", "label": "Square cards" },
+        { "value": "circular", "label": "Circular categories" },
+        { "value": "overlay", "label": "Text-overlay cards" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image focal position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "top"
+    },
+    { "type": "range", "id": "columns", "min": 2, "max": 7, "step": 1, "default": 3, "label": "Desktop columns" },
+    { "type": "image_picker", "id": "background_image", "label": "Background texture image (optional)" },
+    { "type": "checkbox", "id": "show_ornament", "label": "Show side mandala ornament", "default": false },
+    { "type": "image_picker", "id": "ornament_image", "label": "Custom mandala/GIF image (optional)" },
+    { "type": "checkbox", "id": "ornament_rotate", "label": "Animate mandala rotation", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Custom image" },
+        { "type": "text", "id": "custom_title", "label": "Custom title" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Collection list", "blocks": [{ "type": "collection" }, { "type": "collection" }, { "type": "collection" }] }
+  ]
+}
+{% endschema %}

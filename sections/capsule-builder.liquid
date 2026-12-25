@@ -1,0 +1,129 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section" data-capsule-builder="{{ section.id }}" data-sample-money="{{ 100 | money | escape }}">
+  <div class="page-width">
+    <div class="rene-capsule__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="rene-eyebrow rene-capsule__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2 rene-capsule__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.subtext != blank -%}
+        <p class="text-muted rene-capsule__subtext">{{ section.settings.subtext | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="rene-capsule">
+      <div class="rene-capsule__slots">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign slot_col = block.settings.collection
+            assign slot_products = slot_col.products
+            if slot_products == blank or slot_products.size == 0
+              assign slot_products = collections.all.products
+            endif
+          -%}
+          <div class="rene-capsule__slot" data-capsule-slot="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+            <div class="rene-capsule__slot-head">
+              <span class="rene-eyebrow">{{ block.settings.slot_label | default: 'Piece' | escape }}</span>
+              <span class="text-muted rene-capsule__slot-name" data-slot-selected-name></span>
+            </div>
+            <div class="rene-capsule__options">
+              {%- assign opt_count = 0 -%}
+              {%- for prod in slot_products -%}
+                {%- if prod.available and opt_count < 3 -%}
+                  {%- assign opt_count = opt_count | plus: 1 -%}
+                  {%- assign pv = prod.selected_or_first_available_variant -%}
+                  <button
+                    type="button"
+                    class="rene-capsule__option{% if opt_count == 1 %} is-selected{% endif %}"
+                    data-capsule-option
+                    data-variant-id="{{ pv.id }}"
+                    data-price="{{ pv.price }}"
+                    data-compare-price="{{ pv.compare_at_price | default: pv.price }}"
+                    data-price-formatted="{{ pv.price | money }}"
+                    data-compare-formatted="{% if pv.compare_at_price > pv.price %}{{ pv.compare_at_price | money }}{% endif %}"
+                    data-title="{{ prod.title | escape }}"
+                    data-img="{% if prod.featured_media %}{{ prod.featured_media | image_url: width: 240 }}{% endif %}"
+                    aria-pressed="{% if opt_count == 1 %}true{% else %}false{% endif %}"
+                  >
+                    <span class="rene-capsule__opt-thumb">
+                      {%- if prod.featured_media -%}
+                        <img src="{{ prod.featured_media | image_url: width: 200 }}" alt="{{ prod.title | escape }}" width="200" height="266" loading="lazy">
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag }}
+                      {%- endif -%}
+                    </span>
+                    <span class="rene-capsule__opt-title">{{ prod.title | escape }}</span>
+                    <span class="rene-capsule__opt-price price">
+                      {%- if pv.compare_at_price > pv.price -%}
+                        <span class="rene-capsule__sale">{{ pv.price | money }}</span>
+                        <s class="text-muted rene-capsule__compare">{{ pv.compare_at_price | money }}</s>
+                      {%- else -%}
+                        <span>{{ pv.price | money }}</span>
+                      {%- endif -%}
+                    </span>
+                  </button>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <aside class="rene-capsule__summary">
+        <span class="rene-eyebrow rene-capsule__sum-eyebrow">Your Coordinated Edit</span>
+        <h3 class="h3 rene-capsule__sum-title">Wardrobe Summary</h3>
+        <div class="rene-capsule__summary-list" data-capsule-summary-list></div>
+        <div class="rene-capsule__summary-foot">
+          <div class="rene-capsule__sum-total-row">
+            <span class="text-muted rene-capsule__sum-label">Total (<span data-capsule-count>0</span> pieces)</span>
+            <div class="rene-capsule__sum-right">
+              <s class="text-muted price rene-capsule__sum-compare" data-capsule-compare-total hidden></s>
+              <strong class="price rene-capsule__sum-total" data-capsule-total></strong>
+              <div class="rene-capsule__sum-savings" data-capsule-savings hidden></div>
+            </div>
+          </div>
+          <button type="button" class="button button--full" data-capsule-add-all>
+            {{ section.settings.button_label | default: 'Add Wardrobe to Bag' | escape }}
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Capsule wardrobe builder",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Wardrobe System", "label": "Eyebrow label" },
+    { "type": "text", "id": "heading", "default": "Capsule Wardrobe Builder", "label": "Heading" },
+    { "type": "text", "id": "subtext", "default": "Select one piece from each category to build a coordinated seasonal wardrobe.", "label": "Subtext" },
+    { "type": "text", "id": "button_label", "default": "Add Wardrobe to Bag", "label": "Button label" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "slot",
+      "name": "Wardrobe slot",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "slot_label", "default": "Top", "label": "Category label" },
+        { "type": "collection", "id": "collection", "label": "Collection for this slot" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Capsule wardrobe builder",
+      "blocks": [
+        { "type": "slot", "settings": { "slot_label": "Outerwear" } },
+        { "type": "slot", "settings": { "slot_label": "Tops & Knitwear" } },
+        { "type": "slot", "settings": { "slot_label": "Bottoms" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

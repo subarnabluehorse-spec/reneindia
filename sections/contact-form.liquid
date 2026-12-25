@@ -1,0 +1,37 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section">
+  <div class="page-width contact-form__wrap">
+    {%- if section.settings.heading != blank -%}<h2 class="h2 contact-form__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    {%- form 'contact', id: 'ContactForm' -%}
+      {%- if form.posted_successfully? -%}
+        <p role="status" class="contact-form__success">Thank you for contacting us. We will respond shortly.</p>
+      {%- endif -%}
+      {{ form.errors | default_errors }}
+      <div class="contact-form__fields">
+        <div>
+          <label for="ContactName-{{ section.id }}" class="contact-form__label">{{ 'blog.comment_form_name' | t }}</label>
+          <input id="ContactName-{{ section.id }}" class="field__input" type="text" name="contact[name]" value="{{ form.name }}" required>
+        </div>
+        <div>
+          <label for="ContactEmail-{{ section.id }}" class="contact-form__label">{{ 'blog.comment_form_email' | t }}</label>
+          <input id="ContactEmail-{{ section.id }}" class="field__input" type="email" name="contact[email]" value="{{ form.email }}" required>
+        </div>
+        <div>
+          <label for="ContactBody-{{ section.id }}" class="contact-form__label">Message</label>
+          <textarea id="ContactBody-{{ section.id }}" class="field__input" rows="5" name="contact[body]" required>{{ form.body }}</textarea>
+        </div>
+        <button type="submit" class="button">{{ 'blog.comment_form_submit' | t }}</button>
+      </div>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Contact Client Services", "label": "Heading" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

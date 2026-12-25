@@ -1,0 +1,362 @@
+{%- liquid
+  assign footer_style = section.settings.footer_style | default: 'multi-column'
+  assign resolved_footer_logo = section.settings.footer_logo | default: settings.logo
+  assign has_brand_block = false
+  for block in section.blocks
+    if block.type == 'brand'
+      assign has_brand_block = true
+      break
+    endif
+  endfor
+-%}
+<footer class="full-width site-footer site-footer--{{ footer_style }} section-spacing color-{{ section.settings.color_scheme }} color-section">
+  <div class="page-width">
+    {%- if footer_style == 'editorial-logo' -%}
+      <div class="site-footer__editorial-brand">
+        {%- if section.settings.show_footer_logo and resolved_footer_logo != blank -%}
+          <a href="{{ routes.root_url }}" class="site-footer__logo-link">
+            {{ resolved_footer_logo | image_url: width: 640 | image_tag: width: section.settings.footer_logo_width, alt: shop.name, class: 'site-footer__logo-img' }}
+          </a>
+        {%- else -%}
+          {{ shop.name }}
+        {%- endif -%}
+      </div>
+    {%- elsif section.settings.show_footer_logo and resolved_footer_logo != blank and has_brand_block == false and footer_style != 'brand-inline' -%}
+      <div class="site-footer__top-logo">
+        <a href="{{ routes.root_url }}" class="site-footer__logo-link">
+          {{ resolved_footer_logo | image_url: width: 640 | image_tag: width: section.settings.footer_logo_width, alt: shop.name, class: 'site-footer__logo-img' }}
+        </a>
+      </div>
+    {%- endif -%}
+
+    <div class="site-footer__grid site-footer__grid--{{ footer_style }}">
+      {%- if footer_style == 'brand-inline' and has_brand_block == false -%}
+        <div class="site-footer__brand-col">
+          <a href="{{ routes.root_url }}" class="site-footer__logo-link">
+            {%- if section.settings.show_footer_logo and resolved_footer_logo != blank -%}
+              {{ resolved_footer_logo | image_url: width: 560 | image_tag: width: section.settings.footer_logo_width, alt: shop.name, class: 'site-footer__logo-img' }}
+            {%- else -%}
+              <span class="site-footer__brand-name">{{ shop.name }}</span>
+            {%- endif -%}
+          </a>
+          {%- if section.settings.brand_description != blank -%}
+            <div class="text-muted site-footer__brand-desc">{{ section.settings.brand_description }}</div>
+          {%- endif -%}
+          {%- if section.settings.show_brand_social -%}
+            {% render 'social-icons', class: 'site-footer__brand-social' %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'brand' -%}
+              {%- assign brand_logo = block.settings.logo | default: resolved_footer_logo -%}
+              {%- assign brand_logo_w = block.settings.logo_width | default: section.settings.footer_logo_width | default: 140 -%}
+              <div class="site-footer__brand-block" style="text-align:{{ block.settings.alignment | default: 'left' }};">
+                <a href="{{ routes.root_url }}" class="site-footer__logo-link">
+                  {%- if section.settings.show_footer_logo and brand_logo != blank -%}
+                    {{ brand_logo | image_url: width: 560 | image_tag: width: brand_logo_w, alt: shop.name, class: 'site-footer__logo-img' }}
+                  {%- else -%}
+                    <span class="site-footer__brand-name site-footer__brand-name--block">{{ shop.name }}</span>
+                  {%- endif -%}
+                </a>
+                {%- if block.settings.description != blank -%}
+                  <div class="text-muted site-footer__brand-desc">{{ block.settings.description }}</div>
+                {%- endif -%}
+                {%- if block.settings.show_social -%}
+                  {% render 'social-icons', class: 'site-footer__brand-social' %}
+                {%- endif -%}
+              </div>
+
+            {%- when 'link_list' -%}
+              <details class="footer-accordion" open>
+                <summary class="footer-accordion__summary">
+                  <span>{{ block.settings.heading | default: block.settings.menu.title | escape }}</span>
+                  {% render 'icon', icon: 'chevron-down', size: 16, class: 'footer-accordion__icon' %}
+                </summary>
+                <ul class="site-footer__menu-list">
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}" class="link-underline">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+
+            {%- when 'newsletter' -%}
+              <div class="site-footer__newsletter">
+                {%- if block.settings.heading != blank -%}
+                  <h2 class="h3 site-footer__nl-heading">{{ block.settings.heading | escape }}</h2>
+                {%- endif -%}
+                {%- if block.settings.subtext != blank -%}
+                  <p class="text-muted site-footer__nl-sub">{{ block.settings.subtext | escape }}</p>
+                {%- endif -%}
+                {%- form 'customer', id: 'FooterNewsletterForm' -%}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="site-footer__nl-row">
+                    <label class="visually-hidden" for="FooterNewsletterEmail">{{ 'blog.comment_form_email' | t }}</label>
+                    <input id="FooterNewsletterEmail" type="email" name="contact[email]" class="field__input site-footer__nl-input" placeholder="Email address" required>
+                    <button type="submit" class="site-footer__nl-btn">{{ block.settings.button_label | default: 'JOIN' | escape }}</button>
+                  </div>
+                  {%- if form.posted_successfully? -%}
+                    <p class="site-footer__nl-success">Thank you for subscribing.</p>
+                  {%- endif -%}
+                {%- endform -%}
+              </div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="site-footer__copyright">
+        {%- if section.settings.show_copyright -%}
+          {%- if section.settings.copyright_text != blank -%}
+            <span>{{ section.settings.copyright_text | escape }}</span>
+          {%- else -%}
+            <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}</span>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if section.settings.show_policies -%}
+          {%- for policy in shop.policies -%}
+            {%- if policy != blank -%}
+              <a href="{{ policy.url }}" class="site-footer__policy-link">{{ policy.title | escape }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      {%- render 'localization-selector', id_prefix: 'Footer' -%}
+
+      <div class="site-footer__meta-right">
+        {%- assign hide_bottom_social = false -%}
+        {%- if footer_style == 'brand-inline' and has_brand_block == false and section.settings.show_brand_social -%}
+          {%- assign hide_bottom_social = true -%}
+        {%- endif -%}
+        {%- if section.settings.show_social and hide_bottom_social == false -%}
+          {% render 'social-icons' %}
+        {%- endif -%}
+
+        {%- if section.settings.show_payment_icons -%}
+          <div class="site-footer__payments">
+            {%- for type in shop.enabled_payment_types -%}
+              {{ type | payment_type_svg_tag }}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_back_to_top -%}
+          <button type="button" class="icon-btn" data-scroll-top aria-label="Back to top">
+            {% render 'icon', icon: 'arrow-left', size: 16, class: 'rotate-90' %}
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .site-footer {
+    border-top: 2px solid var(--color-accent);
+    padding-top: 3.5rem;
+    padding-bottom: 2rem;
+  }
+  .site-footer__brand-name {
+    font-family: var(--font-heading--family);
+    font-size: 1.65rem;
+    color: var(--color-accent);
+    letter-spacing: -0.01em;
+    display: inline-block;
+    margin-bottom: 0.6rem;
+  }
+  .site-footer__brand-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    max-width: 24rem;
+  }
+  .site-footer__brand-social {
+    margin-top: 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .site-footer__brand-social a {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+  .site-footer__brand-social a:hover {
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+  .footer-accordion__summary {
+    color: var(--color-accent);
+    font-family: var(--font-heading--family);
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+  .site-footer__menu-list a {
+    font-size: 0.875rem;
+    transition: color 0.2s ease;
+  }
+  .site-footer__menu-list a:hover {
+    color: var(--color-accent);
+  }
+  .site-footer__newsletter {
+    background: transparent;
+    border: none;
+    padding: 0;
+    max-width: 22rem;
+  }
+  .site-footer__nl-heading {
+    color: var(--color-accent);
+    margin-bottom: 0.5rem;
+  }
+  .site-footer__nl-sub {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .site-footer__nl-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    border-bottom: 1px solid var(--color-foreground);
+    padding-bottom: 0.25rem;
+  }
+  .site-footer__nl-input {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0.45rem 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+  .site-footer__nl-input:focus {
+    outline: none;
+    box-shadow: none;
+  }
+  .site-footer__nl-btn {
+    background: transparent;
+    border: none;
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.45rem 0 0.45rem 0.5rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .site-footer__nl-btn:hover {
+    opacity: 0.75;
+  }
+  .site-footer__bottom {
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.35rem;
+    margin-top: 2.5rem;
+  }
+  .site-footer [data-scroll-top] {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--color-accent);
+    color: var(--color-accent);
+    background: #ffffff;
+  }
+  .site-footer [data-scroll-top]:hover {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.footer",
+  "settings": [
+    {
+      "type": "select",
+      "id": "footer_style",
+      "label": "Footer layout",
+      "options": [
+        { "value": "multi-column", "label": "1. Classic multi-column" },
+        { "value": "brand-inline", "label": "2. Brand & social left + inline menus" },
+        { "value": "minimal-centered", "label": "3. Minimal centered" },
+        { "value": "editorial-logo", "label": "4. Large editorial logo" },
+        { "value": "newsletter-focused", "label": "5. Newsletter-focused" },
+        { "value": "split", "label": "6. Split premium footer" }
+      ],
+      "default": "brand-inline"
+    },
+    { "type": "checkbox", "id": "show_footer_logo", "label": "Show logo in footer", "default": true },
+    { "type": "image_picker", "id": "footer_logo", "label": "Footer logo (optional)", "info": "Falls back to global Brand & Logo if empty." },
+    { "type": "range", "id": "footer_logo_width", "min": 60, "max": 320, "step": 10, "default": 140, "unit": "px", "label": "Footer logo width" },
+    { "type": "richtext", "id": "brand_description", "default": "<p>Timeless silhouettes crafted in natural fibers, designed for effortless everyday elegance.</p>", "label": "Brand description (for Brand & social left layout)" },
+    { "type": "checkbox", "id": "show_brand_social", "default": true, "label": "Show social icons under brand description" },
+    { "type": "checkbox", "id": "show_social", "default": true, "label": "Show social media icons" },
+    { "type": "checkbox", "id": "show_copyright", "default": true, "label": "Show copyright text" },
+    { "type": "text", "id": "copyright_text", "label": "Custom copyright text", "info": "Leave blank to display © Year Store Name." },
+    { "type": "checkbox", "id": "show_policies", "default": true, "label": "Show store policy links" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "t:labels.show_payment_icons", "default": true },
+    { "type": "checkbox", "id": "show_back_to_top", "default": true, "label": "Show back-to-top button" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand info",
+      "limit": 1,
+      "settings": [
+        { "type": "image_picker", "id": "logo", "label": "Custom block logo (optional)" },
+        { "type": "range", "id": "logo_width", "min": 60, "max": 280, "step": 10, "default": 140, "unit": "px", "label": "Logo width" },
+        {
+          "type": "select",
+          "id": "alignment",
+          "label": "Alignment",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "center", "label": "Center" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "left"
+        },
+        { "type": "richtext", "id": "description", "default": "<p>Timeless silhouettes crafted in natural fibers.</p>", "label": "Description" },
+        { "type": "checkbox", "id": "show_social", "default": true, "label": "Show social icons below description" }
+      ]
+    },
+    {
+      "type": "link_list",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "default": "Explore", "label": "Heading" },
+        { "type": "link_list", "id": "menu", "default": "footer", "label": "t:labels.menu" }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "default": "Newsletter", "label": "Heading" },
+        { "type": "text", "id": "subtext", "default": "Receive early access to seasonal collections.", "label": "Subtext" },
+        { "type": "text", "id": "button_label", "default": "Subscribe", "label": "Button label" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "brand" },
+      { "type": "link_list" },
+      { "type": "newsletter" }
+    ]
+  }
+}
+{% endschema %}

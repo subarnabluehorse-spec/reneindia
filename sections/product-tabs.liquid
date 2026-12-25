@@ -1,0 +1,134 @@
+<section class="product-tabs section-spacing color-{{ section.settings.color_scheme }} color-section" data-product-tabs>
+  {%- if section.settings.show_ornament -%}
+    <div class="product-tabs__ornament{% if section.settings.ornament_rotate %} is-rotating{% endif %}" aria-hidden="true">
+      {%- if section.settings.ornament_image != blank -%}
+        <img src="{{ section.settings.ornament_image | image_url: width: 600 }}" alt="" width="260" height="260" loading="lazy">
+      {%- else -%}
+        <img src="{{ 'rene-mandala.png' | asset_url }}" alt="" width="260" height="260" loading="lazy">
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  <div class="page-width product-tabs__inner">
+    <div class="product-tabs__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="h2" style="margin:0;">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      <div class="product-tabs__tablist" role="tablist">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            role="tab"
+            class="button button--sm {% unless forloop.first %}button--secondary{% endunless %}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            data-tab-target="Tab-{{ section.id }}-{{ forloop.index }}"
+            {{ block.shopify_attributes }}
+          >
+            {{ block.settings.title | default: block.settings.collection.title | default: 'Collection' | escape }}
+          </button>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- for block in section.blocks -%}
+      <div id="Tab-{{ section.id }}-{{ forloop.index }}" role="tabpanel" {% unless forloop.first %}hidden{% endunless %}>
+        <div class="grid grid--2-col grid--4-col-desktop">
+          {%- for product in block.settings.collection.products limit: section.settings.limit -%}
+            {% render 'product-card', card_product: product %}
+          {%- else -%}
+            {%- for i in (1..4) -%}
+              <div class="product-card">
+                <div class="product-card__media">{{ 'product-' | append: i | placeholder_svg_tag }}</div>
+                <h3 class="product-card__title">Rene Garment {{ i }}</h3>
+                <div class="price">$195.00</div>
+              </div>
+            {%- endfor -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .product-tabs {
+    position: relative;
+    overflow: hidden;
+  }
+  .product-tabs__inner {
+    position: relative;
+    z-index: 1;
+  }
+  .product-tabs__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .product-tabs__tablist {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .product-tabs__ornament {
+    position: absolute;
+    left: calc(clamp(120px, 18vw, 260px) * -0.5);
+    top: 50%;
+    transform: translateY(-50%);
+    width: clamp(120px, 18vw, 260px);
+    height: clamp(120px, 18vw, 260px);
+    opacity: 0.38;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .product-tabs__ornament img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .product-tabs__ornament.is-rotating img {
+    animation: reneTabsMandalaSpin 42s linear infinite;
+  }
+  @keyframes reneTabsMandalaSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .product-tabs__ornament.is-rotating img {
+      animation: none;
+    }
+  }
+  @media (min-width: 990px) {
+    .product-tabs .grid--4-col-desktop {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product tabs",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Curated Edits", "label": "Heading" },
+    { "type": "range", "id": "limit", "min": 2, "max": 8, "step": 2, "default": 4, "label": "Products per tab" },
+    { "type": "checkbox", "id": "show_ornament", "label": "Show left-side mandala ornament", "default": true },
+    { "type": "image_picker", "id": "ornament_image", "label": "Custom mandala/GIF image (optional)" },
+    { "type": "checkbox", "id": "ornament_rotate", "label": "Animate mandala rotation", "default": true },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Collection tab",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Tab label" },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Product tabs", "blocks": [{ "type": "tab", "settings": { "title": "New Arrivals" } }, { "type": "tab", "settings": { "title": "Essentials" } }] }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,55 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "collection",
+      "blocks": {
+        "editorial_break_1": {
+          "type": "editorial_break",
+          "settings": {
+            "position": 5,
+            "span_2_col": true,
+            "image": "",
+            "eyebrow": "Seasonal Edit",
+            "heading": "Crafted in Natural Fibers",
+            "text": "Explore our curated seasonal capsule.",
+            "button_label": "Explore Edit",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "editorial_break_1"
+      ],
+      "settings": {
+        "banner_style": "overlay",
+        "banner_image": "",
+        "plp_style": "modern",
+        "filter_style": "horizontal",
+        "card_style_override": "commercial-bordered",
+        "image_ratio": "3 / 4",
+        "columns_desktop": "4",
+        "columns_mobile": "2",
+        "products_per_page": 16,
+        "pagination_style": "infinite",
+        "show_breadcrumbs": true,
+        "show_product_count": true,
+        "show_grid_switcher": true,
+        "padding_top": 48,
+        "padding_bottom": 64,
+        "color_scheme": ""
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

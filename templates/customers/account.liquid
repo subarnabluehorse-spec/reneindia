@@ -1,0 +1,64 @@
+<section class="section-spacing color-scheme-1 color-section">
+  <div class="page-width">
+    <div class="account-header">
+      <h1 class="h2 account-header__title">Account</h1>
+      <a href="{{ routes.account_logout_url }}" class="link-underline">Log out</a>
+    </div>
+
+    <div class="grid grid--1-col grid--2-col-desktop account-grid">
+      <div>
+        <h2 class="h3 account-section-title">Order history</h2>
+        {%- paginate customer.orders by 20 -%}
+          {%- if customer.orders.size > 0 -%}
+            <div class="account-orders">
+              {%- for order in customer.orders -%}
+                <div class="account-order-card">
+                  <div class="account-order-thumbs">
+                    {%- for line_item in order.line_items limit: 4 -%}
+                      <div class="account-order-thumb">
+                        {%- if line_item.image -%}
+                          {{ line_item.image | image_url: width: 160 | image_tag: loading: 'lazy', alt: line_item.title, class: 'account-order-thumb__img' }}
+                        {%- else -%}
+                          {{ 'product-1' | placeholder_svg_tag }}
+                        {%- endif -%}
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                  <div class="account-order-meta">
+                    <div>
+                      <div class="account-order-name">
+                        {{ order.name }} &middot; {{ order.fulfillment_status_label }}
+                      </div>
+                      <div class="text-muted account-order-sub">
+                        {{ order.created_at | time_tag: format: 'date' }} &middot; {{ order.financial_status_label }} &middot; {{ order.total_net_amount | money_with_currency }}
+                      </div>
+                    </div>
+                    <a href="{{ order.customer_url }}" class="button button--secondary button--sm">View order</a>
+                  </div>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- else -%}
+            <p class="text-muted">You haven't placed any orders yet.</p>
+          {%- endif -%}
+          {{ paginate | default_pagination }}
+        {%- endpaginate -%}
+      </div>
+
+      <div class="account-details-card">
+        <h2 class="h3 account-section-title">Account details</h2>
+        <div>{{ customer.default_address | format_address }}</div>
+        <a href="{{ routes.account_addresses_url }}" class="link-underline account-addresses-link">
+          View addresses ({{ customer.addresses_count }})
+        </a>
+      </div>
+    </div>
+
+    {%- if settings.enable_wishlist -%}
+      <div class="account-wishlist">
+        <h2 class="h3 account-wishlist__title">Saved Wishlist (<span data-wishlist-count>0</span>)</h2>
+        <div id="AccountWishlistGrid" class="grid grid--2-col grid--4-col-desktop account-wishlist__grid"></div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>

@@ -1,0 +1,343 @@
+<section
+  id="StoreLocator-{{ section.id }}"
+  class="store-locator section-spacing color-{{ section.settings.color_scheme }} color-section"
+  data-store-locator
+  style="--sl-pt: {{ section.settings.padding_top }}px; --sl-pb: {{ section.settings.padding_bottom }}px;"
+>
+  <div class="page-width">
+    <div class="store-locator__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="rene-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="h2 store-locator__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+    </div>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="store-locator__split">
+        <div class="store-locator__stage">
+          {%- for block in section.blocks -%}
+            <div
+              class="store-locator__panel{% if forloop.first %} is-active{% endif %}"
+              data-store-panel="{{ forloop.index0 }}"
+              {% unless forloop.first %}hidden{% endunless %}
+            >
+              <div class="store-locator__media">
+                {%- if block.settings.image != blank -%}
+                  {% render 'responsive-image', image: block.settings.image, loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', alt: block.settings.title %}
+                {%- else -%}
+                  {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+                {%- if block.settings.city != blank -%}
+                  <span class="store-locator__badge">{{ block.settings.city | escape }}</span>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="store-locator__list" role="tablist" aria-label="{{ section.settings.heading | default: 'Our Stores' | escape }}">
+          {%- for block in section.blocks -%}
+            {%- assign map_query = block.settings.title | append: ' ' | append: block.settings.address | url_encode -%}
+            {%- assign map_href = block.settings.map_url | default: 'https://www.google.com/maps/search/?api=1&query=' | append: map_query -%}
+            <div
+              class="store-locator__item{% if forloop.first %} is-active{% endif %}"
+              data-store-item="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <button
+                type="button"
+                class="store-locator__trigger"
+                data-store-trigger="{{ forloop.index0 }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                <span class="store-locator__num">0{{ forloop.index }}</span>
+                <span class="store-locator__info">
+                  <span class="store-locator__title">{{ block.settings.title | escape }}</span>
+                  {%- if block.settings.address != blank -%}
+                    <span class="text-muted store-locator__address">{{ block.settings.address | escape }}</span>
+                  {%- endif -%}
+                </span>
+                <span class="store-locator__arrow" aria-hidden="true">
+                  {% render 'icon', icon: 'arrow-right', size: 16 %}
+                </span>
+              </button>
+
+              <div class="store-locator__actions">
+                {%- if block.settings.directions_label != blank -%}
+                  <a href="{{ map_href }}" target="_blank" rel="noopener noreferrer" class="store-locator__link">
+                    {{ block.settings.directions_label | escape }}
+                  </a>
+                {%- endif -%}
+                {%- if block.settings.store_page_label != blank -%}
+                  <a href="{{ block.settings.store_url | default: '/pages/contact' }}" class="store-locator__link store-locator__link--muted">
+                    {{ block.settings.store_page_label | escape }}
+                  </a>
+                {%- endif -%}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .store-locator {
+    padding-top: var(--sl-pt, 56px);
+    padding-bottom: var(--sl-pb, 56px);
+  }
+  .store-locator__header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+  }
+  .store-locator__heading {
+    margin-top: 0.35rem;
+    color: var(--color-accent);
+  }
+  .store-locator__split {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: stretch;
+  }
+  @media (min-width: 990px) {
+    .store-locator__split {
+      grid-template-columns: 1.05fr 1fr;
+      gap: 3rem;
+    }
+  }
+  .store-locator__stage {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid var(--color-border);
+    overflow: hidden;
+  }
+  .store-locator__panel {
+    height: 100%;
+  }
+  .store-locator__media {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    height: 100%;
+    min-height: 320px;
+    background: var(--color-secondary-background);
+  }
+  .store-locator__media img,
+  .store-locator__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .store-locator__badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--color-accent);
+    color: #ffffff;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+  }
+  .store-locator__list {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-top: 1px solid var(--color-border);
+  }
+  .store-locator__item {
+    border-bottom: 1px solid var(--color-border);
+    border-left: 3px solid transparent;
+    padding: 1.15rem 1rem 1.15rem 1.15rem;
+    transition: background-color 0.2s ease, border-left-color 0.2s ease;
+  }
+  .store-locator__item.is-active {
+    border-left-color: var(--color-accent);
+    background: #ffffff;
+  }
+  .store-locator__trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    text-align: left;
+    cursor: pointer;
+    color: inherit;
+  }
+  .store-locator__num {
+    font-family: var(--font-heading--family);
+    font-size: 1rem;
+    color: var(--color-accent);
+    padding-top: 0.1rem;
+    flex-shrink: 0;
+  }
+  .store-locator__info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .store-locator__title {
+    font-family: var(--font-heading--family);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+  .store-locator__item.is-active .store-locator__title {
+    color: var(--color-accent);
+  }
+  .store-locator__address {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+  }
+  .store-locator__arrow {
+    color: var(--color-accent);
+    opacity: 0.4;
+    padding-top: 0.2rem;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .store-locator__item.is-active .store-locator__arrow {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+  .store-locator__actions {
+    display: flex;
+    gap: 1.25rem;
+    padding-left: 2.15rem;
+    margin-top: 0.65rem;
+  }
+  .store-locator__link {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .store-locator__link--muted {
+    color: var(--color-muted);
+  }
+  .store-locator__link:hover {
+    opacity: 0.75;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function initStoreLocators(scope) {
+      scope.querySelectorAll('[data-store-locator]').forEach(function (section) {
+        if (section.dataset.slBound) return;
+        section.dataset.slBound = 'true';
+        var triggers = section.querySelectorAll('[data-store-trigger]');
+        var items = section.querySelectorAll('[data-store-item]');
+        var panels = section.querySelectorAll('[data-store-panel]');
+        triggers.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var idx = btn.dataset.storeTrigger;
+            triggers.forEach(function (t) {
+              t.setAttribute('aria-selected', t.dataset.storeTrigger === idx ? 'true' : 'false');
+            });
+            items.forEach(function (item) {
+              item.classList.toggle('is-active', item.dataset.storeItem === idx);
+            });
+            panels.forEach(function (panel) {
+              var active = panel.dataset.storePanel === idx;
+              panel.classList.toggle('is-active', active);
+              panel.hidden = !active;
+            });
+          });
+        });
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function () { initStoreLocators(document); });
+    } else {
+      initStoreLocators(document);
+    }
+    document.addEventListener('shopify:section:load', function (e) { initStoreLocators(e.target); });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Store Locator",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Visit Our Flagships" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Our Stores" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Top padding", "default": 56 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "unit": "px", "label": "Bottom padding", "default": 56 },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "store",
+      "name": "Store",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Store photo" },
+        { "type": "text", "id": "city", "label": "City / Area badge", "default": "KOLKATA" },
+        { "type": "text", "id": "title", "label": "Store name", "default": "Rene Tower (Kasba)" },
+        { "type": "textarea", "id": "address", "label": "Address & phone", "default": "Ground Floor, 1842, Rajdanga Main Road, Kolkata - 700107 Phone: (033) 24415533, 8584065003" },
+        { "type": "text", "id": "directions_label", "label": "Directions link label", "default": "Directions" },
+        { "type": "url", "id": "map_url", "label": "Google Maps link (optional)" },
+        { "type": "text", "id": "store_page_label", "label": "Store page link label", "default": "Store Page" },
+        { "type": "url", "id": "store_url", "label": "Store page link (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Store Locator",
+      "blocks": [
+        {
+          "type": "store",
+          "settings": {
+            "city": "KOLKATA",
+            "title": "Rene Tower (Kasba)",
+            "address": "Ground Floor, 1842, Rajdanga Main Road, Kolkata - 700107 Phone: (033) 24415533, 8584065003",
+            "directions_label": "Directions",
+            "store_page_label": "Store Page"
+          }
+        },
+        {
+          "type": "store",
+          "settings": {
+            "city": "KOLKATA",
+            "title": "City Center 2",
+            "address": "Rajarhat, Shop No-D0005, Kolkata - 700157 Ph: (033) 4060 3186, 9831418878",
+            "directions_label": "Directions",
+            "store_page_label": "Store Page"
+          }
+        },
+        {
+          "type": "store",
+          "settings": {
+            "city": "KOLKATA",
+            "title": "Diamond Plaza",
+            "address": "Shop No. 2A, Diamond Plaza, 68 Jessore Road, Kolkata - 700055 Ph: (033) 2952 6055, 7044050398",
+            "directions_label": "Directions",
+            "store_page_label": "Store Page"
+          }
+        },
+        {
+          "type": "store",
+          "settings": {
+            "city": "KOLKATA",
+            "title": "Star Mall (Madhyamgram)",
+            "address": "Star Mall 74/Mall/1, Jessore Road (North), Madhyamgram, Kolkata - 700129 M: 9051347200",
+            "directions_label": "Directions",
+            "store_page_label": "Store Page"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

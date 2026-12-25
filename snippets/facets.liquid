@@ -1,0 +1,250 @@
+<facet-filters-form class="facets">
+  <form id="FacetFiltersForm">
+    {%- if results.terms -%}
+      <input type="hidden" name="q" value="{{ results.terms | escape }}">
+      <input name="options[prefix]" type="hidden" value="last">
+    {%- endif -%}
+
+    {%- if filter_style == 'drawer' -%}
+      <div class="facets__toolbar">
+        <button type="button" class="button button--secondary button--sm" data-open-target="FilterDrawer">
+          {% render 'icon', icon: 'sliders', size: 15 %}
+          <span>{{ 'products.facets.filter_by_label' | t }}</span>
+        </button>
+        <div class="facets__sort">
+          <label for="SortByDrawer" class="facets__sort-label">{{ 'products.facets.sort_by_label' | t }}</label>
+          <select name="sort_by" id="SortByDrawer" class="select__select facets__sort-select">
+            {%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
+            {%- for option in results.sort_options -%}
+              <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected="selected"{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      </div>
+
+      <div id="FilterDrawer" class="drawer drawer--left" role="dialog" aria-modal="true" aria-label="{{ 'products.facets.filter_by_label' | t }}" hidden>
+        <div class="drawer__panel facets__drawer-panel">
+          <div class="drawer__header facets__drawer-header">
+            <span class="facets__drawer-title">FILTER</span>
+            <button type="button" class="icon-btn" data-close-target="FilterDrawer" aria-label="{{ 'accessibility.close' | t }}">
+              {% render 'icon', icon: 'close', size: 20 %}
+            </button>
+          </div>
+
+          <div id="FilterGroups" class="facets__drawer-groups">
+            {%- for filter in results.filters -%}
+              {%- assign label_down = filter.label | downcase -%}
+              {%- assign is_chip_filter = false -%}
+              {%- if label_down contains 'size' -%}{%- assign is_chip_filter = true -%}{%- endif -%}
+              <details class="facets__drawer-item" {% if forloop.first or filter.active_values.size > 0 %}open{% endif %}>
+                <summary class="facets__drawer-summary">
+                  <span>{{ filter.label | escape }}</span>
+                  <span class="facets__drawer-summary-meta">
+                    {%- if filter.active_values.size > 0 -%}
+                      <span class="facets__active-val">{{ filter.active_values.first.label | escape }}</span>
+                    {%- endif -%}
+                    {% render 'icon', icon: 'chevron-down', size: 14 %}
+                  </span>
+                </summary>
+                <div class="facets__drawer-body">
+                  {%- case filter.type -%}
+                    {%- when 'boolean', 'list' -%}
+                      {%- if is_chip_filter -%}
+                        <div class="facets__chips">
+                          {%- for value in filter.values -%}
+                            <label class="facets__chip-label">
+                              <input type="checkbox" class="visually-hidden" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                              <span class="filter-chip-btn {% if value.active %}is-active{% endif %} {% if value.count == 0 and value.active == false %}is-disabled{% endif %}">
+                                {{ value.label | escape }}
+                              </span>
+                            </label>
+                          {%- endfor -%}
+                        </div>
+                      {%- else -%}
+                        <ul class="facets__list">
+                          {%- for value in filter.values -%}
+                            <li>
+                              <label class="facets__check-label">
+                                <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                                <span>{{ value.label | escape }} ({{ value.count }})</span>
+                              </label>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    {%- when 'price_range' -%}
+                      {% render 'price-range', filter: filter, results: results %}
+                  {%- endcase -%}
+                </div>
+              </details>
+            {%- endfor -%}
+          </div>
+
+          <div id="FilterDrawerFooter" class="facets__drawer-footer">
+            <a href="{{ results_url }}" class="button button--secondary button--full" data-filter-clear>{{ 'products.facets.clear_all' | t }}</a>
+            <button type="button" class="button button--full" data-close-target="FilterDrawer">
+              Show {{ results.products_count | default: results.results_count }} styles
+            </button>
+          </div>
+        </div>
+      </div>
+
+    {%- elsif filter_style == 'sidebar' -%}
+      <div class="facets__sidebar-mobile-bar">
+        <button
+          type="button"
+          class="button button--secondary button--sm facets__mobile-toggle"
+          data-toggle-filter-groups
+          aria-expanded="false"
+          aria-controls="FilterGroups"
+        >
+          {% render 'icon', icon: 'sliders', size: 15 %}
+          <span>{{ 'products.facets.filter_by_label' | t }}</span>
+        </button>
+      </div>
+      <div id="FilterGroups" class="facets__sidebar-groups">
+        <div class="facets__sidebar-head">
+          <span class="facets__sidebar-title">{{ 'products.facets.filter_by_label' | t }}</span>
+          <a href="{{ results_url }}" class="facets__sidebar-clear">{{ 'products.facets.clear_all' | t }}</a>
+        </div>
+        {%- for filter in results.filters -%}
+          <details class="facets__sidebar-item" open>
+            <summary class="facets__sidebar-summary">
+              <span>{{ filter.label | escape }}</span>
+              {% render 'icon', icon: 'chevron-down', size: 14 %}
+            </summary>
+            <div class="facets__sidebar-body">
+              {%- case filter.type -%}
+                {%- when 'boolean', 'list' -%}
+                  <ul class="facets__list facets__list--compact">
+                    {%- for value in filter.values -%}
+                      <li>
+                        <label class="facets__check-label">
+                          <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                          <span>{{ value.label | escape }} ({{ value.count }})</span>
+                        </label>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- when 'price_range' -%}
+                  {% render 'price-range', filter: filter, results: results %}
+              {%- endcase -%}
+            </div>
+          </details>
+        {%- endfor -%}
+        <div class="facets__sidebar-sort">
+          <label for="SortBySidebar" class="facets__sidebar-sort-label">{{ 'products.facets.sort_by_label' | t }}</label>
+          <select name="sort_by" id="SortBySidebar" class="select__select">
+            {%- assign sort_by = results.sort_by | default: results.default_sort_by -%}
+            {%- for option in results.sort_options -%}
+              <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected="selected"{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+        </div>
+      </div>
+
+    {%- else -%}
+      <div id="FilterGroups" class="facets__bar">
+        <div class="facets__bar-filters">
+          <span class="facets__bar-label">
+            {% render 'icon', icon: 'sliders', size: 15 %}
+            <span>{{ 'products.facets.filter_by_label' | t }}</span>
+          </span>
+          {%- for filter in results.filters -%}
+            <details class="facets__disclosure">
+              <summary class="facets__disclosure-summary">
+                <span>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %}</span>
+                {% render 'icon', icon: 'chevron-down', size: 13 %}
+              </summary>
+              <div class="facets__dropdown">
+                {%- case filter.type -%}
+                  {%- when 'boolean', 'list' -%}
+                    <ul class="facets__list facets__list--dropdown">
+                      {%- for value in filter.values -%}
+                        <li>
+                          <label class="facets__check-label facets__check-label--sm">
+                            <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}" {% if value.active %}checked{% endif %} {% if value.count == 0 and value.active == false %}disabled{% endif %}>
+                            <span>{{ value.label | escape }} ({{ value.count }})</span>
+                          </label>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- when 'price_range' -%}
+                    {% render 'price-range', filter: filter, results: results %}
+                {%- endcase -%}
+              </div>
+            </details>
+          {%- endfor -%}
+        </div>
+
+        {%- liquid
+          assign sort_by = results.sort_by | default: results.default_sort_by
+          assign active_sort_name = results.sort_options.first.name
+          for option in results.sort_options
+            if option.value == sort_by
+              assign active_sort_name = option.name
+              break
+            endif
+          endfor
+        -%}
+        <div class="facets__bar-sort">
+          <span class="facets__bar-sort-label">{{ 'products.facets.sort_by_label' | t }}</span>
+          <details class="facets__disclosure facets__sort-disclosure">
+            <summary class="facets__disclosure-summary facets__sort-summary">
+              <span data-sort-label>{{ active_sort_name | escape }}</span>
+              {% render 'icon', icon: 'chevron-down', size: 13 %}
+            </summary>
+            <div class="facets__dropdown facets__sort-dropdown" role="radiogroup" aria-label="{{ 'products.facets.sort_by_label' | t }}">
+              <ul class="facets__sort-list">
+                {%- for option in results.sort_options -%}
+                  <li>
+                    <label class="facets__sort-option{% if option.value == sort_by %} is-active{% endif %}">
+                      <input
+                        type="radio"
+                        class="visually-hidden"
+                        name="sort_by"
+                        value="{{ option.value | escape }}"
+                        {% if option.value == sort_by %}checked{% endif %}
+                      >
+                      <span>{{ option.name | escape }}</span>
+                      {%- if option.value == sort_by -%}
+                        {% render 'icon', icon: 'check', size: 13 %}
+                      {%- endif -%}
+                    </label>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- comment -%} Active Filter Chips Bar {%- endcomment -%}
+    {%- assign has_active_filters = false -%}
+    {%- for filter in results.filters -%}
+      {%- if filter.active_values.size > 0 or filter.min_value.value != null or filter.max_value.value != null -%}
+        {%- assign has_active_filters = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <div id="ActiveFiltersBar" class="facets__active-bar{% unless has_active_filters %} is-empty{% endunless %}">
+      {%- for filter in results.filters -%}
+        {%- for value in filter.active_values -%}
+          <a href="{{ value.url_to_remove }}" class="active-filter-chip" data-filter-remove>
+            <span>{{ value.label | escape }}</span>
+            {% render 'icon', icon: 'close', size: 12 %}
+          </a>
+        {%- endfor -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+            <a href="{{ filter.url_to_remove }}" class="active-filter-chip" data-filter-remove>
+              <span>{{ filter.min_value.value | default: 0 | money }} &ndash; {{ filter.max_value.value | default: filter.range_max | money }}</span>
+              {% render 'icon', icon: 'close', size: 12 %}
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <a href="{{ results_url }}" class="link-underline facets__clear-link" data-filter-remove>{{ 'products.facets.clear_all' | t }}</a>
+    </div>
+  </form>
+</facet-filters-form>

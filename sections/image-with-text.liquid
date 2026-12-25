@@ -1,0 +1,72 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section">
+  <div class="page-width">
+    <div class="grid grid--1-col grid--2-col-desktop rene-iwt__grid">
+      <div class="rene-iwt__media{% if section.settings.layout == 'image-right' %} rene-iwt__media--right{% endif %}" data-animate>
+        {%- assign iwt_alt = section.settings.heading | default: shop.name -%}
+        <div class="rene-iwt__frame">
+          {% render 'responsive-image', image: section.settings.image, loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', alt: iwt_alt, placeholder: 'lifestyle-2' %}
+        </div>
+      </div>
+      <div data-animate>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="rene-eyebrow rene-iwt__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h2 rene-iwt__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<div class="text-muted rene-iwt__text">{{ section.settings.text }}</div>{%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <dl class="rene-spec-list">
+            {%- for block in section.blocks -%}
+              <div class="rene-spec-list__row" {{ block.shopify_attributes }}>
+                <dt class="text-muted rene-spec-list__label">{{ block.settings.label | escape }}</dt>
+                <dd class="rene-spec-list__value">{{ block.settings.value | escape }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          {%- assign iwt_url = section.settings.button_link | default: routes.all_products_collection_url -%}
+          {% render 'button', label: section.settings.button_label, url: iwt_url, style: 'outline-square' %}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image with text",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "image-left", "label": "Image left" },
+        { "value": "image-right", "label": "Image right" }
+      ],
+      "default": "image-left"
+    },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "default": "The Atelier", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "default": "Craftsmanship & Materiality", "label": "Heading" },
+    { "type": "richtext", "id": "text", "default": "<p>Every garment is cut from traceable natural fibers with enduring construction.</p>", "label": "Text" },
+    { "type": "text", "id": "button_label", "default": "Our Story", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "Material / craft spec",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "label", "default": "Composition", "label": "Label" },
+        { "type": "text", "id": "value", "default": "100% Organic Cotton", "label": "Value" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Image with text" }]
+}
+{% endschema %}

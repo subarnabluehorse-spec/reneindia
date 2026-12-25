@@ -1,0 +1,126 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section">
+  <div class="page-width">
+    <div class="cart-page__header">
+      <div>
+        <span class="rene-eyebrow cart-page__eyebrow">Shopping Bag</span>
+        <h1 class="h1 cart-page__title">{{ 'cart.title' | t }}</h1>
+      </div>
+      {%- if cart != empty -%}
+        <a href="{{ routes.all_products_collection_url }}" class="link-underline cart-page__continue">{{ 'cart.continue_shopping' | t }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if cart == empty -%}
+      <div class="cart-page__empty">
+        <p class="text-muted cart-page__empty-text">{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="button">{{ 'cart.continue_shopping' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post">
+        <div class="cart-page__items">
+          {%- for item in cart.items -%}
+            <div class="cart-page__item">
+              {%- if item.image -%}
+                <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.image.alt | default: item.title | escape }}" width="80" height="106" loading="lazy" class="cart-page__item-img">
+              {%- endif -%}
+              <div>
+                <a href="{{ item.url }}" class="cart-page__item-title">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <div class="cart-page__item-meta">{{ item.variant.title }}</div>
+                {%- endunless -%}
+                {%- if item.selling_plan_allocation -%}
+                  <div class="cart-page__item-submeta">{{ item.selling_plan_allocation.selling_plan.name }}</div>
+                {%- endif -%}
+                <div class="price cart-page__item-price">
+                  {%- if item.original_price > item.final_price -%}
+                    <span class="cart-page__sale-price">{{ item.final_price | money }}</span>
+                    <s class="text-muted cart-page__compare-price">{{ item.original_price | money }}</s>
+                  {%- elsif item.variant.compare_at_price > item.variant.price -%}
+                    <span class="cart-page__sale-price">{{ item.final_price | money }}</span>
+                    <s class="text-muted cart-page__compare-price">{{ item.variant.compare_at_price | money }}</s>
+                  {%- else -%}
+                    <span>{{ item.final_price | money }}</span>
+                  {%- endif -%}
+                </div>
+                {%- if item.unit_price_measurement -%}
+                  <div class="cart-page__item-submeta">
+                    {{ item.unit_price | money }} / {% if item.unit_price_measurement.reference_value != 1 %}{{ item.unit_price_measurement.reference_value }}{% endif %}{{ item.unit_price_measurement.reference_unit }}
+                  </div>
+                {%- endif -%}
+                {%- if item.line_level_discount_allocations.size > 0 -%}
+                  <ul class="cart-page__discounts">
+                    {%- for discount in item.line_level_discount_allocations -%}
+                      <li>{{ discount.discount_application.title }} (-{{ discount.amount | money }})</li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+                <a href="{{ item.url_to_remove }}" class="cart-page__remove">{{ 'cart.remove' | t }}</a>
+              </div>
+              <div class="cart-page__item-actions">
+                <input
+                  type="number"
+                  name="updates[]"
+                  value="{{ item.quantity }}"
+                  min="0"
+                  aria-label="{{ 'products.product.quantity.input_label' | t: product: item.product.title | escape }}"
+                  class="field__input cart-page__qty-input"
+                >
+                {%- assign compare_line_price = item.variant.compare_at_price | times: item.quantity -%}
+                <div class="price cart-page__line-total">
+                  {%- if item.original_line_price > item.final_line_price -%}
+                    <span class="cart-page__sale-price">{{ item.final_line_price | money }}</span>
+                    <s class="text-muted cart-page__line-compare">{{ item.original_line_price | money }}</s>
+                  {%- elsif item.variant.compare_at_price > item.variant.price -%}
+                    <span class="cart-page__sale-price">{{ item.final_line_price | money }}</span>
+                    <s class="text-muted cart-page__line-compare">{{ compare_line_price | money }}</s>
+                  {%- else -%}
+                    <span>{{ item.final_line_price | money }}</span>
+                  {%- endif -%}
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="cart-page__footer">
+          {%- if settings.show_cart_note -%}
+            <div>
+              <label for="CartNote" class="cart-page__note-label">{{ 'cart.note' | t }}</label>
+              <textarea id="CartNote" name="note" class="field__input" rows="3">{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+
+          <div id="CartSummary" class="cart-page__summary">
+            <div class="cart-page__discount-row">
+              <label class="visually-hidden" for="CartPageDiscount">Discount code</label>
+              <input id="CartPageDiscount" type="text" class="field__input" placeholder="Discount / coupon code">
+              <button type="button" class="button button--secondary" data-apply-cart-discount data-section-id="{{ section.id }}">Apply</button>
+            </div>
+            <div class="cart-page__breakdown-box">
+              {% render 'cart-price-breakdown', cart: cart %}
+            </div>
+            <div class="cart-page__buttons">
+              <button type="submit" name="update" class="button button--secondary">{{ 'cart.update' | t }}</button>
+              <button type="submit" name="checkout" class="button">{{ 'cart.checkout' | t }}</button>
+            </div>
+            {%- if section.settings.show_dynamic_checkout and additional_checkout_buttons -%}
+              <div class="additional-checkout-buttons cart-page__additional-checkout">
+                {{ content_for_additional_checkout_buttons }}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:general.cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_dynamic_checkout", "default": true, "label": "Show accelerated checkout buttons" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ]
+}
+{% endschema %}

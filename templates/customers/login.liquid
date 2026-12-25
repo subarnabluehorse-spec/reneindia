@@ -1,0 +1,48 @@
+<section class="section-spacing color-scheme-1 color-section">
+  <div class="page-width auth-container">
+    <div class="auth-card">
+      <div id="recover" hidden>
+        <span class="rene-eyebrow auth-card__eyebrow">Account Recovery</span>
+        <h1 class="h2 auth-card__title">Reset your password</h1>
+        <p class="text-muted auth-card__subtitle">We will send you an email to reset your password.</p>
+        {%- form 'recover_customer_password' -%}
+          {{ form.errors | default_errors }}
+          <div class="auth-card__fields">
+            <div>
+              <label class="rene-eyebrow auth-card__label" for="RecoverEmail">Email</label>
+              <input id="RecoverEmail" type="email" name="email" autocomplete="email" class="field__input" required>
+            </div>
+            <button type="submit" class="button button--full">Submit</button>
+            <a href="#login" class="link-underline auth-card__cancel" data-toggle-auth-panel="login">Cancel</a>
+          </div>
+        {%- endform -%}
+      </div>
+
+      <div id="login">
+        <span class="rene-eyebrow auth-card__eyebrow">Client Portal</span>
+        <h1 class="h2 auth-card__title--tight">{{ 'customers.login.title' | t }}</h1>
+        {%- form 'customer_login' -%}
+          {{ form.errors | default_errors }}
+          <div class="auth-card__fields">
+            <div>
+              <label class="rene-eyebrow auth-card__label" for="CustomerEmail">{{ 'customers.login.email' | t }}</label>
+              <input id="CustomerEmail" type="email" name="customer[email]" autocomplete="email" class="field__input" required>
+            </div>
+            {%- if form.password_needed -%}
+              <div>
+                <label class="rene-eyebrow auth-card__label" for="CustomerPassword">{{ 'customers.login.password' | t }}</label>
+                <input id="CustomerPassword" type="password" name="customer[password]" autocomplete="current-password" class="field__input" required>
+              </div>
+              <a href="#recover" class="link-underline auth-card__forgot" data-toggle-auth-panel="recover">Forgot your password?</a>
+            {%- endif -%}
+            <button type="submit" class="button button--full">{{ 'customers.login.submit' | t }}</button>
+            <div class="auth-card__alt">
+              <span class="text-muted">New to {{ shop.name }}?</span>
+              <a href="{{ routes.account_register_url }}" class="link-underline auth-card__alt-link">Create account</a>
+            </div>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>

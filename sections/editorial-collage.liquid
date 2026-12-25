@@ -1,0 +1,59 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section">
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+      <div class="rene-collage__head">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="rene-eyebrow rene-collage__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}<h2 class="h2 rene-collage__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      </div>
+    {%- endif -%}
+    <div class="grid grid--1-col grid--2-col-desktop rene-collage__grid">
+      <div class="rene-collage__main" data-animate>
+        {% render 'responsive-image', image: section.settings.main_image, loading: 'lazy', sizes: '(min-width: 750px) 50vw, 100vw', alt: section.settings.heading, placeholder: 'lifestyle-1', class: 'rene-collage__main-img' %}
+      </div>
+      <div class="grid grid--2-col rene-collage__tiles">
+        {%- for block in section.blocks -%}
+          <a href="{{ block.settings.link | default: routes.all_products_collection_url }}" class="rene-collage__tile" {{ block.shopify_attributes }} data-animate>
+            <div class="rene-collage__tile-media">
+              {% render 'responsive-image', image: block.settings.image, loading: 'lazy', sizes: '(min-width: 750px) 25vw, 50vw', alt: block.settings.caption, placeholder: 'collection-1' %}
+            </div>
+            {%- if block.settings.caption != blank -%}
+              <div class="rene-collage__tile-bar">
+                <span class="rene-collage__tile-caption">{{ block.settings.caption | escape }}</span>
+                <span aria-hidden="true">&rarr;</span>
+              </div>
+            {%- endif -%}
+          </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial collage",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Curated Edits", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "default": "Editorial Collage", "label": "Heading" },
+    { "type": "image_picker", "id": "main_image", "label": "Primary large image" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Image tile",
+      "limit": 4,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "default": "View Edit", "label": "Caption" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Editorial collage", "blocks": [{ "type": "tile" }, { "type": "tile" }, { "type": "tile" }, { "type": "tile" }] }
+  ]
+}
+{% endschema %}

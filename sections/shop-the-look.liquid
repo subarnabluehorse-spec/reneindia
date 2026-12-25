@@ -1,0 +1,153 @@
+<section class="section-spacing color-{{ section.settings.color_scheme }} color-section" data-shop-the-look="{{ section.id }}">
+  <div class="page-width">
+    <div class="rene-section-head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="rene-eyebrow rene-section-head__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2 rene-section-head__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="text-muted rene-section-head__sub">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="rene-lookbook__layout">
+      <div class="rene-lookbook__stage">
+        {% assign lookbook_image = section.settings.image_url | default: section.settings.image %}
+        {% render 'responsive-image', image: lookbook_image, loading: 'lazy', sizes: '(min-width: 990px) 52vw, 100vw', alt: section.settings.heading, placeholder: 'lifestyle-1' %}
+        {%- assign pin_num = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.product != blank -%}
+            {%- assign pin_num = pin_num | plus: 1 -%}
+            <button
+              type="button"
+              class="rene-lookbook__pin{% if pin_num == 1 %} is-active{% endif %}"
+              data-lookbook-pin="{{ pin_num }}"
+              aria-label="Highlight {{ pin_num }}: {{ block.settings.product.title | escape }}"
+              aria-pressed="{% if pin_num == 1 %}true{% else %}false{% endif %}"
+              style="left:{{ block.settings.x }}%; top:{{ block.settings.y }}%;"
+              {{ block.shopify_attributes }}
+            >
+              <span>{{ pin_num }}</span>
+            </button>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="rene-lookbook__panel">
+        <div class="rene-lookbook__panel-head">
+          <span class="rene-eyebrow">In This Look</span>
+          <span class="text-muted rene-lookbook__count">{{ pin_num }} {% if pin_num == 1 %}Piece{% else %}Pieces{% endif %}</span>
+        </div>
+
+        <div class="rene-lookbook__list">
+          {%- assign item_num = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign item_product = block.settings.product -%}
+            {%- if item_product != blank -%}
+              {%- assign item_num = item_num | plus: 1 -%}
+              {%- assign first_variant = item_product.selected_or_first_available_variant -%}
+              <div
+                class="rene-lookbook__item{% if item_num == 1 %} is-active{% endif %}"
+                data-lookbook-card="{{ item_num }}"
+                {{ block.shopify_attributes }}
+              >
+                <a href="{{ item_product.url }}" class="rene-lookbook__thumb">
+                  {%- if item_product.featured_media -%}
+                    {% render 'responsive-image', image: item_product.featured_media, loading: 'eager', sizes: '180px', alt: item_product.title %}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </a>
+
+                <div class="rene-lookbook__info">
+                  <div class="rene-lookbook__top">
+                    <span class="rene-lookbook__num">0{{ item_num }}</span>
+                    {%- if item_product.vendor != blank -%}
+                      <span class="rene-lookbook__vendor">{{ item_product.vendor | escape }}</span>
+                    {%- endif -%}
+                  </div>
+
+                  <h3 class="rene-lookbook__title">
+                    <a href="{{ item_product.url }}">{{ item_product.title | escape }}</a>
+                  </h3>
+
+                  <div class="rene-lookbook__price price">
+                    <span>{{ first_variant.price | money }}</span>
+                    {%- if first_variant.compare_at_price > first_variant.price -%}
+                      <s class="text-muted rene-lookbook__compare">{{ first_variant.compare_at_price | money }}</s>
+                    {%- endif -%}
+                  </div>
+
+                  <product-form class="rene-lookbook__form">
+                    {%- form 'product', item_product -%}
+                      <div class="rene-lookbook__actions">
+                        {%- if item_product.has_only_default_variant -%}
+                          <input type="hidden" name="id" value="{{ first_variant.id }}">
+                        {%- else -%}
+                          <select name="id" class="rene-lookbook__select" aria-label="Select variant for {{ item_product.title | escape }}">
+                            {%- for v in item_product.variants -%}
+                              <option value="{{ v.id }}" {% unless v.available %}disabled{% endunless %} {% if v.id == first_variant.id %}selected{% endif %}>
+                                {{ v.title | escape }}{% unless v.available %} — Sold out{% endunless %}
+                              </option>
+                            {%- endfor -%}
+                          </select>
+                        {%- endif -%}
+                        <button
+                          type="submit"
+                          class="rene-lookbook__add"
+                          {% unless first_variant.available %}disabled{% endunless %}
+                        >
+                          {%- if first_variant.available -%}Add to Bag{%- else -%}Sold Out{%- endif -%}
+                        </button>
+                      </div>
+                    {%- endform -%}
+                  </product-form>
+                </div>
+              </div>
+            {%- endif -%}
+          {%- else -%}
+            <p class="text-muted rene-lookbook__empty">Add product blocks to populate this lookbook.</p>
+          {%- endfor -%}
+        </div>
+        {%- if pin_num > 1 -%}
+          <div class="rene-lookbook__panel-foot">
+            <button type="button" class="button button--full" data-add-complete-look>
+              Add Complete Look ({{ pin_num }} Pieces)
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop the look",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "default": "Editorial Lookbook", "label": "Eyebrow label" },
+    { "type": "text", "id": "heading", "default": "Shop the Look", "label": "Heading" },
+    { "type": "text", "id": "subtitle", "default": "Select a numbered pin to inspect each garment in the ensemble.", "label": "Subtitle" },
+    { "type": "image_picker", "id": "image", "label": "Lookbook image" },
+    { "type": "url", "id": "image_url", "label": "Lookbook image URL (optional)" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "product_pin",
+      "name": "Product pin",
+      "limit": 4,
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "range", "id": "x", "min": 10, "max": 90, "step": 2, "default": 50, "unit": "%", "label": "Horizontal position" },
+        { "type": "range", "id": "y", "min": 10, "max": 90, "step": 2, "default": 50, "unit": "%", "label": "Vertical position" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Shop the look" }]
+}
+{% endschema %}
