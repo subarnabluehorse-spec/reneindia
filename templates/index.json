@@ -212,6 +212,12 @@
       ],
       "settings": {
         "title": "Shop By Category",
+        "enable_grid_layout": true,
+        "enable_carousel_layout": true,
+        "enable_circular_pill_layout": true,
+        "layout_mode": "circular_pill",
+        "carousel_columns_desktop": 5,
+        "show_carousel_arrows": true,
         "card_style": "circular",
         "image_position": "top",
         "columns": 7,
@@ -452,6 +458,7 @@
         "res_2",
         "res_3"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Personal Stylist",
         "heading": "Find Your Signature Edit",
@@ -515,6 +522,7 @@
         "mat_2",
         "mat_3"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Materiality & Craft",
         "heading": "Hides & Tailored Textiles",
@@ -527,28 +535,109 @@
         "color_scheme": "scheme-1"
       }
     },
+    "curated_edits_fGX3WQ": {
+      "type": "curated-edits",
+      "blocks": {
+        "edit_card_LcrE7n": {
+          "type": "edit_card",
+          "settings": {
+            "image": "shopify://shop_images/1f5a2911.jpg",
+            "badge": "CURATED CAPSULE",
+            "title": "01 / THE EFFORTLESS MINIMALIST",
+            "description": "Clean lines, timeless neutrals, understated ease.",
+            "button_label": "SHOP THE EDIT",
+            "link": ""
+          }
+        },
+        "edit_card_7kDr9d": {
+          "type": "edit_card",
+          "settings": {
+            "image": "shopify://shop_images/dsc_8779.jpg",
+            "badge": "CURATED CAPSULE",
+            "title": "02 / THE ELEVATED CLASSIC",
+            "description": "Refined staples, structured silhouettes, enduring poise.",
+            "button_label": "SHOP THE EDIT",
+            "link": ""
+          }
+        },
+        "edit_card_zwxGW9": {
+          "type": "edit_card",
+          "settings": {
+            "image": "shopify://shop_images/img_0415_1.jpg",
+            "badge": "CURATED CAPSULE",
+            "title": "03 / THE OFF-DUTY MODERN",
+            "description": "Relaxed luxury, lived-in textures, casual elegance.",
+            "button_label": "SHOP THE EDIT",
+            "link": ""
+          }
+        },
+        "edit_card_aaRbpg": {
+          "type": "edit_card",
+          "settings": {
+            "image": "shopify://shop_images/z1235496_copyrs_1_1.jpg",
+            "badge": "CURATED CAPSULE",
+            "title": "04 / THE EVENING STATEMENT",
+            "description": "Sartorial drama, refined textures, effortless allure.",
+            "button_label": "SHOP THE EDIT",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "edit_card_LcrE7n",
+        "edit_card_7kDr9d",
+        "edit_card_zwxGW9",
+        "edit_card_aaRbpg"
+      ],
+      "name": "Curated edits",
+      "settings": {
+        "image_ratio": "3 / 4",
+        "image_position": "top",
+        "show_dots": true,
+        "view_all_label": "VIEW ALL EDITS",
+        "view_all_link": "",
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": ""
+      }
+    },
     "testimonials": {
       "type": "testimonials",
       "blocks": {
         "q1": {
           "type": "quote",
           "settings": {
+            "image": "shopify://shop_images/1f5a1551_d770f1f2-1cc3-4c36-97b7-70ca3e9ca255.jpg",
+            "product": "womens-banarasi-zari-silk-saree",
+            "rating": 5,
             "quote": "Impeccable drape and weight. A permanent staple in my wardrobe.",
-            "author": "Clara M., Paris"
+            "story": "I ordered this piece for a family milestone celebration and received endless compliments. The texture feels incredibly luxurious, breathable, and falls beautifully right out of the box.",
+            "author": "Clara M., Paris",
+            "author_meta": "Verified Buyer • Mumbai, India"
           }
         },
         "q2": {
           "type": "quote",
           "settings": {
+            "image": "shopify://shop_images/ddsasd_1.jpg",
+            "product": "vintage-faux-leather-cord-locket-necklace",
+            "rating": 5,
             "quote": "Quiet luxury that wears effortlessly.",
-            "author": "Elena R., Milan"
+            "story": "I ordered this piece for a family milestone celebration and received endless compliments. The texture feels incredibly luxurious, breathable, and falls beautifully right out of the box.",
+            "author": "Elena R., Milan",
+            "author_meta": "Verified Buyer • Mumbai, India"
           }
         },
         "q3": {
           "type": "quote",
           "settings": {
+            "image": "shopify://shop_images/1f5a1877.jpg",
+            "product": "grey-printed-tussar-saree",
+            "rating": 5,
             "quote": "The wool coat silhouette is unmatched.",
-            "author": "Marcus T., London"
+            "story": "I ordered this piece for a family milestone celebration and received endless compliments. The texture feels incredibly luxurious, breathable, and falls beautifully right out of the box.",
+            "author": "Marcus T., London",
+            "author_meta": "Verified Buyer • Mumbai, India"
           }
         }
       },
@@ -558,7 +647,11 @@
         "q3"
       ],
       "settings": {
+        "enable_editorial_slider": true,
+        "eyebrow": "CLIENT STORIES",
         "heading": "Press & Client Notes",
+        "show_stars": true,
+        "show_product_tag": true,
         "color_scheme": "scheme-2"
       }
     },
@@ -678,6 +771,7 @@
     },
     "featured_blog": {
       "type": "featured-blog",
+      "disabled": true,
       "settings": {
         "heading": "The Journal",
         "blog": "fashion-trends",
@@ -846,11 +940,12 @@
     "image_with_text",
     "product_tabs",
     "shop_the_look",
+    "trust_badges",
     "editorial_showcase",
     "style_quiz",
     "leather_craft_showcase",
+    "curated_edits_fGX3WQ",
     "testimonials",
-    "trust_badges",
     "logo_list",
     "faq",
     "featured_blog",
