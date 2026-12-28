@@ -1,0 +1,174 @@
+{{ 'curated-edits.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'curated-edits.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="curated-edits color-{{ section.settings.color_scheme }} color-section"
+  data-curated-edits
+  data-section-id="{{ section.id }}"
+  style="
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    --ce-image-ratio: {{ section.settings.image_ratio | default: '3 / 4' }};
+    --ce-image-pos: {{ section.settings.image_position | default: 'top' }};
+  "
+>
+  <div class="page-width">
+    <div class="curated-edits__viewport">
+      <div class="curated-edits__track" data-ce-track>
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign card_link = block.settings.link | default: routes.all_products_collection_url
+            assign card_title = block.settings.title | default: 'Curated Edit'
+          -%}
+          <article class="curated-edits__card" {{ block.shopify_attributes }} data-animate>
+            <a href="{{ card_link }}" class="curated-edits__media">
+              {%- if block.settings.image != blank -%}
+                {% render 'responsive-image',
+                  image: block.settings.image,
+                  loading: 'lazy',
+                  sizes: '(min-width: 990px) 23vw, (min-width: 640px) 45vw, 84vw',
+                  alt: card_title
+                %}
+              {%- else -%}
+                {%- assign ph_idx = forloop.index0 | modulo: 4 | plus: 1 -%}
+                {{ 'product-' | append: ph_idx | placeholder_svg_tag }}
+              {%- endif -%}
+            </a>
+
+            <div class="curated-edits__body">
+              {%- if block.settings.badge != blank -%}
+                <span class="curated-edits__badge">{{ block.settings.badge | escape }}</span>
+              {%- endif -%}
+
+              {%- if block.settings.title != blank -%}
+                <h3 class="curated-edits__title">
+                  <a href="{{ card_link }}">{{ block.settings.title | escape }}</a>
+                </h3>
+              {%- endif -%}
+
+              {%- if block.settings.description != blank -%}
+                <p class="curated-edits__desc">{{ block.settings.description | escape }}</p>
+              {%- endif -%}
+
+              {%- if block.settings.button_label != blank -%}
+                <a href="{{ card_link }}" class="curated-edits__btn">
+                  <span>{{ block.settings.button_label | escape }}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              {%- endif -%}
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if section.settings.show_dots or section.settings.view_all_label != blank -%}
+      <div class="curated-edits__footer">
+        {%- if section.settings.show_dots -%}
+          <div class="curated-edits__dots" data-ce-dots role="tablist" aria-label="Curated edits pages"></div>
+        {%- endif -%}
+
+        {%- if section.settings.view_all_label != blank -%}
+          {%- assign view_all_url = section.settings.view_all_link | default: routes.collections_url -%}
+          <a href="{{ view_all_url }}" class="curated-edits__view-all">
+            {{ section.settings.view_all_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Curated edits",
+  "settings": [
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Card image ratio",
+      "options": [
+        { "value": "3 / 4", "label": "Portrait (3:4)" },
+        { "value": "4 / 5", "label": "Editorial (4:5)" },
+        { "value": "1 / 1", "label": "Square (1:1)" }
+      ],
+      "default": "3 / 4"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image focal position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "top"
+    },
+    { "type": "checkbox", "id": "show_dots", "label": "Show pagination dots", "default": true },
+    { "type": "text", "id": "view_all_label", "label": "Bottom button label", "default": "VIEW ALL EDITS" },
+    { "type": "url", "id": "view_all_link", "label": "Bottom button link" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "default": 48, "unit": "px", "label": "Top padding" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "default": 48, "unit": "px", "label": "Bottom padding" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "edit_card",
+      "name": "Edit card",
+      "limit": 12,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "badge", "label": "Badge text", "default": "CURATED CAPSULE" },
+        { "type": "text", "id": "title", "label": "Title", "default": "01 / THE EFFORTLESS MINIMALIST" },
+        { "type": "text", "id": "description", "label": "Description", "default": "Clean lines, timeless neutrals, understated ease." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "SHOP THE EDIT" },
+        { "type": "url", "id": "link", "label": "Dynamic link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Curated edits",
+      "blocks": [
+        {
+          "type": "edit_card",
+          "settings": {
+            "badge": "CURATED CAPSULE",
+            "title": "01 / THE EFFORTLESS MINIMALIST",
+            "description": "Clean lines, timeless neutrals, understated ease.",
+            "button_label": "SHOP THE EDIT"
+          }
+        },
+        {
+          "type": "edit_card",
+          "settings": {
+            "badge": "CURATED CAPSULE",
+            "title": "02 / THE ELEVATED CLASSIC",
+            "description": "Refined staples, structured silhouettes, enduring poise.",
+            "button_label": "SHOP THE EDIT"
+          }
+        },
+        {
+          "type": "edit_card",
+          "settings": {
+            "badge": "CURATED CAPSULE",
+            "title": "03 / THE OFF-DUTY MODERN",
+            "description": "Relaxed luxury, lived-in textures, casual elegance.",
+            "button_label": "SHOP THE EDIT"
+          }
+        },
+        {
+          "type": "edit_card",
+          "settings": {
+            "badge": "CURATED CAPSULE",
+            "title": "04 / THE EVENING STATEMENT",
+            "description": "Sartorial drama, refined textures, effortless allure.",
+            "button_label": "SHOP THE EDIT"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

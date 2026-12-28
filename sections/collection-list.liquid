@@ -1,5 +1,37 @@
+{%- liquid
+  assign active_layout = section.settings.layout_mode | default: 'grid'
+  assign use_circular_pill = false
+  assign use_carousel = false
+  assign use_grid = false
+
+  if active_layout == 'circular_pill' and section.settings.enable_circular_pill_layout
+    assign use_circular_pill = true
+  elsif active_layout == 'carousel' and section.settings.enable_carousel_layout
+    assign use_carousel = true
+  elsif active_layout == 'grid' and section.settings.enable_grid_layout
+    assign use_grid = true
+  elsif section.settings.enable_circular_pill_layout
+    assign use_circular_pill = true
+  elsif section.settings.enable_carousel_layout
+    assign use_carousel = true
+  elsif section.settings.enable_grid_layout
+    assign use_grid = true
+  endif
+
+  assign is_carousel_mode = false
+  if use_circular_pill or use_carousel
+    assign is_carousel_mode = true
+  endif
+
+  assign desktop_cols = section.settings.columns | default: 3
+  if is_carousel_mode
+    assign desktop_cols = section.settings.carousel_columns_desktop | default: 5
+  endif
+  assign img_pos = section.settings.image_position | default: 'top'
+-%}
 <section
-  class="collection-list section-spacing color-{{ section.settings.color_scheme }} color-section{% if section.settings.background_image != blank %} collection-list--has-bg{% endif %}"
+  class="collection-list section-spacing color-{{ section.settings.color_scheme }} color-section{% if section.settings.background_image != blank %} collection-list--has-bg{% endif %}{% if use_circular_pill %} collection-list--pill-carousel{% endif %}"
+  data-section-id="{{ section.id }}"
   {% if section.settings.background_image != blank %}
     style="background-image: url('{{ section.settings.background_image | image_url: width: 2000 }}');"
   {% endif %}
@@ -15,40 +47,114 @@
   {%- endif -%}
   <div class="page-width collection-list__inner">
     {%- if section.settings.title != blank -%}
-      <h2 class="h2 collection-list__heading{% if section.settings.card_style == 'circular' %} collection-list__heading--centered{% endif %}">{{ section.settings.title | escape }}</h2>
+      <h2 class="h2 collection-list__heading{% if section.settings.card_style == 'circular' or use_circular_pill %} collection-list__heading--centered{% endif %}">{{ section.settings.title | escape }}</h2>
     {%- endif -%}
 
-    <div class="grid grid--2-col grid--{{ section.settings.columns }}-col-desktop">
-      {%- for block in section.blocks -%}
-        {%- liquid
-          assign col = block.settings.collection
-          assign col_alt = col.title | default: 'Collection'
-          assign col_img = block.settings.image | default: col.featured_image
-          assign img_pos = section.settings.image_position | default: 'top'
-        -%}
-        <article {{ block.shopify_attributes }} class="product-card" data-animate>
-          <a
-            href="{{ col.url | default: routes.collections_url }}"
-            class="product-card__media{% if section.settings.card_style == 'circular' %} collection-list__media--circular{% elsif section.settings.card_style == 'square' %} collection-list__media--square{% endif %}"
-            style="--card-image-position:{{ img_pos }} center;{% if section.settings.card_style == 'adapt' and col_img != blank %} aspect-ratio:{{ col_img.aspect_ratio }};{% endif %}"
-          >
-            {% render 'responsive-image', image: col_img, loading: 'lazy', sizes: '(min-width: 750px) 33vw, 50vw', alt: col_alt, placeholder: 'collection-1' %}
-            {%- if section.settings.card_style == 'overlay' -%}
-              <div class="collection-list__overlay">
-                <span class="h3 collection-list__overlay-title">{{ block.settings.custom_title | default: col.title | default: 'Collection' | escape }}</span>
-              </div>
-            {%- endif -%}
-          </a>
-          {%- unless section.settings.card_style == 'overlay' -%}
-            <h3 class="product-card__title{% if section.settings.card_style == 'circular' %} collection-list__title--centered{% endif %}">
-              <a href="{{ col.url | default: routes.collections_url }}" class="link-underline">
-                {{ block.settings.custom_title | default: col.title | default: 'Collection' | escape }}
+    {%- if use_circular_pill or use_carousel or use_grid -%}
+      {%- if is_carousel_mode -%}
+        <div class="collection-list__carousel-wrap" data-collection-carousel style="--cl-cols-desktop: {{ desktop_cols }};">
+          {%- if section.settings.show_carousel_arrows and section.blocks.size > 1 -%}
+            <button
+              type="button"
+              class="collection-list__nav-btn collection-list__nav-btn--prev"
+              data-cl-prev
+              aria-label="Previous collections"
+            >
+              {% render 'icon', icon: 'chevron-left', size: 18 %}
+            </button>
+          {%- endif -%}
+
+          <div class="collection-list__track" data-cl-track role="region" aria-label="{{ section.settings.title | default: 'Collections' | escape }}">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign col = block.settings.collection
+                assign col_title = block.settings.custom_title | default: col.title | default: 'Collection'
+                assign col_alt = col_title | escape
+                assign col_img = block.settings.image | default: col.featured_image
+              -%}
+              {%- if use_circular_pill -%}
+                <article {{ block.shopify_attributes }} class="collection-pill-card" data-animate>
+                  <a href="{{ col.url | default: routes.collections_url }}" class="collection-pill-card__link">
+                    <div class="collection-pill-card__media" style="--card-image-position: {{ img_pos }} center;">
+                      {% render 'responsive-image', image: col_img, loading: 'lazy', sizes: '(min-width: 990px) 20vw, (min-width: 750px) 33vw, 50vw', alt: col_alt, placeholder: 'collection-1' %}
+                    </div>
+                    <div class="collection-pill-card__label">
+                      <h3 class="collection-pill-card__title">{{ col_title | escape }}</h3>
+                    </div>
+                  </a>
+                </article>
+              {%- else -%}
+                <article {{ block.shopify_attributes }} class="product-card collection-list__slide-card" data-animate>
+                  <a
+                    href="{{ col.url | default: routes.collections_url }}"
+                    class="product-card__media{% if section.settings.card_style == 'circular' %} collection-list__media--circular{% elsif section.settings.card_style == 'square' %} collection-list__media--square{% endif %}"
+                    style="--card-image-position:{{ img_pos }} center;{% if section.settings.card_style == 'adapt' and col_img != blank %} aspect-ratio:{{ col_img.aspect_ratio }};{% endif %}"
+                  >
+                    {% render 'responsive-image', image: col_img, loading: 'lazy', sizes: '(min-width: 990px) 20vw, (min-width: 750px) 33vw, 50vw', alt: col_alt, placeholder: 'collection-1' %}
+                    {%- if section.settings.card_style == 'overlay' -%}
+                      <div class="collection-list__overlay">
+                        <span class="h3 collection-list__overlay-title">{{ col_title | escape }}</span>
+                      </div>
+                    {%- endif -%}
+                  </a>
+                  {%- unless section.settings.card_style == 'overlay' -%}
+                    <h3 class="product-card__title{% if section.settings.card_style == 'circular' %} collection-list__title--centered{% endif %}">
+                      <a href="{{ col.url | default: routes.collections_url }}" class="link-underline">
+                        {{ col_title | escape }}
+                      </a>
+                    </h3>
+                  {%- endunless -%}
+                </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          {%- if section.settings.show_carousel_arrows and section.blocks.size > 1 -%}
+            <button
+              type="button"
+              class="collection-list__nav-btn collection-list__nav-btn--next"
+              data-cl-next
+              aria-label="Next collections"
+            >
+              {% render 'icon', icon: 'chevron-right', size: 18 %}
+            </button>
+          {%- endif -%}
+        </div>
+      {%- else -%}
+        <div class="grid grid--2-col grid--{{ section.settings.columns }}-col-desktop">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign col = block.settings.collection
+              assign col_alt = col.title | default: 'Collection'
+              assign col_img = block.settings.image | default: col.featured_image
+            -%}
+            <article {{ block.shopify_attributes }} class="product-card" data-animate>
+              <a
+                href="{{ col.url | default: routes.collections_url }}"
+                class="product-card__media{% if section.settings.card_style == 'circular' %} collection-list__media--circular{% elsif section.settings.card_style == 'square' %} collection-list__media--square{% endif %}"
+                style="--card-image-position:{{ img_pos }} center;{% if section.settings.card_style == 'adapt' and col_img != blank %} aspect-ratio:{{ col_img.aspect_ratio }};{% endif %}"
+              >
+                {% render 'responsive-image', image: col_img, loading: 'lazy', sizes: '(min-width: 750px) 33vw, 50vw', alt: col_alt, placeholder: 'collection-1' %}
+                {%- if section.settings.card_style == 'overlay' -%}
+                  <div class="collection-list__overlay">
+                    <span class="h3 collection-list__overlay-title">{{ block.settings.custom_title | default: col.title | default: 'Collection' | escape }}</span>
+                  </div>
+                {%- endif -%}
               </a>
-            </h3>
-          {%- endunless -%}
-        </article>
-      {%- endfor -%}
-    </div>
+              {%- unless section.settings.card_style == 'overlay' -%}
+                <h3 class="product-card__title{% if section.settings.card_style == 'circular' %} collection-list__title--centered{% endif %}">
+                  <a href="{{ col.url | default: routes.collections_url }}" class="link-underline">
+                    {{ block.settings.custom_title | default: col.title | default: 'Collection' | escape }}
+                  </a>
+                </h3>
+              {%- endunless -%}
+            </article>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- elsif request.design_mode -%}
+      <p class="collection-list__empty-notice">Enable at least one layout option in the section settings to display collections.</p>
+    {%- endif -%}
   </div>
 </section>
 
@@ -105,17 +211,262 @@
       grid-template-columns: repeat(7, minmax(0, 1fr));
     }
   }
+
+  /* Carousel & Circular Pill-Card Layout (Reference Design) */
+  .collection-list__carousel-wrap {
+    position: relative;
+  }
+
+  .collection-list__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 1rem) / 2);
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    padding: 0.5rem 0.25rem 1rem;
+  }
+
+  .collection-list__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 750px) {
+    .collection-list__track {
+      grid-auto-columns: calc((100% - 2.5rem) / 3);
+      gap: 1.25rem;
+    }
+  }
+
+  @media (min-width: 990px) {
+    .collection-list__track {
+      grid-auto-columns: calc((100% - (var(--cl-cols-desktop, 5) - 1) * 1.5rem) / var(--cl-cols-desktop, 5));
+      gap: 1.5rem;
+    }
+  }
+
+  .collection-list__slide-card,
+  .collection-pill-card {
+    scroll-snap-align: start;
+  }
+
+  .collection-pill-card__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .collection-pill-card__media {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 9999px;
+    overflow: hidden;
+    background-color: var(--color-secondary-background, #f6f1ea);
+    position: relative;
+  }
+
+  .collection-pill-card__media img,
+  .collection-pill-card__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--card-image-position, top center);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .collection-pill-card__link:hover .collection-pill-card__media img {
+    transform: scale(1.04);
+  }
+
+  .collection-pill-card__label {
+    position: relative;
+    z-index: 2;
+    width: 94%;
+    margin-top: -1.35rem;
+    padding: 0.72rem 0.85rem;
+    background: #ffffff;
+    color: #1c1917;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .collection-pill-card__link:hover .collection-pill-card__label {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  }
+
+  .collection-pill-card__title {
+    margin: 0;
+    font-size: clamp(0.68rem, 1.1vw, 0.8rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: #1c1917;
+  }
+
+  .collection-list__nav-btn {
+    position: absolute;
+    top: 44%;
+    transform: translateY(-50%);
+    z-index: 4;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    background: #ffffff;
+    color: #1c1917;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+
+  .collection-list__nav-btn:hover {
+    transform: translateY(-50%) scale(1.06);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  }
+
+  .collection-list__nav-btn:disabled {
+    opacity: 0.35;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .collection-list__nav-btn--prev {
+    left: -0.5rem;
+  }
+
+  .collection-list__nav-btn--next {
+    right: -0.5rem;
+  }
+
+  @media (min-width: 990px) {
+    .collection-list__nav-btn--prev {
+      left: -1.15rem;
+    }
+    .collection-list__nav-btn--next {
+      right: -1.15rem;
+    }
+  }
+
+  .collection-list__empty-notice {
+    text-align: center;
+    padding: 2rem 1rem;
+    opacity: 0.75;
+  }
 {% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function initCollectionCarousels(root) {
+      var scope = root || document;
+      var carousels = scope.querySelectorAll('[data-collection-carousel]');
+      carousels.forEach(function (wrap) {
+        if (wrap.dataset.clBound === 'true') return;
+        wrap.dataset.clBound = 'true';
+
+        var track = wrap.querySelector('[data-cl-track]');
+        var prevBtn = wrap.querySelector('[data-cl-prev]');
+        var nextBtn = wrap.querySelector('[data-cl-next]');
+        if (!track) return;
+
+        function updateButtons() {
+          if (!prevBtn || !nextBtn) return;
+          var maxScroll = track.scrollWidth - track.clientWidth - 2;
+          prevBtn.disabled = track.scrollLeft <= 2;
+          nextBtn.disabled = track.scrollLeft >= maxScroll;
+        }
+
+        function scrollByCard(direction) {
+          var firstCard = track.firstElementChild;
+          var step = firstCard ? firstCard.getBoundingClientRect().width + 20 : track.clientWidth * 0.8;
+          track.scrollBy({ left: direction * step, behavior: 'smooth' });
+        }
+
+        if (prevBtn) {
+          prevBtn.addEventListener('click', function () { scrollByCard(-1); });
+        }
+        if (nextBtn) {
+          nextBtn.addEventListener('click', function () { scrollByCard(1); });
+        }
+
+        track.addEventListener('scroll', updateButtons, { passive: true });
+        window.addEventListener('resize', updateButtons);
+        updateButtons();
+      });
+    }
+
+    initCollectionCarousels(document);
+    document.addEventListener('shopify:section:load', function (e) {
+      initCollectionCarousels(e.target);
+    });
+  })();
+{% endjavascript %}
 
 {% schema %}
 {
   "name": "Collection list",
   "settings": [
     { "type": "text", "id": "title", "default": "Shop by Category", "label": "Heading" },
+    { "type": "header", "content": "Layout options" },
+    {
+      "type": "checkbox",
+      "id": "enable_grid_layout",
+      "label": "Enable standard grid layout",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_carousel_layout",
+      "label": "Enable horizontal carousel layout",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_circular_pill_layout",
+      "label": "Enable circular pill-card carousel",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout_mode",
+      "label": "Active layout",
+      "options": [
+        { "value": "grid", "label": "Standard grid" },
+        { "value": "carousel", "label": "Horizontal carousel" },
+        { "value": "circular_pill", "label": "Circular pill-card carousel" }
+      ],
+      "default": "grid",
+      "info": "Only enabled layouts above will render."
+    },
+    {
+      "type": "range",
+      "id": "carousel_columns_desktop",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 5,
+      "label": "Carousel items per view (desktop)"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_carousel_arrows",
+      "label": "Show carousel navigation arrows",
+      "default": true
+    },
     {
       "type": "select",
       "id": "card_style",
-      "label": "Card style",
+      "label": "Card style (Grid & Carousel)",
       "options": [
         { "value": "adapt", "label": "Adapt to image" },
         { "value": "portrait", "label": "Portrait cards" },

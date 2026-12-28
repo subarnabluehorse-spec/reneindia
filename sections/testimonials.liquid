@@ -1,22 +1,427 @@
-<section class="section-spacing color-{{ section.settings.color_scheme }} color-section">
+<section
+  class="section-spacing color-{{ section.settings.color_scheme }} color-section testimonials-section"
+  data-section-id="{{ section.id }}"
+  {% if section.settings.enable_editorial_slider %}data-testimonials-slider{% endif %}
+>
   <div class="page-width">
-    {%- if section.settings.heading != blank -%}<h2 class="h2" style="margin-bottom:2rem;">{{ section.settings.heading | escape }}</h2>{%- endif -%}
-    <div class="grid grid--1-col grid--3-col-desktop">
-      {%- for block in section.blocks -%}
-        <blockquote {{ block.shopify_attributes }} style="margin:0; padding:1.75rem; border:1px solid var(--color-border); display:grid; gap:1rem;" data-animate>
-          <p style="margin:0; font-family:var(--font-heading--family); font-size:1.125rem;">&ldquo;{{ block.settings.quote | escape }}&rdquo;</p>
-          <footer class="text-muted" style="font-size:0.8125rem;">&mdash; {{ block.settings.author | escape }}</footer>
-        </blockquote>
-      {%- endfor -%}
-    </div>
+    {%- if section.settings.enable_editorial_slider -%}
+      {%- assign total_slides = section.blocks.size -%}
+      <div class="testimonials-editorial">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign t_img = block.settings.image
+            assign t_prod = block.settings.product
+            if t_img == blank and t_prod != blank
+              assign t_img = t_prod.featured_image
+            endif
+            assign t_rating = block.settings.rating | default: 5
+            assign t_alt = block.settings.author | default: 'Client story'
+          -%}
+          <article
+            class="testimonials-editorial__slide{% if forloop.first %} is-active{% endif %}"
+            data-te-slide
+            {% unless forloop.first %}hidden{% endunless %}
+            {{ block.shopify_attributes }}
+          >
+            <div class="testimonials-editorial__grid">
+              <div class="testimonials-editorial__media-wrap">
+                <div class="testimonials-editorial__media">
+                  {%- if t_img != blank -%}
+                    {% render 'responsive-image',
+                      image: t_img,
+                      loading: 'lazy',
+                      sizes: '(min-width: 900px) 44vw, 94vw',
+                      alt: t_alt
+                    %}
+                  {%- else -%}
+                    {{ 'lifestyle-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </div>
+
+                {%- if section.settings.show_product_tag and t_prod != blank -%}
+                  <a href="{{ t_prod.url }}" class="testimonials-editorial__worn-card">
+                    <div class="testimonials-editorial__worn-thumb">
+                      {%- if t_prod.featured_image != blank -%}
+                        {{ t_prod.featured_image | image_url: width: 140 | image_tag: loading: 'lazy', alt: t_prod.title | escape }}
+                      {%- else -%}
+                        {{ 'product-1' | placeholder_svg_tag }}
+                      {%- endif -%}
+                    </div>
+                    <div class="testimonials-editorial__worn-info">
+                      <span class="testimonials-editorial__worn-label">WORN HERE</span>
+                      <span class="testimonials-editorial__worn-title">
+                        {{ t_prod.title | escape }} &bull; {{ t_prod.selected_or_first_available_variant.price | money }}
+                      </span>
+                    </div>
+                    <span class="testimonials-editorial__worn-arrow" aria-hidden="true">&rarr;</span>
+                  </a>
+                {%- endif -%}
+              </div>
+
+              <div class="testimonials-editorial__content">
+                {%- if section.settings.eyebrow != blank -%}
+                  <span class="rene-eyebrow testimonials-editorial__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+                {%- endif -%}
+
+                {%- if section.settings.show_stars -%}
+                  <div class="testimonials-editorial__stars" aria-label="{{ t_rating }} out of 5 stars">
+                    {%- for i in (1..5) -%}
+                      <span class="testimonials-editorial__star{% if i <= t_rating %} is-filled{% endif %}" aria-hidden="true">&#9733;</span>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+
+                {%- if block.settings.quote != blank -%}
+                  <blockquote class="testimonials-editorial__quote">
+                    &ldquo;{{ block.settings.quote | escape }}&rdquo;
+                  </blockquote>
+                {%- endif -%}
+
+                {%- if block.settings.story != blank -%}
+                  <p class="testimonials-editorial__story">{{ block.settings.story | escape }}</p>
+                {%- endif -%}
+
+                <div class="testimonials-editorial__author-wrap">
+                  {%- if block.settings.author != blank -%}
+                    <div class="testimonials-editorial__author">{{ block.settings.author | escape }}</div>
+                  {%- endif -%}
+                  {%- if block.settings.author_meta != blank -%}
+                    <div class="testimonials-editorial__author-meta">{{ block.settings.author_meta | escape }}</div>
+                  {%- endif -%}
+                </div>
+
+                {%- if total_slides > 1 -%}
+                  <div class="testimonials-editorial__controls">
+                    <div class="testimonials-editorial__counter" data-te-counter>
+                      <span class="testimonials-editorial__counter-current" data-te-current>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                      <span class="testimonials-editorial__counter-total"> / {% if total_slides < 10 %}0{% endif %}{{ total_slides }}</span>
+                    </div>
+                    <div class="testimonials-editorial__arrows">
+                      <button type="button" class="testimonials-editorial__arrow" data-te-prev aria-label="Previous testimonial">
+                        &larr;
+                      </button>
+                      <button type="button" class="testimonials-editorial__arrow" data-te-next aria-label="Next testimonial">
+                        &rarr;
+                      </button>
+                    </div>
+                  </div>
+                {%- endif -%}
+              </div>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      {%- if section.settings.heading != blank -%}<h2 class="h2" style="margin-bottom:2rem;">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      <div class="grid grid--1-col grid--3-col-desktop">
+        {%- for block in section.blocks -%}
+          <blockquote {{ block.shopify_attributes }} style="margin:0; padding:1.75rem; border:1px solid var(--color-border); display:grid; gap:1rem;" data-animate>
+            <p style="margin:0; font-family:var(--font-heading--family); font-size:1.125rem;">&ldquo;{{ block.settings.quote | escape }}&rdquo;</p>
+            <footer class="text-muted" style="font-size:0.8125rem;">&mdash; {{ block.settings.author | escape }}</footer>
+          </blockquote>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
   </div>
 </section>
+
+{% stylesheet %}
+  .testimonials-editorial__slide[hidden] {
+    display: none;
+  }
+
+  .testimonials-editorial__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 900px) {
+    .testimonials-editorial__grid {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+  }
+
+  .testimonials-editorial__media-wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .testimonials-editorial__media {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--color-secondary-background, #f4eee6);
+  }
+
+  .testimonials-editorial__media img,
+  .testimonials-editorial__media svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .testimonials-editorial__worn-card {
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: 24rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.9rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    text-decoration: none;
+    color: #1c1917;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .testimonials-editorial__worn-card:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+  }
+
+  .testimonials-editorial__worn-thumb {
+    width: 2.75rem;
+    height: 3.35rem;
+    flex: 0 0 2.75rem;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #efe8de;
+  }
+
+  .testimonials-editorial__worn-thumb img,
+  .testimonials-editorial__worn-thumb svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .testimonials-editorial__worn-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .testimonials-editorial__worn-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #6b5654;
+  }
+
+  .testimonials-editorial__worn-title {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #1c1917;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .testimonials-editorial__worn-arrow {
+    flex: 0 0 auto;
+    font-size: 1rem;
+    color: #1c1917;
+  }
+
+  .testimonials-editorial__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .testimonials-editorial__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-muted-text, #6b5654);
+    margin-bottom: 0.85rem;
+  }
+
+  .testimonials-editorial__stars {
+    display: flex;
+    gap: 0.25rem;
+    margin-bottom: 1.25rem;
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  .testimonials-editorial__star {
+    color: var(--color-border, #d6ccc2);
+  }
+
+  .testimonials-editorial__star.is-filled {
+    color: #c59b52;
+  }
+
+  .testimonials-editorial__quote {
+    margin: 0 0 1.35rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(1.45rem, 2.6vw, 2.25rem);
+    font-weight: 400;
+    line-height: 1.24;
+    color: var(--color-foreground, #1c1917);
+  }
+
+  .testimonials-editorial__story {
+    margin: 0 0 1.6rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-muted-text, #6b5654);
+    max-width: 36rem;
+  }
+
+  .testimonials-editorial__author-wrap {
+    margin-bottom: 1.75rem;
+  }
+
+  .testimonials-editorial__author {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-foreground, #1c1917);
+    margin-bottom: 0.2rem;
+  }
+
+  .testimonials-editorial__author-meta {
+    font-size: 0.8125rem;
+    color: var(--color-muted-text, #6b5654);
+  }
+
+  .testimonials-editorial__controls {
+    width: 100%;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--color-border, #e5ddd3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .testimonials-editorial__counter {
+    font-size: 0.8125rem;
+    letter-spacing: 0.06em;
+    color: var(--color-muted-text, #6b5654);
+  }
+
+  .testimonials-editorial__counter-current {
+    font-weight: 700;
+    color: var(--color-foreground, #1c1917);
+  }
+
+  .testimonials-editorial__arrows {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .testimonials-editorial__arrow {
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 9999px;
+    border: 1px solid var(--color-border, #d6ccc2);
+    background: transparent;
+    color: var(--color-foreground, #1c1917);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .testimonials-editorial__arrow:hover {
+    border-color: var(--color-foreground, #1c1917);
+    background: var(--color-foreground, #1c1917);
+    color: var(--color-background, #fdfbf7);
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (function () {
+    function initTestimonialsSliders(root) {
+      var scope = root || document;
+      var sliders = scope.querySelectorAll('[data-testimonials-slider]');
+
+      sliders.forEach(function (section) {
+        if (section.dataset.teBound === 'true') return;
+        section.dataset.teBound = 'true';
+
+        var slides = section.querySelectorAll('[data-te-slide]');
+        if (slides.length < 2) return;
+
+        var current = 0;
+
+        function go(nextIndex) {
+          slides[current].hidden = true;
+          slides[current].classList.remove('is-active');
+          current = (nextIndex + slides.length) % slides.length;
+          slides[current].hidden = false;
+          slides[current].classList.add('is-active');
+        }
+
+        section.querySelectorAll('[data-te-prev]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            go(current - 1);
+          });
+        });
+
+        section.querySelectorAll('[data-te-next]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            go(current + 1);
+          });
+        });
+
+        var touchStartX = 0;
+        section.addEventListener('touchstart', function (e) {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        section.addEventListener('touchend', function (e) {
+          var diff = touchStartX - e.changedTouches[0].screenX;
+          if (Math.abs(diff) > 40) {
+            go(diff > 0 ? current + 1 : current - 1);
+          }
+        }, { passive: true });
+      });
+    }
+
+    initTestimonialsSliders(document);
+    document.addEventListener('shopify:section:load', function (event) {
+      initTestimonialsSliders(event.target);
+    });
+  })();
+{% endjavascript %}
 
 {% schema %}
 {
   "name": "Testimonials",
   "settings": [
-    { "type": "text", "id": "heading", "default": "Press & Client Notes", "label": "Heading" },
+    {
+      "type": "checkbox",
+      "id": "enable_editorial_slider",
+      "label": "Enable Client Stories editorial slider",
+      "default": false,
+      "info": "Switch between the classic 3-column quote grid and the Client Stories split slider."
+    },
+    { "type": "text", "id": "eyebrow", "default": "CLIENT STORIES", "label": "Slider eyebrow label" },
+    { "type": "text", "id": "heading", "default": "Press & Client Notes", "label": "Grid heading" },
+    { "type": "checkbox", "id": "show_stars", "default": true, "label": "Show star ratings (slider)" },
+    { "type": "checkbox", "id": "show_product_tag", "default": true, "label": "Show 'Worn Here' product card (slider)" },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-2" }
   ],
   "blocks": [
@@ -24,8 +429,13 @@
       "type": "quote",
       "name": "Testimonial",
       "settings": [
-        { "type": "textarea", "id": "quote", "default": "Impeccable drape and weight. A permanent staple in my wardrobe.", "label": "Quote" },
-        { "type": "text", "id": "author", "default": "Clara M., Paris", "label": "Author" }
+        { "type": "image_picker", "id": "image", "label": "Lifestyle / buyer image" },
+        { "type": "product", "id": "product", "label": "Worn Here product (optional)" },
+        { "type": "range", "id": "rating", "min": 1, "max": 5, "step": 1, "default": 5, "label": "Star rating" },
+        { "type": "textarea", "id": "quote", "default": "The drape of the silk and the intricate weave exceeded every expectation. It felt truly effortless all evening.", "label": "Headline quote" },
+        { "type": "textarea", "id": "story", "default": "I ordered this piece for a family milestone celebration and received endless compliments. The texture feels incredibly luxurious, breathable, and falls beautifully right out of the box.", "label": "Detailed review (slider)" },
+        { "type": "text", "id": "author", "default": "ANANYA R.", "label": "Author name" },
+        { "type": "text", "id": "author_meta", "default": "Verified Buyer • Mumbai, India", "label": "Author location / badge (slider)" }
       ]
     }
   ],

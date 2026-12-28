@@ -38,6 +38,15 @@
       assign has_promos = true
     endif
   endif
+  assign show_cat_images = show_category_images
+  if show_cat_images == nil
+    assign show_cat_images = true
+  endif
+  assign show_cat_placeholder = show_category_placeholder
+  if show_cat_placeholder == nil
+    assign show_cat_placeholder = true
+  endif
+  assign cat_img_ratio = category_image_ratio | default: '3 / 4'
 -%}
 <li class="site-header__nav-item {% if mega_style == 'classic' %}site-header__nav-item--classic{% endif %}">
   <a href="{{ link.url }}" class="site-header__nav-link link-underline">
@@ -58,9 +67,84 @@
     <div class="mega-menu mega-menu--{{ mega_style }}" {% if matched_block != blank %}{{ matched_block.shopify_attributes }}{% endif %}>
       <div class="{% unless mega_style == 'classic' %}page-width {% endunless %}mega-menu__inner {% unless has_promos %}mega-menu__inner--links-only{% endunless %}">
         {%- if link.links.size > 0 -%}
-          <div class="mega-menu__links">
+          <div class="mega-menu__links" style="--mega-cat-ratio: {{ cat_img_ratio }};">
             {%- for child in link.links -%}
-              <div class="mega-menu__col">
+              {%- liquid
+                assign cat_img = blank
+                assign child_title_down = child.title | downcase | strip
+                if show_cat_images
+                  for block in blocks
+                    if block.type == 'category_image'
+                      assign block_cat_down = block.settings.category_title | downcase | strip
+                      if block_cat_down == child_title_down
+                        assign cat_img = block.settings.image
+                        if cat_img == blank and block.settings.collection != blank
+                          assign cat_img = block.settings.collection.featured_image | default: block.settings.collection.products.first.featured_image
+                        endif
+                        break
+                      endif
+                    endif
+                  endfor
+
+                  if cat_img == blank
+                    if child.type == 'collection_link' and child.object != blank
+                      assign cat_img = child.object.featured_image | default: child.object.products.first.featured_image
+                    elsif child.type == 'product_link' and child.object != blank
+                      assign cat_img = child.object.featured_image
+                    endif
+                  endif
+
+                  if cat_img == blank and child.url contains '/collections/'
+                    assign url_col_handle = child.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+                    assign url_col = collections[url_col_handle]
+                    if url_col != blank
+                      assign cat_img = url_col.featured_image | default: url_col.products.first.featured_image
+                    endif
+                  endif
+
+                  if cat_img == blank
+                    assign cat_handle = child.title | handleize
+                    assign matched_cat_col = collections[cat_handle]
+                    if matched_cat_col != blank
+                      assign cat_img = matched_cat_col.featured_image | default: matched_cat_col.products.first.featured_image
+                    endif
+                  endif
+
+                  if cat_img == blank and child.links.size > 0
+                    for grand in child.links
+                      if grand.type == 'collection_link' and grand.object != blank
+                        assign cat_img = grand.object.featured_image | default: grand.object.products.first.featured_image
+                      elsif grand.url contains '/collections/'
+                        assign g_handle = grand.url | split: '/collections/' | last | split: '?' | first | split: '/' | first
+                        assign g_col = collections[g_handle]
+                        if g_col != blank
+                          assign cat_img = g_col.featured_image | default: g_col.products.first.featured_image
+                        endif
+                      endif
+                      if cat_img != blank
+                        break
+                      endif
+                    endfor
+                  endif
+                endif
+                assign has_cat_media = false
+                if show_cat_images
+                  if cat_img != blank or show_cat_placeholder
+                    assign has_cat_media = true
+                  endif
+                endif
+              -%}
+              <div class="mega-menu__col{% if has_cat_media %} mega-menu__col--has-image{% endif %}">
+                {%- if has_cat_media -%}
+                  <a href="{{ child.url }}" class="mega-menu__cat-media" tabindex="-1" aria-hidden="true">
+                    {%- if cat_img != blank -%}
+                      {{ cat_img | image_url: width: 420 | image_tag: loading: 'lazy', widths: '180, 300, 420', sizes: '(min-width: 990px) 180px, 120px', alt: child.title | escape }}
+                    {%- else -%}
+                      {%- assign ph_idx = forloop.index0 | modulo: 6 | plus: 1 -%}
+                      {{ 'collection-' | append: ph_idx | placeholder_svg_tag }}
+                    {%- endif -%}
+                  </a>
+                {%- endif -%}
                 <a href="{{ child.url }}" class="mega-menu__heading">{{ child.title | escape }}</a>
                 {%- if child.links.size > 0 -%}
                   <ul class="mega-menu__sublist">

@@ -15,16 +15,17 @@
         "slide_dKYgU9": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/6f89a635a560_rene_womens_desktop_banner.png",
-            "overlay_opacity": 40,
-            "eyebrow": "Garments & Fine Leather",
-            "heading": "TAILORED FOR MEN & WOMEN",
-            "subheading": "Full-grain hides, shearling, and natural-fiber tailoring.",
+            "image_asset": "Reneindia_banner_1.jpg",
+            "mobile_image_asset": "mobile_1.jpg",
+            "overlay_opacity": 30,
+            "eyebrow": "Rene India · Womenswear & Heritage",
+            "heading": "CRAFTED FOR THE MODERN WARDROBE",
+            "subheading": "Handcrafted sarees, tailored womenswear, and artisanal textiles from our Kolkata atelier.",
             "content_vertical": "bottom",
             "content_horizontal": "left",
             "mobile_content_vertical": "inherit",
             "mobile_content_horizontal": "inherit",
-            "button_label": "Shop Collection",
+            "button_label": "Shop Womenswear",
             "button_link": "",
             "button_style": "inherit"
           }
@@ -32,16 +33,17 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Luxury_Ethnic_Wear_ef5431e5-4ab6-49f0-9b7c-b375ae20d826.avif",
-            "overlay_opacity": 40,
-            "eyebrow": "Men's & Women's Leather",
-            "heading": "The Hide & Wool Edit",
-            "subheading": "Vegetable-tanned leather jackets and structured outerwear.",
+            "image_asset": "Reneindia_banner_2.jpg",
+            "mobile_image_asset": "Mobile_2.jpg",
+            "overlay_opacity": 30,
+            "eyebrow": "Occasion & Ethnic Edit",
+            "heading": "TIMELESS ETHNIC SILHOUETTES",
+            "subheading": "Bespoke kurtas, bandhgalas, and ethnic jackets celebrating India's textile legacy.",
             "content_vertical": "bottom",
             "content_horizontal": "left",
             "mobile_content_vertical": "inherit",
             "mobile_content_horizontal": "inherit",
-            "button_label": "Explore Collection",
+            "button_label": "Explore Ethnic Wear",
             "button_link": "",
             "button_style": "inherit"
           }
@@ -49,11 +51,12 @@
         "slide_2": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/2e6828d342d4_rene_arrivals_desktop_banner.png",
-            "overlay_opacity": 40,
-            "eyebrow": "Atelier Garments",
-            "heading": "Everyday Silhouettes",
-            "subheading": "Breathable suiting, knitwear, and enduring leather essentials.",
+            "image_asset": "Reneindia_banner_3.jpg",
+            "mobile_image_asset": "Mobile_3.jpg",
+            "overlay_opacity": 30,
+            "eyebrow": "Genuine Leather & Tailoring",
+            "heading": "THE LEATHER & ATELIER EDIT",
+            "subheading": "Export-grade full-grain leather jackets, bags, and made-to-order garments.",
             "content_vertical": "bottom",
             "content_horizontal": "left",
             "mobile_content_vertical": "inherit",
@@ -70,10 +73,10 @@
         "slide_2"
       ],
       "settings": {
-        "banner_size": "custom",
+        "banner_size": "adapt",
         "image_position": "top",
         "height": 75,
-        "mobile_banner_size": "same",
+        "mobile_banner_size": "adapt",
         "mobile_height": 65,
         "mobile_image_position": "top",
         "autoplay": true,
@@ -362,9 +365,9 @@
           "type": "piece",
           "settings": {
             "product": "",
-            "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/6f89a635a560_rene_womens_desktop_banner.png?v=1798095774",
-            "title": "Architectural Trench",
-            "caption": "Heavyweight brushed cotton twill",
+            "image_url": "https://reneindia.com/media/catalog/product/e/l/elegant_indian_fashion_portrait_2.png",
+            "title": "Handloom Heritage Ensemble",
+            "caption": "Artisanal weave from our Kolkata atelier",
             "link": ""
           }
         },
@@ -372,9 +375,9 @@
           "type": "piece",
           "settings": {
             "product": "",
-            "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/2e6828d342d4_rene_arrivals_desktop_banner.png?v=1798095857",
-            "title": "Structured Wool Coat",
-            "caption": "Relaxed atelier silhouette",
+            "image_url": "https://reneindia.com/media/catalog/product/r/u/rust_orange_woven_vest_portrait.png",
+            "title": "Rust Woven Ethnic Jacket",
+            "caption": "Textured handloom layering for festive & formal wear",
             "link": ""
           }
         },
@@ -382,9 +385,9 @@
           "type": "piece",
           "settings": {
             "product": "",
-            "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/212dcde537b2_a_warm_elegant_high_resolution_softly_lit_fashi.png?v=1798096164",
-            "title": "Monolith Knit Ensemble",
-            "caption": "Traceable merino blend",
+            "image_url": "https://reneindia.com/media/catalog/product/i/n/indian_model_in_magenta_gold-trimmed_blouse.png",
+            "title": "Magenta Gold-Trimmed Blouse",
+            "caption": "Zari-bordered tailoring crafted for signature sarees",
             "link": ""
           }
         },
@@ -392,9 +395,9 @@
           "type": "piece",
           "settings": {
             "product": "",
-            "image_url": "https://cdn.shopify.com/s/files/1/1020/2064/5174/files/0537f2bc87aa_wide_elegant_split_composite_fashion_portrait_sce.png?v=1798096380",
-            "title": "Tailored Trouser Edit",
-            "caption": "Precision pleated drape",
+            "image_url": "https://reneindia.com/media/catalog/product/i/v/ivory_studio_portrait_in_textured_vest.png",
+            "title": "Ivory Textured Atelier Vest",
+            "caption": "Breathable natural-fiber tailoring, made in India",
             "link": ""
           }
         }
@@ -406,11 +409,13 @@
         "piece_4"
       ],
       "settings": {
-        "eyebrow": "Capsule Story",
-        "heading": "Sculpted Tailoring for Quiet Mornings",
-        "text": "<p>An asymmetric study in heavyweight wool, brushed cotton twill, and relaxed architectural drape.</p>",
-        "button_label": "Explore Capsule",
+        "eyebrow": "Kolkata Atelier",
+        "heading": "Handcrafted Heritage for Modern Living",
+        "text": "<p>Celebrating India's textile legacy through handloom weaves, tailored ethnic silhouettes, and genuine leather crafted in our Kolkata studio.</p>",
+        "button_label": "Explore Collection",
         "button_link": "",
+        "image_ratio": "3 / 4",
+        "image_position": "top",
         "color_scheme": "scheme-1"
       }
     },

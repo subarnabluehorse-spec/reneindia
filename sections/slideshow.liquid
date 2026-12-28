@@ -74,6 +74,10 @@
           assign btn_style = settings.button_style
         endif
         assign overlay_alpha = block.settings.overlay_opacity | default: 40 | divided_by: 100.0
+        assign has_mobile_media = false
+        if block.settings.mobile_image != blank or block.settings.mobile_image_asset != blank
+          assign has_mobile_media = true
+        endif
       -%}
       <div class="slideshow__slide slideshow__slide--v-desktop-{{ v_pos }} slideshow__slide--v-mobile-{{ mv_pos }} {% if forloop.first %}is-active{% endif %}" {{ block.shopify_attributes }} {% unless forloop.first %}hidden{% endunless %}>
         {%- if block.settings.video != blank -%}
@@ -83,14 +87,31 @@
           {%- elsif block.settings.mobile_image != blank -%}
             {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: desktop_img_class }}
             {% render 'responsive-image', image: block.settings.mobile_image, class: mobile_img_class, loading: slide_loading, sizes: '100vw', alt: slide_alt, placeholder: 'lifestyle-1' %}
+          {%- elsif block.settings.mobile_image_asset != blank -%}
+            {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: desktop_img_class }}
+            <img src="{{ block.settings.mobile_image_asset | asset_url }}" class="{{ mobile_img_class }}" loading="{{ slide_loading }}" alt="{{ slide_alt | escape }}">
           {%- else -%}
             {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, class: single_img_class }}
           {%- endif -%}
-        {%- elsif block.settings.mobile_image != blank -%}
-          {% render 'responsive-image', image: block.settings.image, class: desktop_img_class, loading: slide_loading, sizes: '100vw', max_width: 2400, alt: slide_alt, placeholder: 'lifestyle-1' %}
-          {% render 'responsive-image', image: block.settings.mobile_image, class: mobile_img_class, loading: slide_loading, sizes: '100vw', alt: slide_alt, placeholder: 'lifestyle-1' %}
-        {%- else -%}
+        {%- elsif has_mobile_media -%}
+          {%- if block.settings.image != blank -%}
+            {% render 'responsive-image', image: block.settings.image, class: desktop_img_class, loading: slide_loading, sizes: '100vw', max_width: 2400, alt: slide_alt, placeholder: 'lifestyle-1' %}
+          {%- elsif block.settings.image_asset != blank -%}
+            <img src="{{ block.settings.image_asset | asset_url }}" class="{{ desktop_img_class }}" loading="{{ slide_loading }}" alt="{{ slide_alt | escape }}">
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: desktop_img_class }}
+          {%- endif -%}
+          {%- if block.settings.mobile_image != blank -%}
+            {% render 'responsive-image', image: block.settings.mobile_image, class: mobile_img_class, loading: slide_loading, sizes: '100vw', alt: slide_alt, placeholder: 'lifestyle-1' %}
+          {%- else -%}
+            <img src="{{ block.settings.mobile_image_asset | asset_url }}" class="{{ mobile_img_class }}" loading="{{ slide_loading }}" alt="{{ slide_alt | escape }}">
+          {%- endif -%}
+        {%- elsif block.settings.image != blank -%}
           {% render 'responsive-image', image: block.settings.image, class: single_img_class, loading: slide_loading, sizes: '100vw', max_width: 2400, alt: slide_alt, placeholder: 'lifestyle-1' %}
+        {%- elsif block.settings.image_asset != blank -%}
+          <img src="{{ block.settings.image_asset | asset_url }}" class="{{ single_img_class }}" loading="{{ slide_loading }}" alt="{{ slide_alt | escape }}">
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: single_img_class }}
         {%- endif -%}
 
         <div class="hero-editorial__overlay" aria-hidden="true" style="background:rgba(0,0,0,{{ overlay_alpha }});"></div>
@@ -205,6 +226,8 @@
         { "type": "video", "id": "mobile_video", "label": "Mobile video (optional, muted)" },
         { "type": "image_picker", "id": "image", "label": "Desktop image (fallback if no video)" },
         { "type": "image_picker", "id": "mobile_image", "label": "Mobile image (optional)" },
+        { "type": "text", "id": "image_asset", "label": "Desktop theme asset filename (fallback)" },
+        { "type": "text", "id": "mobile_image_asset", "label": "Mobile theme asset filename (fallback)" },
         { "type": "range", "id": "overlay_opacity", "min": 0, "max": 80, "step": 10, "default": 40, "unit": "%", "label": "Overlay darkness" },
         { "type": "text", "id": "eyebrow", "default": "Seasonal Campaign", "label": "Eyebrow label" },
         { "type": "text", "id": "heading", "default": "Editorial Campaign", "label": "Heading" },

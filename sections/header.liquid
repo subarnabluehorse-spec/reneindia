@@ -46,7 +46,7 @@
           <ul class="site-header__nav site-header__nav--desktop">
             {%- for link in section.settings.menu.links -%}
               {%- if header_style == 'split' and forloop.index > 3 -%}{%- break -%}{%- endif -%}
-              {%- render 'header-nav-item', link: link, blocks: section.blocks -%}
+              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder -%}
             {%- endfor -%}
           </ul>
         </nav>
@@ -61,7 +61,7 @@
         <nav aria-label="Primary navigation">
           <ul class="site-header__nav site-header__nav--desktop">
             {%- for link in section.settings.menu.links -%}
-              {%- render 'header-nav-item', link: link, blocks: section.blocks -%}
+              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder -%}
             {%- endfor -%}
           </ul>
         </nav>
@@ -93,7 +93,7 @@
         <nav aria-label="Secondary navigation">
           <ul class="site-header__nav site-header__nav--desktop">
             {%- for link in section.settings.menu.links offset: 3 -%}
-              {%- render 'header-nav-item', link: link, blocks: section.blocks -%}
+              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder -%}
             {%- endfor -%}
           </ul>
         </nav>
@@ -137,7 +137,7 @@
       <nav aria-label="Primary navigation">
         <ul class="site-header__nav site-header__nav--desktop site-header__nav--centered">
           {%- for link in section.settings.menu.links -%}
-            {%- render 'header-nav-item', link: link, blocks: section.blocks -%}
+            {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder -%}
           {%- endfor -%}
         </ul>
       </nav>
@@ -362,6 +362,20 @@
     },
     { "type": "text", "id": "popular_searches", "default": "Linen, Outerwear, Dresses, Cashmere", "label": "Popular search keywords (comma-separated)" },
     { "type": "collection", "id": "trending_collection", "label": "Trending products collection (shown before typing)" },
+    { "type": "checkbox", "id": "show_category_images", "label": "Show category images in menu dropdown", "default": true },
+    { "type": "checkbox", "id": "show_category_placeholder", "label": "Show placeholder if category has no image", "default": true },
+    {
+      "type": "select",
+      "id": "category_image_ratio",
+      "label": "Menu category image ratio",
+      "options": [
+        { "value": "3 / 4", "label": "Portrait (3:4)" },
+        { "value": "4 / 5", "label": "Editorial (4:5)" },
+        { "value": "1 / 1", "label": "Square (1:1)" },
+        { "value": "16 / 10", "label": "Landscape (16:10)" }
+      ],
+      "default": "3 / 4"
+    },
     { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
   ],
   "blocks": [
@@ -412,6 +426,20 @@
         { "type": "url", "id": "promo_link_2", "label": "Promotional link 2" },
         { "type": "collection", "id": "featured_collection", "label": "Featured collection" },
         { "type": "product_list", "id": "featured_products", "limit": 4, "label": "Featured products (Shoppable style)" }
+      ]
+    },
+    {
+      "type": "category_image",
+      "name": "Category image",
+      "settings": [
+        {
+          "type": "text",
+          "id": "category_title",
+          "label": "Category title (exact match)",
+          "info": "Match the dropdown category name (e.g. Saree, Blouse, Kurti, Sets, Dress, Jacket)."
+        },
+        { "type": "image_picker", "id": "image", "label": "Category image" },
+        { "type": "collection", "id": "collection", "label": "Or pick collection" }
       ]
     }
   ]
