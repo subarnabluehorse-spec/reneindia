@@ -364,6 +364,52 @@
         "color_scheme": "scheme-2"
       }
     },
+    "trust_badges": {
+      "type": "trust-badges",
+      "blocks": {
+        "b1": {
+          "type": "badge",
+          "settings": {
+            "icon": "truck",
+            "title": "Complimentary Shipping",
+            "text": "On all orders over $150"
+          }
+        },
+        "b2": {
+          "type": "badge",
+          "settings": {
+            "icon": "refresh",
+            "title": "30-Day Returns",
+            "text": "On all orders over $150"
+          }
+        },
+        "b3": {
+          "type": "badge",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Secure Checkout",
+            "text": "On all orders over $150"
+          }
+        },
+        "b4": {
+          "type": "badge",
+          "settings": {
+            "icon": "package",
+            "title": "Plastic-Free Packaging",
+            "text": "On all orders over $150"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    },
     "editorial_showcase": {
       "type": "editorial-showcase",
       "blocks": {
@@ -655,52 +701,6 @@
         "color_scheme": "scheme-2"
       }
     },
-    "trust_badges": {
-      "type": "trust-badges",
-      "blocks": {
-        "b1": {
-          "type": "badge",
-          "settings": {
-            "icon": "truck",
-            "title": "Complimentary Shipping",
-            "text": "On all orders over $150"
-          }
-        },
-        "b2": {
-          "type": "badge",
-          "settings": {
-            "icon": "refresh",
-            "title": "30-Day Returns",
-            "text": "On all orders over $150"
-          }
-        },
-        "b3": {
-          "type": "badge",
-          "settings": {
-            "icon": "shield-check",
-            "title": "Secure Checkout",
-            "text": "On all orders over $150"
-          }
-        },
-        "b4": {
-          "type": "badge",
-          "settings": {
-            "icon": "package",
-            "title": "Plastic-Free Packaging",
-            "text": "On all orders over $150"
-          }
-        }
-      },
-      "block_order": [
-        "b1",
-        "b2",
-        "b3",
-        "b4"
-      ],
-      "settings": {
-        "color_scheme": "scheme-1"
-      }
-    },
     "logo_list": {
       "type": "logo-list",
       "blocks": {
@@ -800,8 +800,8 @@
             "title": "Rene Tower (Kasba)",
             "address": "Ground Floor, 1842, Rajdanga Main Road, Kolkata - 700107 Phone: (033) 24415533, 8584065003",
             "directions_label": "Directions",
-            "map_url": "",
-            "store_page_label": "Store Page",
+            "map_url": "https://google.com/maps/place/Rajdanga+%2F+Rene+Tower/@22.5143052,88.3918169,19z/data=!3m1!4b1!4m6!3m5!1s0x3a027152923008ab:0x5f0d5c436934edae!8m2!3d22.514304!4d88.392462!16s%2Fg%2F12hlbpbkg?hl=en&entry=ttu",
+            "store_page_label": "",
             "store_url": ""
           }
         },
@@ -813,8 +813,8 @@
             "title": "City Center 2",
             "address": "Rajarhat, Shop No-D0005, Kolkata - 700157 Ph: (033) 4060 3186, 9831418878",
             "directions_label": "Directions",
-            "map_url": "",
-            "store_page_label": "Store Page",
+            "map_url": "https://www.google.com/maps/place/Rene/@22.6149185,88.4461408,15z/data=!4m6!3m5!1s0x39f89fd8f1b60b83:0x51711d03b57b99d3!8m2!3d22.6145175!4d88.4530145!16s%2Fg%2F11c2p397mh?hl=en&entry=ttu",
+            "store_page_label": "",
             "store_url": ""
           }
         },
@@ -826,8 +826,8 @@
             "title": "Diamond Plaza",
             "address": "Shop No. 2A, Diamond Plaza, 68 Jessore Road, Kolkata - 700055 Ph: (033) 2952 6055, 7044050398",
             "directions_label": "Directions",
-            "map_url": "",
-            "store_page_label": "Store Page",
+            "map_url": "https://www.google.com/maps/place/Rene/@22.615528,88.4027902,16z/data=!3m1!5s0x39f89e1cddf98aa1:0x5f3b698f5455d9a5!4m6!3m5!1s0x39f89e1cdcf98aef:0x63bde24fdbf6a6ec!8m2!3d22.615528!4d88.4123174!16s%2Fg%2F11bbyczqng?hl=en-US&entry=ttu",
+            "store_page_label": "",
             "store_url": ""
           }
         },
@@ -839,8 +839,8 @@
             "title": "Star Mall (Madhyamgram)",
             "address": "Star Mall 74/Mall/1, Jessore Road (North), Madhyamgram, Kolkata - 700129 M: 9051347200",
             "directions_label": "Directions",
-            "map_url": "",
-            "store_page_label": "Store Page",
+            "map_url": "https://www.google.com/maps/place/Star+Mall/@22.703021,88.471671,16z/data=!4m6!3m5!1s0x39f89f523449cce5:0x5ec3b7450d752791!8m2!3d22.7030213!4d88.4716712!16s%2Fg%2F11c575mn4g?hl=en-US&entry=ttu",
+            "store_page_label": "",
             "store_url": ""
           }
         }
