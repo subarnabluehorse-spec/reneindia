@@ -1,0 +1,157 @@
+{{ 'arch-category-carousel.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'arch-category-carousel.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="arch-carousel section-spacing color-{{ section.settings.color_scheme }} color-section"
+  data-section-id="{{ section.id }}"
+  style="
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    --arch-border-color: {{ section.settings.border_color | default: '#ba5f5c' }};
+    --arch-cols-desktop: {{ section.settings.columns_desktop | default: 5 }};
+    --arch-img-pos: {{ section.settings.image_position | default: 'top' }};
+  "
+>
+  {%- if section.settings.show_ornament -%}
+    <div class="arch-carousel__ornament arch-carousel__ornament--tr" aria-hidden="true">
+      <img src="{{ 'rene-mandala.png' | asset_url }}" alt="" width="240" height="240" loading="lazy">
+    </div>
+    <div class="arch-carousel__ornament arch-carousel__ornament--bl" aria-hidden="true">
+      <img src="{{ 'rene-mandala.png' | asset_url }}" alt="" width="240" height="240" loading="lazy">
+    </div>
+  {%- endif -%}
+
+  <div class="page-width arch-carousel__inner">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="arch-carousel__head">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="h2 arch-carousel__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="arch-carousel__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="arch-carousel__wrap" data-arch-carousel data-cols-desktop="{{ section.settings.columns_desktop | default: 5 }}">
+      {%- if section.settings.show_arrows and section.blocks.size > 1 -%}
+        <button type="button" class="arch-carousel__nav arch-carousel__nav--prev" data-arch-prev aria-label="Previous categories">
+          {% render 'icon', icon: 'chevron-left', size: 18 %}
+        </button>
+      {%- endif -%}
+
+      <div class="arch-carousel__track" data-arch-track role="region" aria-label="{{ section.settings.heading | default: 'Categories' | escape }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign col = block.settings.collection
+            assign card_title = block.settings.title | default: col.title | default: 'Category'
+            assign card_img = block.settings.image | default: col.featured_image
+            assign card_link = block.settings.link | default: col.url | default: routes.collections_url
+            assign card_cta = block.settings.cta_label | default: 'Shop Now'
+          -%}
+          <article class="arch-card" {{ block.shopify_attributes }}>
+            <span class="arch-card__apex" aria-hidden="true">
+              <span class="arch-card__apex-dot"></span>
+              <span class="arch-card__apex-diamond"></span>
+              <span class="arch-card__apex-dot"></span>
+            </span>
+
+            <a href="{{ card_link }}" class="arch-card__link">
+              <div class="arch-card__media">
+                {%- if card_img != blank -%}
+                  {% render 'responsive-image',
+                    image: card_img,
+                    loading: 'lazy',
+                    sizes: '(min-width: 990px) 19vw, (min-width: 640px) 31vw, 46vw',
+                    alt: card_title
+                  %}
+                {%- else -%}
+                  {%- assign ph_idx = forloop.index0 | modulo: 6 | plus: 1 -%}
+                  {{ 'collection-' | append: ph_idx | placeholder_svg_tag }}
+                {%- endif -%}
+              </div>
+
+              <div class="arch-card__body">
+                <h3 class="arch-card__title">{{ card_title | escape }}</h3>
+                {%- if card_cta != blank -%}
+                  <span class="arch-card__cta">
+                    <span>{{ card_cta | escape }}</span>
+                    {%- if block.settings.show_arrow -%}
+                      <span aria-hidden="true">&rarr;</span>
+                    {%- endif -%}
+                  </span>
+                {%- endif -%}
+              </div>
+            </a>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.show_arrows and section.blocks.size > 1 -%}
+        <button type="button" class="arch-carousel__nav arch-carousel__nav--next" data-arch-next aria-label="Next categories">
+          {% render 'icon', icon: 'chevron-right', size: 18 %}
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_dots -%}
+      <div class="arch-carousel__dots" data-arch-dots role="tablist" aria-label="Category pages"></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Arch category carousel",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop By Category" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Explore curated traditional & contemporary collections" },
+    { "type": "color", "id": "border_color", "label": "Arch border color", "default": "#ba5f5c" },
+    { "type": "range", "id": "columns_desktop", "min": 3, "max": 6, "step": 1, "default": 5, "label": "Desktop items per view" },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image focal position",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "center", "label": "Center" },
+        { "value": "bottom", "label": "Bottom" }
+      ],
+      "default": "top"
+    },
+    { "type": "checkbox", "id": "show_arrows", "label": "Show navigation arrows", "default": true },
+    { "type": "checkbox", "id": "show_dots", "label": "Show pagination dots", "default": true },
+    { "type": "checkbox", "id": "show_ornament", "label": "Show mandala watermark", "default": true },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "default": 48, "unit": "px", "label": "Top padding" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "default": 48, "unit": "px", "label": "Bottom padding" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category arch card",
+      "limit": 12,
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection (optional)" },
+        { "type": "image_picker", "id": "image", "label": "Custom image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "SAREE" },
+        { "type": "text", "id": "cta_label", "label": "Link label", "default": "Explore Collection" },
+        { "type": "checkbox", "id": "show_arrow", "label": "Show arrow after link label", "default": false },
+        { "type": "url", "id": "link", "label": "Custom link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Arch category carousel",
+      "blocks": [
+        { "type": "category", "settings": { "title": "SAREE", "cta_label": "Explore Collection", "show_arrow": false } },
+        { "type": "category", "settings": { "title": "BLOUSE", "cta_label": "Shop Now", "show_arrow": true } },
+        { "type": "category", "settings": { "title": "WOMENSWEAR", "cta_label": "Shop Now", "show_arrow": true } },
+        { "type": "category", "settings": { "title": "KURTA", "cta_label": "Explore Collection", "show_arrow": false } },
+        { "type": "category", "settings": { "title": "ETHNIC JACKET", "cta_label": "Shop Now", "show_arrow": true } }
+      ]
+    }
+  ]
+}
+{% endschema %}

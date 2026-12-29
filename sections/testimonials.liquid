@@ -137,29 +137,36 @@
     align-items: center;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 750px) {
     .testimonials-editorial__grid {
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: clamp(2.5rem, 5vw, 5rem);
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      gap: clamp(2.25rem, 4.5vw, 4.5rem);
     }
   }
 
   .testimonials-editorial__media-wrap {
     position: relative;
     width: 100%;
+    max-width: 33rem;
+    margin-inline: auto;
   }
 
   .testimonials-editorial__media {
+    position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;
+    max-height: clamp(26rem, 70dvh, 40rem);
     overflow: hidden;
     background: var(--color-secondary-background, #f4eee6);
   }
 
   .testimonials-editorial__media img,
   .testimonials-editorial__media svg {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
+    max-width: none;
     object-fit: cover;
     object-position: top center;
     display: block;

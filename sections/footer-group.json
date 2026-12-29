@@ -24,14 +24,14 @@
         "link_list_xXxyL6": {
           "type": "link_list",
           "settings": {
-            "heading": "Our World",
+            "heading": "Company",
             "menu": "main-menu"
           }
         },
         "link_list_ky8FxD": {
           "type": "link_list",
           "settings": {
-            "heading": "Client Care",
+            "heading": "Customer Care",
             "menu": "main-menu"
           }
         },
@@ -39,7 +39,7 @@
           "type": "newsletter",
           "settings": {
             "heading": "Newsletter",
-            "subtext": "Receive early access to seasonal collections.",
+            "subtext": "Receive previews of new handloom weaves, festive edits & leatherware drops.",
             "button_label": "Join"
           }
         }
@@ -54,7 +54,7 @@
         "footer_style": "brand-inline",
         "show_footer_logo": true,
         "footer_logo_width": 140,
-        "brand_description": "<p>Architectural garments and full-grain leather essentials for men and women, crafted for enduring everyday wear.</p>",
+        "brand_description": "<p>Rene India — Ethnic, Casual & Genuine Leatherware crafted in Kolkata since 2006. Plot No. S-59, Phase III, Kasba Industrial Estate, Kolkata - 700107. Call: +91 85850 27144.</p>",
         "show_brand_social": true,
         "show_social": true,
         "show_copyright": true,

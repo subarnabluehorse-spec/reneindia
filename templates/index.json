@@ -73,9 +73,9 @@
         "slide_2"
       ],
       "settings": {
-        "banner_size": "adapt",
+        "banner_size": "custom",
         "image_position": "top",
-        "height": 75,
+        "height": 60,
         "mobile_banner_size": "adapt",
         "mobile_height": 65,
         "mobile_image_position": "top",
