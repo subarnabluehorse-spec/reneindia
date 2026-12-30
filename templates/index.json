@@ -428,6 +428,19 @@
         "color_scheme": "scheme-1"
       }
     },
+    "video_banner_GWDhnU": {
+      "type": "video-banner",
+      "name": "Video banner",
+      "settings": {
+        "video": "shopify://files/videos/Rene1.mp4",
+        "show_controls": false,
+        "heading": "",
+        "subheading": "",
+        "button_label": "",
+        "button_link": "",
+        "color_scheme": ""
+      }
+    },
     "shop_the_look": {
       "type": "shop-the-look",
       "blocks": {
@@ -629,64 +642,6 @@
         "color_scheme": "scheme-1"
       }
     },
-    "leather_craft_showcase": {
-      "type": "leather-craft-showcase",
-      "blocks": {
-        "mat_1": {
-          "type": "material",
-          "settings": {
-            "image": "shopify://shop_images/img_e9896.jpg",
-            "tag": "Leather Outerwear",
-            "title": "Full-Grain Lambskin",
-            "description": "Drum-dyed hides with satin cupro lining for men's biker jackets and women's tailored trenches.",
-            "spec": "1.1mm Vegetable-Tanned",
-            "link_label": "Shop Leather",
-            "link": ""
-          }
-        },
-        "mat_2": {
-          "type": "material",
-          "settings": {
-            "image": "shopify://shop_images/ivory_studio_portrait_in_textured_vest.png",
-            "tag": "Tailored Garments",
-            "title": "Merino & Cotton Twill",
-            "description": "Structured suiting, overshirts, and trousers cut for breathable, year-round movement.",
-            "spec": "320gsm Traceable Fiber",
-            "link_label": "Shop Garments",
-            "link": ""
-          }
-        },
-        "mat_3": {
-          "type": "material",
-          "settings": {
-            "image": "shopify://shop_images/img_e9885.jpg",
-            "tag": "Leather Goods",
-            "title": "Saddle-Stitched Calfskin",
-            "description": "Reinforced belts, structured totes, and everyday leather carry with solid brass hardware.",
-            "spec": "Hand-Finished Edges",
-            "link_label": "Shop Accessories",
-            "link": ""
-          }
-        }
-      },
-      "block_order": [
-        "mat_1",
-        "mat_2",
-        "mat_3"
-      ],
-      "disabled": true,
-      "settings": {
-        "eyebrow": "Materiality & Craft",
-        "heading": "Hides & Tailored Textiles",
-        "subtext": "From supple full-grain lambskin to heavyweight wool twill, every piece for men and women is engineered to age with character.",
-        "button_label": "Explore All Pieces",
-        "button_link": "",
-        "columns_desktop": "3",
-        "padding_top": 56,
-        "padding_bottom": 56,
-        "color_scheme": "scheme-1"
-      }
-    },
     "curated_edits_fGX3WQ": {
       "type": "curated-edits",
       "blocks": {
@@ -847,54 +802,6 @@
         "color_scheme": "scheme-2"
       }
     },
-    "faq": {
-      "type": "faq",
-      "blocks": {
-        "f1": {
-          "type": "faq",
-          "settings": {
-            "question": "What is your return policy?",
-            "answer": "<p>We accept unworn returns with original tags within 30 days of delivery.</p>"
-          }
-        },
-        "f2": {
-          "type": "faq",
-          "settings": {
-            "question": "Do you ship internationally?",
-            "answer": "<p>We accept unworn returns with original tags within 30 days of delivery.</p>"
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2"
-      ],
-      "disabled": true,
-      "settings": {
-        "heading": "Frequently Asked Questions",
-        "color_scheme": "scheme-1"
-      }
-    },
-    "featured_blog": {
-      "type": "featured-blog",
-      "disabled": true,
-      "settings": {
-        "heading": "The Journal",
-        "blog": "fashion-trends",
-        "post_limit": 3,
-        "columns_desktop": "3",
-        "image_ratio": "1 / 1",
-        "show_view_all": true,
-        "show_tag_badge": true,
-        "show_brand_watermark": true,
-        "show_date": true,
-        "show_reading_time": true,
-        "show_excerpt": true,
-        "show_read_more": true,
-        "read_more_label": "Read More",
-        "color_scheme": "scheme-2"
-      }
-    },
     "store_locator": {
       "type": "store-locator",
       "blocks": {
@@ -972,6 +879,7 @@
           "type": "value",
           "settings": {
             "icon": "textile",
+            "custom_icon": "shopify://shop_images/1rene-removebg-preview_1.png",
             "text": "Celebrating India's textile legacy."
           }
         },
@@ -979,6 +887,7 @@
           "type": "value",
           "settings": {
             "icon": "leather",
+            "custom_icon": "shopify://shop_images/2rene-removebg-preview_1.png",
             "text": "Genuine leather products."
           }
         },
@@ -986,6 +895,7 @@
           "type": "value",
           "settings": {
             "icon": "factory",
+            "custom_icon": "shopify://shop_images/3rene-removebg-preview.png",
             "text": "An export-grade in-house factory for garments and leather goods."
           }
         },
@@ -993,6 +903,7 @@
           "type": "value",
           "settings": {
             "icon": "custom",
+            "custom_icon": "shopify://shop_images/4rene-removebg-preview.png",
             "text": "Customization of made-to-order products."
           }
         },
@@ -1000,6 +911,7 @@
           "type": "value",
           "settings": {
             "icon": "artisan",
+            "custom_icon": "shopify://shop_images/5rene-removebg-preview.png",
             "text": "Empowering skilled artisans."
           }
         },
@@ -1007,6 +919,7 @@
           "type": "value",
           "settings": {
             "icon": "world",
+            "custom_icon": "shopify://shop_images/6rene-removebg-preview_1.png",
             "text": "Made in India, for the world."
           }
         }
@@ -1046,16 +959,14 @@
     "bento_grid",
     "image_with_text",
     "product_tabs",
+    "video_banner_GWDhnU",
     "shop_the_look",
     "trust_badges",
     "editorial_showcase",
     "style_quiz",
-    "leather_craft_showcase",
     "curated_edits_fGX3WQ",
     "testimonials",
     "logo_list",
-    "faq",
-    "featured_blog",
     "store_locator",
     "brand_values",
     "newsletter"
