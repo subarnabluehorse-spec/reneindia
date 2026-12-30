@@ -23,6 +23,7 @@
         },
         "link_list_xXxyL6": {
           "type": "link_list",
+          "disabled": true,
           "settings": {
             "heading": "Company",
             "menu": "main-menu"
@@ -32,7 +33,7 @@
           "type": "link_list",
           "settings": {
             "heading": "Customer Care",
-            "menu": "main-menu"
+            "menu": "footer"
           }
         },
         "newsletter_8cEnbM": {
