@@ -141,6 +141,111 @@
         "color_scheme": "scheme-2"
       }
     },
+    "arch_category_carousel_DEz4RN": {
+      "type": "arch-category-carousel",
+      "blocks": {
+        "category_tcdcAK": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon1.jpg",
+            "title": "SAREE",
+            "cta_label": "Explore Collection",
+            "show_arrow": false,
+            "link": ""
+          }
+        },
+        "category_btdKtP": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon2.jpg",
+            "title": "BLOUSE",
+            "cta_label": "Shop Now",
+            "show_arrow": true,
+            "link": ""
+          }
+        },
+        "category_tAUhzW": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon3.jpg",
+            "title": "WOMENSWEAR",
+            "cta_label": "Shop Now",
+            "show_arrow": true,
+            "link": ""
+          }
+        },
+        "category_kmxUpf": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon4.jpg",
+            "title": "KURTA",
+            "cta_label": "Explore Collection",
+            "show_arrow": false,
+            "link": ""
+          }
+        },
+        "category_Y8UGxz": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon5.jpg",
+            "title": "ETHNIC JACKET",
+            "cta_label": "Shop Now",
+            "show_arrow": true,
+            "link": ""
+          }
+        },
+        "category_rTmz4Y": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon6.jpg",
+            "title": "SHIRT",
+            "cta_label": "Explore Collection",
+            "show_arrow": false,
+            "link": ""
+          }
+        },
+        "category_LAKmqt": {
+          "type": "category",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/icon7.jpg",
+            "title": "LEATHER",
+            "cta_label": "Explore Collection",
+            "show_arrow": false,
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "category_tcdcAK",
+        "category_btdKtP",
+        "category_tAUhzW",
+        "category_kmxUpf",
+        "category_Y8UGxz",
+        "category_rTmz4Y",
+        "category_LAKmqt"
+      ],
+      "name": "Arch category carousel",
+      "settings": {
+        "heading": "Shop By Category",
+        "subheading": "Explore curated traditional & contemporary collections",
+        "border_color": "#ba5f5c",
+        "columns_desktop": 5,
+        "image_position": "top",
+        "show_arrows": true,
+        "show_dots": true,
+        "show_ornament": true,
+        "padding_top": 48,
+        "padding_bottom": 48,
+        "color_scheme": ""
+      }
+    },
     "collection_list": {
       "type": "collection-list",
       "blocks": {
@@ -210,6 +315,7 @@
         "c6",
         "c7"
       ],
+      "disabled": true,
       "settings": {
         "title": "Shop By Category",
         "enable_grid_layout": true,
@@ -935,6 +1041,7 @@
     "marquee",
     "featured_collection",
     "featured_carousel",
+    "arch_category_carousel_DEz4RN",
     "collection_list",
     "bento_grid",
     "image_with_text",
