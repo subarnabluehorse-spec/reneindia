@@ -373,7 +373,7 @@ body:has(.drawer.is-open, .search-overlay.is-open) .pdp-slider-nav {
   display: inline-flex;
   align-items: center;
   gap: 0.25rem;
-  padding: 0.5rem 0;
+  padding: 1.35rem 0;
 }
 
 .mega-menu {
@@ -383,12 +383,15 @@ body:has(.drawer.is-open, .search-overlay.is-open) .pdp-slider-nav {
   left: 0;
   right: 0;
   width: 100%;
-  padding: 2.25rem 0 2.75rem;
+  max-height: calc(100dvh - 5rem);
+  overflow-y: auto;
+  padding: 1.75rem 0 2rem;
   background: var(--color-background);
   border-top: 1px solid var(--color-border);
   border-bottom: 1px solid var(--color-border);
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.06);
-  z-index: 60;
+  z-index: 80;
+  pointer-events: auto;
 }
 
 .mega-menu::before {
@@ -396,8 +399,8 @@ body:has(.drawer.is-open, .search-overlay.is-open) .pdp-slider-nav {
   position: absolute;
   left: 0;
   right: 0;
-  top: -1.5rem;
-  height: 1.5rem;
+  top: -2rem;
+  height: 2rem;
 }
 
 .site-header__nav-item:hover .mega-menu,
@@ -867,17 +870,18 @@ body:has(.drawer.is-open, .search-overlay.is-open) .pdp-slider-nav {
 }
 
 .mega-menu__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2.5rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 1.5rem 1.5rem;
+  align-items: start;
 }
 
 .mega-menu__col {
-  min-width: 9rem;
+  min-width: 0;
 }
 
 .mega-menu__col--has-image {
-  max-width: 11.5rem;
+  max-width: none;
 }
 
 .mega-menu__cat-media {
@@ -2405,22 +2409,121 @@ main,
   left: 0;
   right: auto;
   width: max-content;
-  min-width: 14.5rem;
-  padding: 1rem 1.35rem;
+  min-width: 15.5rem;
+  max-height: none;
+  overflow: visible;
+  padding: 0.5rem 0;
   border: 1px solid var(--color-border);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+
+.mega-menu--classic .mega-menu__inner {
+  display: block;
+  width: 100%;
 }
 
 .mega-menu--classic .mega-menu__links {
+  display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0;
+  width: 100%;
 }
 
-.mega-menu--classic .mega-menu__col:not(:has(.mega-menu__sublist)) .mega-menu__heading {
+.mega-menu--classic .mega-menu__col {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem 1rem;
+  transition: background-color 0.16s ease;
+}
+
+.mega-menu--classic .mega-menu__col + .mega-menu__col {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.mega-menu--classic .mega-menu__col:hover {
+  background: var(--color-secondary-background, #f6f1ea);
+}
+
+.mega-menu--classic .mega-menu__col--has-image {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: none;
+}
+
+.mega-menu--classic .mega-menu__cat-media {
+  width: 2.35rem;
+  height: 2.35rem;
+  aspect-ratio: 1 / 1;
+  flex: 0 0 2.35rem;
+  margin-bottom: 0;
+  border-radius: 4px;
+}
+
+.mega-menu--classic .mega-menu__heading {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   margin-bottom: 0;
   font-size: 0.875rem;
   font-weight: 400;
   text-transform: none;
   letter-spacing: 0.01em;
+}
+
+.mega-menu__flyout-arrow {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.65;
+  flex-shrink: 0;
+}
+
+.mega-menu--classic .mega-menu__sublist {
+  display: none;
+  position: absolute;
+  top: -1px;
+  left: 100%;
+  min-width: 14.5rem;
+  background: var(--color-background, #ffffff);
+  border: 1px solid var(--color-border);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+  padding: 0.35rem 0;
+  gap: 0;
+  z-index: 90;
+}
+
+.mega-menu--classic .mega-menu__sublist::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -0.75rem;
+  width: 0.75rem;
+  height: 100%;
+}
+
+.mega-menu--classic .mega-menu__col:hover > .mega-menu__sublist,
+.mega-menu--classic .mega-menu__col:focus-within > .mega-menu__sublist {
+  display: grid;
+}
+
+.mega-menu--classic .mega-menu__sublist li + li {
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.mega-menu--classic .mega-menu__sublink {
+  display: block;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  opacity: 0.9;
+}
+
+.mega-menu--classic .mega-menu__sublink:hover {
+  background: var(--color-secondary-background, #f6f1ea);
+  opacity: 1;
 }
 
 .mega-menu__promo-media--portrait {
@@ -6735,12 +6838,15 @@ video.hero-editorial__media {
   .plp-banner-overlay {
     min-height: clamp(20rem, 34vw, 29rem);
   }
+
   .plp-banner-overlay--compact {
     min-height: clamp(16rem, 24vw, 22rem);
   }
+
   .plp-banner-overlay--tall {
     min-height: clamp(24rem, 42vw, 36rem);
   }
+
   .plp-banner-overlay--adapt {
     min-height: 16rem;
     aspect-ratio: var(--plp-banner-ratio, 21 / 9);

@@ -41,13 +41,13 @@
   display: flex;
   flex-direction: column;
   background: var(--color-background, #fdfbf7);
-  border: 1px solid var(--color-border, #e5ddd3);
+  border: 1px solid rgba(186, 95, 92, 0.35);
   padding: 0.875rem;
   transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
 .curated-edits__card:hover {
-  border-color: var(--color-foreground, #2b1f1e);
+  border-color: #ba5f5c;
 }
 
 .curated-edits__media {
@@ -111,6 +111,7 @@
 }
 
 .curated-edits__title a:hover {
+  color: #ba5f5c;
   text-decoration: underline;
 }
 
@@ -127,21 +128,22 @@
   align-items: center;
   gap: 0.45rem;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--color-foreground, #2b1f1e);
+  border: 1px solid #ba5f5c;
   border-radius: 9999px;
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--color-foreground, #2b1f1e);
+  color: #ba5f5c;
   background: transparent;
-  transition: background-color 0.22s ease, color 0.22s ease;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
 .curated-edits__btn:hover {
-  background: var(--color-foreground, #2b1f1e);
-  color: var(--color-background, #fdfbf7);
+  background: #ba5f5c;
+  border-color: #ba5f5c;
+  color: #ffffff;
 }
 
 .curated-edits__footer {
@@ -171,7 +173,7 @@
 }
 
 .curated-edits__dot.is-active {
-  background: var(--color-foreground, #2b1f1e);
+  background: #ba5f5c;
   transform: scale(1.25);
 }
 
@@ -180,19 +182,20 @@
   align-items: center;
   justify-content: center;
   padding: 0.7rem 1.75rem;
-  border: 1px solid var(--color-foreground, #2b1f1e);
+  border: 1px solid #ba5f5c;
   border-radius: 9999px;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--color-foreground, #2b1f1e);
+  color: #ba5f5c;
   background: transparent;
-  transition: background-color 0.22s ease, color 0.22s ease;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
 .curated-edits__view-all:hover {
-  background: var(--color-foreground, #2b1f1e);
-  color: var(--color-background, #fdfbf7);
+  background: #ba5f5c;
+  border-color: #ba5f5c;
+  color: #ffffff;
 }

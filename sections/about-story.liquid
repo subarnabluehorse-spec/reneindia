@@ -1,0 +1,369 @@
+<section
+  class="rene-about section-spacing color-{{ section.settings.color_scheme }} color-section"
+  data-section-id="{{ section.id }}"
+  style="
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  {%- if section.settings.show_ornament -%}
+    <div class="rene-about__ornament" aria-hidden="true">
+      <img src="{{ 'rene-mandala.png' | asset_url }}" alt="" width="280" height="280" loading="lazy">
+    </div>
+  {%- endif -%}
+
+  <div class="page-width rene-about__inner">
+    {%- if section.settings.show_breadcrumbs -%}
+      <nav aria-label="Breadcrumb" class="rene-about__breadcrumbs">
+        <a href="{{ routes.root_url }}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ page.title | default: 'About Us' | escape }}</span>
+      </nav>
+    {%- endif -%}
+
+    <div class="rene-about__grid">
+      <div class="rene-about__media-col">
+        <div class="rene-about__frame">
+          {%- if section.settings.image != blank -%}
+            {% render 'responsive-image',
+              image: section.settings.image,
+              class: 'rene-about__img',
+              loading: 'eager',
+              sizes: '(min-width: 900px) 44vw, 94vw',
+              alt: section.settings.heading | default: 'Rene India'
+            %}
+          {%- else -%}
+            <img
+              src="{{ 'rene-brand-story.png' | asset_url }}"
+              class="rene-about__img"
+              loading="eager"
+              alt="{{ section.settings.heading | default: 'Rene India' | escape }}"
+            >
+          {%- endif -%}
+
+          {%- if section.settings.heritage_badge != blank -%}
+            <div class="rene-about__badge">
+              <span>{{ section.settings.heritage_badge | escape }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="rene-about__content-col">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="rene-eyebrow rene-about__eyebrow">{{ section.settings.eyebrow | escape }}</span>
+        {%- endif -%}
+
+        <h1 class="h1 rene-about__title">{{ section.settings.heading | default: page.title | default: 'About Us' | escape }}</h1>
+        <span class="rene-about__divider" aria-hidden="true"></span>
+
+        {%- if section.settings.intro_text != blank -%}
+          <div class="rene-about__intro rte">
+            {{ section.settings.intro_text }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="rene-about__pillars">
+            {%- for block in section.blocks -%}
+              <div class="rene-about__pillar" {{ block.shopify_attributes }}>
+                <span class="rene-about__pillar-num">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+                <div class="rene-about__pillar-body">
+                  {%- if block.settings.title != blank -%}
+                    <h2 class="rene-about__pillar-title">{{ block.settings.title | escape }}</h2>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <p class="rene-about__pillar-text">{{ block.settings.text | escape }}</p>
+                  {%- endif -%}
+                </div>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          {%- assign about_btn_url = section.settings.button_link | default: routes.collections_url -%}
+          <div class="rene-about__cta">
+            {% render 'button', label: section.settings.button_label, url: about_btn_url, style: 'outline-square' %}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .rene-about {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .rene-about__ornament {
+    position: absolute;
+    top: 2rem;
+    right: -4rem;
+    width: clamp(160px, 20vw, 280px);
+    height: clamp(160px, 20vw, 280px);
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .rene-about__ornament img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .rene-about__inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .rene-about__breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.45rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted-text, #6b5654);
+  }
+
+  .rene-about__breadcrumbs a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .rene-about__breadcrumbs a:hover {
+    color: #ba5f5c;
+    text-decoration: underline;
+  }
+
+  .rene-about__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+    align-items: start;
+  }
+
+  @media (min-width: 900px) {
+    .rene-about__grid {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(2.5rem, 5vw, 4.5rem);
+    }
+
+    .rene-about__media-col {
+      position: sticky;
+      top: 5.5rem;
+    }
+  }
+
+  .rene-about__frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-height: 40rem;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(186, 95, 92, 0.32);
+    background: var(--color-secondary-background, #f6f1ea);
+    box-shadow: 0 16px 36px rgba(43, 31, 30, 0.06);
+  }
+
+  .rene-about__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .rene-about__badge {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    padding: 0.5rem 0.95rem;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-left: 3px solid #ba5f5c;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #2b1f1e;
+  }
+
+  .rene-about__eyebrow {
+    display: block;
+    margin-bottom: 0.55rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #ba5f5c;
+  }
+
+  .rene-about__title {
+    margin: 0;
+    font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+    line-height: 1.12;
+    color: #ba5f5c;
+  }
+
+  .rene-about__divider {
+    display: block;
+    width: 3.25rem;
+    height: 2px;
+    background: #ba5f5c;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .rene-about__intro {
+    font-size: 0.96875rem;
+    line-height: 1.78;
+    color: var(--color-foreground, #2b1f1e);
+    margin-bottom: 2rem;
+  }
+
+  .rene-about__intro p {
+    margin: 0 0 1rem;
+  }
+
+  .rene-about__intro p:last-child {
+    margin-bottom: 0;
+  }
+
+  .rene-about__pillars {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  @media (min-width: 640px) {
+    .rene-about__pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.15rem;
+    }
+  }
+
+  .rene-about__pillar {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 1.15rem 1.2rem;
+    background: #ffffff;
+    border: 1px solid rgba(186, 95, 92, 0.25);
+    transition: border-color 0.22s ease, transform 0.22s ease;
+  }
+
+  .rene-about__pillar:hover {
+    border-color: #ba5f5c;
+    transform: translateY(-2px);
+  }
+
+  .rene-about__pillar-num {
+    font-family: var(--font-heading--family);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: #ba5f5c;
+  }
+
+  .rene-about__pillar-title {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-heading--family);
+    font-size: 1.02rem;
+    font-weight: 600;
+    color: var(--color-foreground, #2b1f1e);
+  }
+
+  .rene-about__pillar-text {
+    margin: 0;
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--color-muted-text, #6b5654);
+  }
+
+  .rene-about__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "About story",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Left editorial image" },
+    { "type": "text", "id": "heritage_badge", "label": "Image badge", "default": "EST. 2006 · KOLKATA" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow label", "default": "ETHNIC · CASUAL · LEATHERWARE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "About Us" },
+    {
+      "type": "richtext",
+      "id": "intro_text",
+      "label": "Brand story",
+      "default": "<p>Since our founding in 2006, Rene has been dedicated to perfecting the art of Indian ethnic wear and genuine leather goods. Our curated collection brings together sarees, salwar suits, kurtis, kurtas, ethnic jackets, and export-grade leather accessories.</p><p>At Rene, we celebrate traditional Indian artisanal fabric making and printing techniques—Kantha Stitch, Batik Print, Ari Stitch, and Tussar weaves—blending age-old craftsmanship with modern aesthetics.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Explore Collections" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Show breadcrumbs", "default": true },
+    { "type": "checkbox", "id": "show_ornament", "label": "Show mandala watermark", "default": true },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 100, "step": 4, "default": 20, "unit": "px", "label": "Top padding" },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 100, "step": 4, "default": 56, "unit": "px", "label": "Bottom padding" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Craft pillar",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "In-House Quality" },
+        { "type": "textarea", "id": "text", "label": "Description", "default": "Equipped with modern machinery for apparel and chrome-free genuine leather goods." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "About story",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "In-House Factory & Chrome-Free Leather",
+            "text": "Our in-house unit crafts both apparel and export-grade chrome-free leather goods built for lasting durability."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Bespoke Personalisation",
+            "text": "From embroidery, colours, and textures to leather accessories, we integrate customisations to suit your taste."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Artisans & Karigars",
+            "text": "Our skilled artisans and karigars are our greatest strength—we continually recognise and support their craft."
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Made in India, For the World",
+            "text": "Bringing Indian craftsmanship to the global stage with international shipping—proudly made in India."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

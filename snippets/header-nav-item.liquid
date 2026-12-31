@@ -24,8 +24,8 @@
     endif
   endfor
   if matched_block != blank
-    assign mega_style = matched_block.settings.mega_style | default: 'columns'
-  elsif has_grandchildren
+    assign mega_style = matched_block.settings.mega_style | default: 'classic'
+  elsif default_dropdown_style == 'mega' and has_grandchildren
     assign mega_style = 'columns'
   else
     assign mega_style = 'classic'
@@ -127,9 +127,60 @@
                     endfor
                   endif
                 endif
+                assign fallback_asset = blank
+                if cat_img == blank and show_cat_images
+                  if link_title_down == 'men' or link_title_down == 'mens'
+                    case child_title_down
+                      when 'shirt' or 'shirts'
+                        assign fallback_asset = 'nav-shirt.jpg'
+                      when 'long kurta' or 'kurta' or 'kurtas' or 'dhoti'
+                        assign fallback_asset = 'nav-kurta.jpg'
+                      when 'ethnic jackets' or 'ethnic jacket' or 'jacket' or 'jackets'
+                        assign fallback_asset = 'nav-men-jacket.jpg'
+                      else
+                        assign fallback_asset = 'nav-men-jacket.jpg'
+                    endcase
+                  elsif link_title_down == 'leather'
+                    case child_title_down
+                      when 'exclusive collection' or 'professional bag' or 'sling bag' or 'travel'
+                        assign fallback_asset = 'nav-leather-alt.jpg'
+                      when "women's bag" or 'womens bag' or 'accessories' or 'leather bags' or 'cloth bags'
+                        assign fallback_asset = 'nav-bag.jpg'
+                      else
+                        assign fallback_asset = 'nav-leather.jpg'
+                    endcase
+                  else
+                    case child_title_down
+                      when 'saree' or 'sarees'
+                        assign fallback_asset = 'nav-saree.jpg'
+                      when 'blouse' or 'blouses'
+                        assign fallback_asset = 'nav-blouse.png'
+                      when 'kurti' or 'kurtis'
+                        assign fallback_asset = 'nav-kurti.jpg'
+                      when 'sets' or 'co-ord sets'
+                        assign fallback_asset = 'nav-navy-blouse.png'
+                      when 'dress' or 'dresses'
+                        assign fallback_asset = 'nav-vest.png'
+                      when 'jacket' or 'jackets'
+                        assign fallback_asset = 'nav-jacket.png'
+                      when 'shirt' or 'shirts'
+                        assign fallback_asset = 'nav-shirt.jpg'
+                      when 'kurta' or 'kurtas' or 'long kurta' or 'dhoti'
+                        assign fallback_asset = 'nav-kurta.jpg'
+                      when 'ethnic jacket' or 'ethnic jackets'
+                        assign fallback_asset = 'nav-men-jacket.jpg'
+                      when 'womenswear' or 'new arrival' or 'new arrivals'
+                        assign fallback_asset = 'nav-blouse-alt.jpg'
+                      else
+                        if show_cat_placeholder
+                          assign fallback_asset = 'rene-brand-story.png'
+                        endif
+                    endcase
+                  endif
+                endif
                 assign has_cat_media = false
                 if show_cat_images
-                  if cat_img != blank or show_cat_placeholder
+                  if cat_img != blank or fallback_asset != blank or show_cat_placeholder
                     assign has_cat_media = true
                   endif
                 endif
@@ -139,13 +190,20 @@
                   <a href="{{ child.url }}" class="mega-menu__cat-media" tabindex="-1" aria-hidden="true">
                     {%- if cat_img != blank -%}
                       {{ cat_img | image_url: width: 420 | image_tag: loading: 'lazy', widths: '180, 300, 420', sizes: '(min-width: 990px) 180px, 120px', alt: child.title | escape }}
+                    {%- elsif fallback_asset != blank -%}
+                      <img src="{{ fallback_asset | asset_url }}" loading="lazy" alt="{{ child.title | escape }}">
                     {%- else -%}
                       {%- assign ph_idx = forloop.index0 | modulo: 6 | plus: 1 -%}
                       {{ 'collection-' | append: ph_idx | placeholder_svg_tag }}
                     {%- endif -%}
                   </a>
                 {%- endif -%}
-                <a href="{{ child.url }}" class="mega-menu__heading">{{ child.title | escape }}</a>
+                <a href="{{ child.url }}" class="mega-menu__heading">
+                  <span>{{ child.title | escape }}</span>
+                  {%- if child.links.size > 0 and mega_style == 'classic' -%}
+                    <span class="mega-menu__flyout-arrow" aria-hidden="true">{% render 'icon', icon: 'chevron-right', size: 14 %}</span>
+                  {%- endif -%}
+                </a>
                 {%- if child.links.size > 0 -%}
                   <ul class="mega-menu__sublist">
                     {%- for grand in child.links -%}

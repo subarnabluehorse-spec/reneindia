@@ -46,7 +46,7 @@
           <ul class="site-header__nav site-header__nav--desktop">
             {%- for link in section.settings.menu.links -%}
               {%- if header_style == 'split' and forloop.index > 3 -%}{%- break -%}{%- endif -%}
-              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder -%}
+              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder, default_dropdown_style: section.settings.default_dropdown_style -%}
             {%- endfor -%}
           </ul>
         </nav>
@@ -61,7 +61,7 @@
         <nav aria-label="Primary navigation">
           <ul class="site-header__nav site-header__nav--desktop">
             {%- for link in section.settings.menu.links -%}
-              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder -%}
+              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder, default_dropdown_style: section.settings.default_dropdown_style -%}
             {%- endfor -%}
           </ul>
         </nav>
@@ -93,7 +93,7 @@
         <nav aria-label="Secondary navigation">
           <ul class="site-header__nav site-header__nav--desktop">
             {%- for link in section.settings.menu.links offset: 3 -%}
-              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder -%}
+              {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder, default_dropdown_style: section.settings.default_dropdown_style -%}
             {%- endfor -%}
           </ul>
         </nav>
@@ -137,7 +137,7 @@
       <nav aria-label="Primary navigation">
         <ul class="site-header__nav site-header__nav--desktop site-header__nav--centered">
           {%- for link in section.settings.menu.links -%}
-            {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder -%}
+            {%- render 'header-nav-item', link: link, blocks: section.blocks, show_category_images: section.settings.show_category_images, category_image_ratio: section.settings.category_image_ratio, show_category_placeholder: section.settings.show_category_placeholder, default_dropdown_style: section.settings.default_dropdown_style -%}
           {%- endfor -%}
         </ul>
       </nav>
@@ -362,6 +362,16 @@
     },
     { "type": "text", "id": "popular_searches", "default": "Saree, Blouse, Kurti, Ethnic Jacket, Long Kurta, Leather Bags, Wallet, Belt", "label": "Popular search keywords (comma-separated)" },
     { "type": "collection", "id": "trending_collection", "label": "Trending products collection (shown before typing)" },
+    {
+      "type": "select",
+      "id": "default_dropdown_style",
+      "label": "Default dropdown style",
+      "options": [
+        { "value": "compact", "label": "Compact flyout dropdown" },
+        { "value": "mega", "label": "Full-width mega menu" }
+      ],
+      "default": "compact"
+    },
     { "type": "checkbox", "id": "show_category_images", "label": "Show category images in menu dropdown", "default": true },
     { "type": "checkbox", "id": "show_category_placeholder", "label": "Show placeholder if category has no image", "default": true },
     {
